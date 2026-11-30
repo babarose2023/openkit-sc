@@ -1,0 +1,11 @@
+Category	Cohort	Numerator	Denominator	Pct	Union_OOD_Pct
+Raw_PECAM1_Pos	Discovery_7Cohort_NP	10731	253686	4.23	
+Raw_PECAM1_Pos	GSE230809_11d	18	59943	0.03	
+Raw_PECAM1_Pos	GSE153066_16d	3184	60879	5.23	
+Model_Closed_Uncentered_DonorMean_H3d	GSE230809_Healthy3d	3	3	84.43	0.0
+Model_Closed_Uncentered_DonorMean_D8d	GSE230809_Degen8d	8	8	89.46	0.0
+Model_Closed_Uncentered_DonorMean_All11d	GSE230809_11d	11	11	88.09	0.0
+Model_Closed_EnsNoOOD_CellLevel	GSE230809_11d	4932	59943	8.23	0.0
+Model_OpenKit_v2_CellLevel	GSE230809_11d	687	59943	1.15	80.68
+Model_Closed_EnsNoOOD_CellLevel	GSE153066_16d	314	60879	0.52	0.0
+Model_OpenKit_v2_CellLevel	GSE153066_16d	261	60879	0.43	23.29

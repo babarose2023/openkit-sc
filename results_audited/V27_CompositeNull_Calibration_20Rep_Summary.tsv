@@ -1,0 +1,11 @@
+Regime	S_insuff_State	N_Replicates	N_Donors	Method	N_Comp_NonInj_Mean	N_Sinsuff_NonInj_Mean	NonInjected_p05_Mean	NonInjected_p05_SEM	Comp_NonInjected_p05_Mean	Sinsuff_NonInjected_p05_Mean	Comp_NonInjected_BH05_Mean	Sinsuff_NonInjected_BH05_Mean	NonInjected_CallFrac_BH05_Mean	NonInjected_CallFrac_BH05_SEM	Injected_DetectRate_BH05_Mean	Injected_DetectRate_BH05_SEM	N_Called_BH05_Mean	N_NonInjected_Calls_BH05_Mean
+KnownInjection_RealComp_CaseOnly_Plasmablast	Plasmablast	20	96	Whole_PB	29.9	38.1	0.0719	0.0108	0.0972	0.0461	0.011	0.008	0.0646	0.0146	0.8827	0.0047	569.4	39.8
+KnownInjection_RealComp_CaseOnly_Plasmablast	Plasmablast	20	96	2W_Forced	29.9	38.1	0.0212	0.0044	0.0247	0.0052	0.0047	0.0013	0.0132	0.0043	0.8538	0.0049	519.2	7.0
+KnownInjection_RealComp_CaseOnly_Plasmablast	Plasmablast	20	96	2W_DropReNorm	29.9	38.1	0.0225	0.0048	0.0268	0.011	0.0047	0.0	0.0137	0.0046	0.8574	0.0047	521.8	7.3
+KnownInjection_RealComp_CaseOnly_Plasmablast	Plasmablast	20	96	2W_Shared2IUT	29.9	38.1	0.0091	0.002	0.0298	0.0	0.0062	0.0	0.0051	0.0017	0.8448	0.0054	509.5	2.6
+KnownInjection_RealComp_CaseOnly_Plasmablast	Plasmablast	20	96	OpenKit_3Way	29.9	38.1	0.0067	0.0016	0.0263	0.0	0.0062	0.0	0.0037	0.0014	0.8367	0.0055	503.9	1.9
+KnownInjection_RealComp_CaseOnly_CD14Mono	CD14_Mono	20	96	Whole_PB	9.3	166.8	0.2169	0.0117	0.1758	0.6779	0.0854	0.4891	0.3412	0.0191	0.8344	0.0053	772.5	271.9
+KnownInjection_RealComp_CaseOnly_CD14Mono	CD14_Mono	20	96	2W_Forced	9.3	166.8	0.0105	0.0033	0.0	0.0003	0.0	0.0	0.0055	0.0026	0.7558	0.0063	456.0	2.5
+KnownInjection_RealComp_CaseOnly_CD14Mono	CD14_Mono	20	96	2W_DropReNorm	9.3	166.8	0.0261	0.0057	0.0112	0.0134	0.0	0.0009	0.0151	0.005	0.8663	0.0036	528.0	8.2
+KnownInjection_RealComp_CaseOnly_CD14Mono	CD14_Mono	20	96	2W_Shared2IUT	9.3	166.8	0.0012	0.0007	0.0	0.0034	0.0	0.0	0.0	0.0	0.4767	0.0132	286.0	0.0
+KnownInjection_RealComp_CaseOnly_CD14Mono	CD14_Mono	20	96	OpenKit_3Way	9.3	166.8	0.0006	0.0004	0.0	0.0	0.0	0.0	0.0	0.0	0.3207	0.0136	192.4	0.0

@@ -1,0 +1,9 @@
+Pure192ADT_State	Modeled_in_Hao8	Healthy_Mean_Pct	Covid_Mean_Pct	Fold_Change	Adj_Delta_Pct	P_Adj_OLS	P_MWU
+Platelet_CD41	False	2.196	4.216	1.92	1.706	1.34e-01	5.84e-02
+RBC_CD235ab	False	0.584	1.996	3.42	1.74	1.42e-01	5.20e-01
+HSPC_CD34	False	0.376	0.523	1.39	0.066	5.48e-01	5.06e-01
+Plasmablast	True	0.374	2.295	6.13	1.975	5.89e-03	1.85e-06
+CD14_Mono	True	7.802	15.422	1.98	6.128	2.45e-02	7.36e-01
+MAIT_Va72	False	3.294	1.308	0.4	-1.552	9.90e-06	5.13e-08
+CD4_T	True	33.744	26.081	0.77	-6.181	4.20e-02	8.39e-02
+B_Cell	True	8.457	13.754	1.63	5.212	7.03e-02	3.93e-02

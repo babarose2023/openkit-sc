@@ -1,0 +1,2 @@
+Locked_Model_SHA256	External_Cohort	Primary_DeltaR_vs_AllCell	Primary_SimulBoot_CI_AllCell	Primary_DeltaR_vs_ConvLog2	Primary_SimulBoot_CI_ConvLog2	Sens1_ExclTrauma_DeltaR	Sens2_ExclAge_DeltaR	Crit1_DeltaR_ge_0.10	Crit2_SimulDonorCI_gt_0	Crit3_TraumaAndAge_Positive	LOCKED_STOPPING_RULE_VERDICT
+28273433357c667b366e7699dde5a414dde1446c6eb490fa05ed050a5cb54fa5	GSE230809_NP_3Healthy_vs_8Degenerated	-0.0885	[-0.2058, +0.0953]	-0.1367	[-0.2296, +0.0757]	0.0149	-0.095	False	False	False	TRACK_B_RELIABILITY_BOUNDARIES

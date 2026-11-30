@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""openkit_sc/cli.py — Command-line interface for OpenKit v2.0 (`openkit-sc`)."""
+
+from __future__ import annotations
+
+import argparse
+import anndata as ad
+from .pipeline import openkit_decompose_anndata
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        prog="openkit-sc",
+        description="OpenKit v2.0: Platform-Invariant Open-Set Three-Way Kitagawa Decomposition & Covariate-Adjusted EB Inference",
+    )
+    ap.add_argument("--ref-h5ad", required=True, help="Reference AnnData (.h5ad) with raw counts")
+    ap.add_argument("--query-h5ad", required=True, help="Query AnnData (.h5ad) with raw counts")
+    ap.add_argument("--ref-label-key", required=True, help="Reference obs column for cell states")
+    ap.add_argument("--ref-donor-key", required=True, help="Reference obs column for donor ID")
+    ap.add_argument("--query-donor-key", required=True, help="Query obs column for donor ID")
+    ap.add_argument("--condition-key", required=True, help="Query obs column for biological condition")
+    ap.add_argument("--case-value", required=True, help="Case group value inside condition-key")
+    ap.add_argument("--covariates", nargs="*", default=None, help="Optional query donor covariates (e.g. age sex site)")
+    ap.add_argument("--pair-key", default=None, help="Optional paired donor ID column")
+    ap.add_argument("--n-hvgs", type=int, default=1200)
+    ap.add_argument("--n-ood-clusters", type=int, default=4)
+    ap.add_argument("--out-tsv", required=True, help="Output gene-level decomposition TSV path")
+    ap.add_argument("--out-query-h5ad", default=None, help="Optional annotated query AnnData output path")
+    args = ap.parse_args()
+
+    ad_ref = ad.read_h5ad(args.ref_h5ad)
+    ad_q = ad.read_h5ad(args.query_h5ad)
+    res = openkit_decompose_anndata(
+        adata_query=ad_q,
+        adata_ref=ad_ref,
+        ref_label_key=args.ref_label_key,
+        ref_donor_key=args.ref_donor_key,
+        query_donor_key=args.query_donor_key,
+        condition_key=args.condition_key,
+        case_value=args.case_value,
+        covariate_keys=args.covariates,
+        pair_key=args.pair_key,
+        n_hvgs=args.n_hvgs,
+        n_ood_clusters=args.n_ood_clusters,
+    )
+    res["gene_table"].to_csv(args.out_tsv, sep="\t", index=False)
+    if args.out_query_h5ad:
+        ad_q.write_h5ad(args.out_query_h5ad)
+    print(
+        f"[openkit-sc v2.0 OK] genes={len(res['gene_table'])} | "
+        f"conservation_err={res['max_err']:.2e} | ood_frac={res['frac_ood']:.3f} | "
+        f"design={res['design_cols']} -> {args.out_tsv}"
+    )
+
+
+if __name__ == "__main__":
+    main()

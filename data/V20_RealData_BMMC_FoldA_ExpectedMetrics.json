@@ -1,0 +1,14 @@
+{
+  "n_ref_cells": 4000,
+  "n_query_cells": 3500,
+  "n_genes": 2000,
+  "omitted_lineages": [
+    "Myeloid_Mono_DC",
+    "B_Lineage"
+  ],
+  "ood_recall_omitted_myeloid_b": 0.3992,
+  "ood_rate_known_5lineages": 0.1764,
+  "theorem2_max_abs_err": 2.0261570199409107e-15,
+  "aurc_all_expressed": 0.2741,
+  "far_cov10": 0.005
+}

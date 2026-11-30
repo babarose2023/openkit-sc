@@ -1,0 +1,41 @@
+Category	Key	Value	Input_Class	Scope_Note
+Runtime	Python	3.12.16	Runtime_Env	Active execution environment
+Runtime	OS	Linux-6.8.0-71-generic-x86_64-with-glibc2.39	Runtime_Env	Host Linux kernel & glibc
+Threads	OMP/OPENBLAS/MKL/NUMEXPR	1/1/1/1	Runtime_Env	Pinned single-thread BLAS for locked ablations, blinded external validation, and /tmp verify
+Package	numpy	2.5.4	Runtime_Env	Core numerical library
+Package	scipy	1.18.1	Runtime_Env	Sparse matrices & statistics
+Package	pandas	3.1.1	Runtime_Env	Tabular outputs
+Package	scikit-learn	1.9.1	Runtime_Env	SVD, LogReg, MLP, MiniBatchKMeans
+Package	anndata	0.13.4	Runtime_Env	Single-cell data container
+Package	harmonypy	2.1.0	Runtime_Env	Donor-only OOD Harmony
+Package	torch	2.15.0	Runtime_Env	GPU deep-learning baselines (scANVI, scPoli, scAdam)
+Package_Comparator	scvi-tools	1.1.6.post2	Runtime_Env	GPU scANVI reference-to-query surgery
+Package_Comparator	scarches	0.6.1	Runtime_Env	GPU scPoli reference-to-query surgery
+Package_Comparator	scparadise	1.2.0	Runtime_Env	NAR 2026 scAdam unknown-cell baseline
+FrozenCore	openkit_sc_v2.0.0_composite_SHA256	d385d5b1df282b83b26962da74f58fdd499e0098d7efb4a0c49cdef228044c29	Frozen_Core	Byte-exact sorted composite SHA256 of baselines.py + inference.py + pipeline.py + transfer.py
+Input_1_Hao3P_Meta	GSE164378_sc.meta.data_3P.csv.gz	eaf9acf53cf24c86ebf6228ebef4f0bf682c5ea8c7018a3aa42a386a28f232ab	Public_Raw_Input	Hao PBMC 3' CITE-seq cell metadata (161,764 cells, 8 donors)
+Input_1_Hao3P_RNA_MTX	GSM5008737_RNA_3P-matrix.mtx.gz	0ecba0d5463c9ecf53b1f191a4c1629cee02c99741d5e442ef3a2154b3ab0af4	Public_Raw_Input	Hao PBMC 3' raw RNA UMI matrix (reference atlas)
+Input_1_Hao3P_RNA_BC	GSM5008737_RNA_3P-barcodes.tsv.gz	aae8e3ab848d9b80a3c52bde969e81c6696db2c778e9747603d0c24e6a86cee2	Public_Raw_Input	Hao PBMC 3' raw RNA cell barcodes
+Input_1_Hao3P_RNA_Feat	GSM5008737_RNA_3P-features.tsv.gz	9f3a435942cab5fa1bf41aac342d17ec4818d8c20139b5bcb3713cdedfdee7d1	Public_Raw_Input	Hao PBMC 3' raw RNA gene features
+Input_1_Hao5P_Meta	GSE164378_sc.meta.data_5P.csv.gz	135f09bff567d41a7a31acede6ce591a31979b41aa850c24246ac38cb632f836	Public_Raw_Input	Hao PBMC 5' paired vaccination metadata (49,147 cells, 8x2 donors)
+Input_1_Hao5P_RNA_MTX	GSM5008740_RNA_5P-matrix.mtx.gz	732d253c2a551d6c05a13444b972ae198c31300764376d9265ab111a3aca071a	Public_Raw_Input	Hao PBMC 5' paired vaccination raw RNA UMI matrix
+Input_1_Hao5P_RNA_BC	GSM5008740_RNA_5P-barcodes.tsv.gz	d3d316a3973ec745d9768e18124fb6518f9a434b404147fcb05ba25c9d68c7b7	Public_Raw_Input	Hao PBMC 5' paired vaccination raw RNA barcodes
+Input_1_Hao5P_RNA_Feat	GSM5008740_RNA_5P-features.tsv.gz	9f3a435942cab5fa1bf41aac342d17ec4818d8c20139b5bcb3713cdedfdee7d1	Public_Raw_Input	Hao PBMC 5' paired vaccination raw RNA gene features
+Input_1_Hao5P_ADT_MTX	GSM5008741_ADT_5P-matrix.mtx.gz	fdb3a92fb84f92b668e558412de715ee0044086378f6b1d95f3c60f216e11b14	Public_Raw_Input	Hao PBMC 5' paired vaccination raw 54-ADT protein matrix
+Input_1_Hao5P_ADT_BC	GSM5008741_ADT_5P-barcodes.tsv.gz	d3d316a3973ec745d9768e18124fb6518f9a434b404147fcb05ba25c9d68c7b7	Public_Raw_Input	Hao PBMC 5' paired vaccination raw 54-ADT barcodes
+Input_1_Hao5P_ADT_Feat	GSM5008741_ADT_5P-features.tsv.gz	979b9f96fdcc951eaf7f34df67b0ba0cb2ab696ee75ef6064a6a0bb70654e53a	Public_Raw_Input	Hao PBMC 5' paired vaccination raw 54-ADT antibody features
+Input_2_BMMC_PublicGZ	GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad.gz	b9b50fade9349719cba23c97c6515d3501a32ee3735fe95fe51221d2e8a5f361	Public_Raw_Input	GEO GSE194122 NeurIPS 2021 BMMC 134-ADT CITE-seq public compressed archive
+Input_2_BMMC_Unpacked	GSE194122_BMMC_processed.h5ad	a0d193bb30f01a280c219c3ac40fd4b0a46b7c3bcb89223a1053f0f9a4cef434	Processed_Analysis_Object	Unpacked GSE194122 BMMC 134-ADT AnnData loaded directly by benchmark scripts (90,261 cells, 9 donors)
+Input_3_GSE155673_Feat	GSE155673_features.tsv.gz	e4a8c95878fad99e4603d06b3551a8758a29e3df7f5578528b7ec78eaf254b55	Public_Raw_Input	GSE155673 COVID-19 39-ADT shared GEX+ADT feature table
+Input_3_GSE155673_DonorMTX	GSE155673_donor_mtx_bc_composite (24 files)	e794faba968871007cfa169aed60aa167b5ffac33c0b0e4acb00ec3ffd97da18	Public_Raw_Input	Composite SHA256 of all 24 donor raw matrix.mtx.gz and barcodes.tsv.gz files (12 donors, 56,482 cells)
+Input_4_Wilk_RawTar	GSE150728_RAW.tar	f3f95563d57bec2e9fd06edc2ca4bae03b104032d3a19aeb5f6b2fcd14eac222	Public_Raw_Input	GEO GSE150728 Wilk Seq-Well COVID-19 raw counts archive
+Input_4_Wilk_AuthorQC	blish_covid_authorQC_official.h5ad	8c03df75fccb501df5f197a35128e9525dc196b48f4f88036e24db565e700aa1	Processed_Analysis_Object	Official author-QC Wilk Seq-Well AnnData loaded by scripts (44,721 cells, 13 donors)
+Input_5_MARSseq_GSE117156	marsseq_myeloma_66d.h5ad	46acd3e358d07c4f496456cb81b39298e50286de2cbe89cc4767267a26caf49b	Processed_Analysis_Object	Pre-locked retrospective cohort 1: MARS-seq myeloma AnnData with raw UMI counts (54,753 cells, 66 donors)
+Input_6_Liu5P_GSE161918	liu_covid_46d.h5ad	56b6aff004bd6a0671c34d149917810c9053cb52c4b378c208204fb6a8570cce	Processed_Analysis_Object	Pre-locked retrospective cohort 2: Liu 10x 5' COVID-19 AnnData with raw UMI counts (125,117 cells, 46 donors)
+Input_7_RA_Binvignat2024_CELLxGENE	ra_blood_36d.h5ad	7456a2001379702808e3f71f768b46b9fc9d4fac0385eda673b40a5238e2cd18	Processed_Analysis_Object	Pre-locked retrospective cohort 3: Multi-batch RA PBMC 10x 3' v3 AnnData (108,717 cells, 36 donors; Binvignat et al. JCI Insight 2024, doi:10.1172/jci.insight.178499, CZ CELLxGENE Collection e1a9ca56-f2ee-435d-980a-4f49ab7a952b)
+Input_9_Spine_7Cohort_Atlas	P2_HumanIVD_Clean7Cohort_Atlas.h5ad	bd7e7ef2913ef6e534fc47befd99f0900a067065fcd7a53ffa0a2aebd91c29e0	Processed_Analysis_Object	Spine IVDD 7-cohort discovery NP AnnData (253,686 cells, 27 donors)
+Input_9_Spine_7Cohort_RawUMI	P2_HumanIVD_Clean7Cohort_RawCounts.npz	1cebec95551f1cd8888bd13477869a583fd7187b24b796629424ee77fe30166d	Processed_Analysis_Object	Spine IVDD 7-cohort aligned integer raw UMI CSR matrix
+Input_9_Spine_GSE153066	GSE153066_NP_16Donors_QC.h5ad	91c047da2fef84e9336dae6a5011802a81daeaf6b80310521fd2e8b2405b1916	Processed_Analysis_Object	Spine IVDD external surgical cohort AnnData with raw UMI counts (60,879 cells, 16 donors)
+Input_9_Spine_GSE230809_Raw	external_gse230809/np_samples_composite (33 files)	ee43ebad99cc676be32c2b6b7394a44ecdd10d93fcc21ab9f2ab6b3e0a12f124	Public_Raw_Input	Composite SHA256 of all 33 GSE230809 raw donor NP matrix/features/barcodes files (11 donors, 59,943 QC cells)
+Input_10_Stephenson_EMTAB10026	haniffa21.processed.h5ad	ec48f328f2e884c23376c8aa1f26041e11625762be5c30b0bd0869aa8bb1a334	Public_Raw_Input	Official BioStudies/Sanger E-MTAB-10026 3-center 192-ADT CITE-seq PBMC object (blinded external validation)
+VerifyFixture_BMMC_FoldA	V20_RealData_BMMC_FoldA_OmitMyeloidB_Verify.npz	9859a9fe1074ea62b5a240a78c3a95f6f4485b23ab5f61741368dfe9ccdad217	Verification_Fixture	Bundled real human BMMC Fold A verification fixture (3,500 cells) shipped in reproducibility_final/

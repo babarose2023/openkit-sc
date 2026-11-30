@@ -1,0 +1,7 @@
+Stage	BMMC_Omit16_FAR10_Pct	BMMC_Omit16_AURC	BMMC_Emerg4_UnidentFalse20_Pct	Wilk_FAR10_Pct
+1. Pseudobulk EB DE	69.5	0.7495		52.0
+2. Closed 2-Way (Harmony)	4.42	0.3494	16.5	
+3. Closed 3-Way (Harmony)	4.4	0.3494	11.71	9.33
+4. +OOD 1-Bin Unknown	24.38	0.5011	12.71	4.33
+5. OpenKit v1.0 Legacy	11.15	0.393		10.33
+6. OpenKit v2.0 (Full)	0.9	0.3242	6.96	2.33

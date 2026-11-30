@@ -1,0 +1,5 @@
+Cohort	N_Donors	Design	Max_Conservation_Err	OOD_Frac_Pct	OOD_Dist_Pct	OOD_Conf_Pct	Endothelial_Assigned_Pct	N_FDR05_Total	N_FDR05_Within	N_FDR05_Shift	N_FDR05_DomShift	N_FDR05_DomWithin	N_p005_DomWithin
+GSE230809_Unadjusted	11	Intercept+Condition	5.689893001203927e-15	80.68	0.0	80.68	1.15	0	0	0	0	0	804
+GSE230809_AgeAdjusted	11	Intercept+Condition+age	6.994405055138486e-15	80.68	0.0	80.68	1.15	0	0	0	0	0	449
+GSE153066_Unadjusted	16	Intercept+Condition	3.219646771412954e-15	23.29	0.51	23.21	0.43	0	0	0	0	0	19
+GSE153066_AgeSexAdjusted	16	Intercept+Condition+Age_Years+Sex_female	1.2434497875801753e-14	23.29	0.51	23.21	0.43	0	0	0	0	0	50

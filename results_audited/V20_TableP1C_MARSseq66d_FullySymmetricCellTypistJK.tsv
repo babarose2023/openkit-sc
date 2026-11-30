@@ -1,0 +1,11 @@
+Regime	JK_Type	GeneSet	Comparator	Full_Delta_AURC	CI95_AURC_Lo	CI95_AURC_Hi	Full_Delta_FAR10_pp	CI95_FAR10_Lo_pp	CI95_FAR10_Hi_pp	Full_Delta_FAR20_pp	CI95_FAR20_Lo_pp	CI95_FAR20_Hi_pp	Win_Blocks_AURC
+Complete_7Lineage_BMMC_Ref	StratifiedDeleteGroupJK_22Blocks	AllExpressed	Harmony_Transfer_3Way_EB	-0.0017	-0.0385	0.0351	0.0	0.0	0.0	0.0	0.0	0.0	15/22
+Complete_7Lineage_BMMC_Ref	StratifiedDeleteGroupJK_22Blocks	AllExpressed	Scanpy_Ingest_3Way_EB	0.0016	-0.028	0.0312	0.0	0.0	0.0	0.0	0.0	0.0	0/22
+Complete_7Lineage_BMMC_Ref	StratifiedDeleteGroupJK_22Blocks	AllExpressed	SingleR_Spearman_3Way_EB	-0.004	-0.0393	0.0313	0.0	0.0	0.0	0.0	0.0	0.0	19/22
+Complete_7Lineage_BMMC_Ref	FullySymmetricDeleteGroupJK_22Blocks_CellTypistRerun	AllExpressed	CellTypist_L2_3Way_EB	-0.0267	-0.2234	0.17	0.0	-12.21	12.21	0.0	-12.47	12.47	19/22
+Complete_7Lineage_BMMC_Ref	StratifiedDeleteGroupJK_22Blocks	AllExpressed	Pseudobulk_EB_DE	0.0068	-0.0231	0.0367	0.0	0.0	0.0	0.0	0.0	0.0	0/22
+Complete_7Lineage_BMMC_Ref	StratifiedDeleteGroupJK_22Blocks	MarkerExcluded	Harmony_Transfer_3Way_EB	-0.002	-0.041	0.037	0.0	0.0	0.0	0.0	0.0	0.0	15/22
+Complete_7Lineage_BMMC_Ref	StratifiedDeleteGroupJK_22Blocks	MarkerExcluded	Scanpy_Ingest_3Way_EB	0.0015	-0.0301	0.0331	0.0	0.0	0.0	0.0	0.0	0.0	0/22
+Complete_7Lineage_BMMC_Ref	StratifiedDeleteGroupJK_22Blocks	MarkerExcluded	SingleR_Spearman_3Way_EB	-0.0044	-0.042	0.0332	0.0	0.0	0.0	0.0	0.0	0.0	19/22
+Complete_7Lineage_BMMC_Ref	FullySymmetricDeleteGroupJK_22Blocks_CellTypistRerun	MarkerExcluded	CellTypist_L2_3Way_EB	-0.0282	-0.2327	0.1763	0.0	-12.68	12.68	0.0	-13.28	13.28	19/22
+Complete_7Lineage_BMMC_Ref	StratifiedDeleteGroupJK_22Blocks	MarkerExcluded	Pseudobulk_EB_DE	0.0069	-0.0251	0.0389	0.0	0.0	0.0	0.0	0.0	0.0	0/22

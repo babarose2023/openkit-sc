@@ -1,0 +1,13 @@
+Pure192ADT_State	Modeled_in_Hao8	N_Cells	v2_Dist_OOD_pct	v2_Conf_OOD_pct	v2_Union_OOD_pct
+Platelet_CD41	False	8279	23.36	39.81	42.43
+MAIT_Va72	False	3735	7.76	20.96	23.8
+HSPC_CD34	False	1116	6.0	21.42	23.21
+CD8_T	True	34054	3.14	12.65	13.65
+RBC_CD235ab	False	2612	3.25	12.6	13.4
+CD4_T	True	57401	1.74	4.97	5.71
+CD16_Mono	True	6803	0.97	4.41	4.76
+Plasmablast	True	3949	0.99	3.04	3.42
+NK	True	34515	1.36	2.37	3.1
+CD14_Mono	True	32286	0.62	2.8	3.06
+DC_pDC	True	3868	0.72	2.56	2.87
+B_Cell	True	25744	0.4	0.99	1.11

@@ -1,0 +1,53 @@
+Regime	GeneSet	Method	AURC_AllExpressed	AURC_CleanPlusNull	N_AllExpressed	N_TruePos	N_Unident	Unident_FalseCall_Cov20	N_SingleStates	FAR_cov10	Power_cov10	FAR_cov20	Power_cov20	FAR_cov30	Power_cov30	FAR_cov50	Power_cov50	N_Called_FDR05	FAR_FDR05	Power_FDR05	N_Called_FDR10	FAR_FDR10	Power_FDR10
+Complete_7Lineage_BMMC_Ref	AllExpressed	OpenKit_v2_EB	0.0395	0.0129	3000	2308	0	0.0	3	0.0	0.13	0.0	0.26	0.0	0.3899	0.0007	0.6495	613.0	0.0	0.2656	950.0	0.0	0.4116
+Complete_7Lineage_BMMC_Ref	AllExpressed	Simple_1Bin_Unk_3Way_EB	0.0356	0.0113	3000	2308	0	0.0	3	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	949.0	0.0	0.4112	1205.0	0.0	0.5221
+Complete_7Lineage_BMMC_Ref	AllExpressed	Harmony_Transfer_3Way_EB	0.0412	0.0133	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	876.0	0.0	0.3795	1141.0	0.0	0.4944
+Complete_7Lineage_BMMC_Ref	AllExpressed	Scanpy_Ingest_3Way_EB	0.0379	0.0117	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	986.0	0.0	0.4272	1252.0	0.0	0.5425
+Complete_7Lineage_BMMC_Ref	AllExpressed	SingleR_Spearman_3Way_EB	0.0435	0.0137	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0007	0.6495	501.0	0.0	0.2171	871.0	0.0	0.3774
+Complete_7Lineage_BMMC_Ref	AllExpressed	CellTypist_L2_3Way_EB	0.0662	0.0329	3000	2308	0	0.0	1	0.0	0.13	0.0	0.26	0.0022	0.3891	0.026	0.633	0.0	0.0	0.0	0.0	0.0	0.0
+Complete_7Lineage_BMMC_Ref	AllExpressed	Hard_LogReg_3Way_EB	0.0355	0.0108	3000	2308	0	0.0	2	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1225.0	0.0	0.5308	1513.0	0.0	0.6555
+Complete_7Lineage_BMMC_Ref	AllExpressed	Pseudobulk_EB_DE	0.0327	0.0091	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1494.0	0.0	0.6473	1772.0	0.0006	0.7673
+Complete_7Lineage_BMMC_Ref	AllExpressed	kNN_Neighborhood_DE	0.0384	0.0121	3000	2308	0	0.0	2	0.0	0.13	0.0	0.26	0.0	0.3899	0.0007	0.6495	689.0	0.0	0.2985	1005.0	0.0	0.4354
+Complete_7Lineage_BMMC_Ref	AllExpressed	scANVI_3Way_Closed_EB	0.0333	0.0098	3000	2308	0	0.0	3	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1180.0	0.0	0.5113	1467.0	0.0	0.6356
+Complete_7Lineage_BMMC_Ref	AllExpressed	scANVI_3Way_1BinUnk_EB	0.0336	0.0098	3000	2308	0	0.0	4	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1277.0	0.0	0.5533	1565.0	0.0	0.6781
+Complete_7Lineage_BMMC_Ref	AllExpressed	scANVI_3Way_OpenOOD_EB	0.0549	0.0222	3000	2308	0	0.0	5	0.0	0.13	0.0	0.26	0.0011	0.3895	0.0067	0.6456	1.0	0.0	0.0004	1.0	0.0	0.0004
+Complete_7Lineage_BMMC_Ref	AllExpressed	OpenKit_v1_Legacy	0.0581	0.0253	3000	2308	0	0.0	4	0.0	0.13	0.0	0.26	0.0	0.3899	0.0013	0.649						
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	OpenKit_v2_EB	0.041	0.0134	2890	2209	0	0.0	3	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0014	0.6532	546.0	0.0	0.2472	876.0	0.0	0.3966
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	Simple_1Bin_Unk_3Way_EB	0.0371	0.0118	2890	2209	0	0.0	3	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	877.0	0.0	0.397	1129.0	0.0	0.5111
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	Harmony_Transfer_3Way_EB	0.043	0.0139	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	804.0	0.0	0.364	1066.0	0.0	0.4826
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	Scanpy_Ingest_3Way_EB	0.0395	0.0123	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	914.0	0.0	0.4138	1174.0	0.0	0.5315
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	SingleR_Spearman_3Way_EB	0.0454	0.0144	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0007	0.6537	438.0	0.0	0.1983	801.0	0.0	0.3626
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	CellTypist_L2_3Way_EB	0.0692	0.0345	2890	2209	0	0.0	1	0.0	0.1308	0.0	0.2617	0.0035	0.3911	0.0291	0.6351	0.0	0.0	0.0	0.0	0.0	0.0
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	Hard_LogReg_3Way_EB	0.037	0.0114	2890	2209	0	0.0	2	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1149.0	0.0	0.5201	1432.0	0.0	0.6483
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	Pseudobulk_EB_DE	0.0341	0.0096	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1414.0	0.0	0.6401	1689.0	0.0006	0.7641
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	kNN_Neighborhood_DE	0.0399	0.0124	2890	2209	0	0.0	2	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0014	0.6532	620.0	0.0	0.2807	931.0	0.0	0.4215
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	scANVI_3Way_Closed_EB	0.0347	0.0103	2890	2209	0	0.0	3	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1103.0	0.0	0.4993	1387.0	0.0	0.6279
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	scANVI_3Way_1BinUnk_EB	0.0351	0.0103	2890	2209	0	0.0	4	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1199.0	0.0	0.5428	1482.0	0.0	0.6709
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	scANVI_3Way_OpenOOD_EB	0.0571	0.0231	2890	2209	0	0.0	5	0.0	0.1308	0.0	0.2617	0.0012	0.392	0.0076	0.6492	1.0	0.0	0.0005	1.0	0.0	0.0005
+Complete_7Lineage_BMMC_Ref	MarkerExcluded	OpenKit_v1_Legacy	0.061	0.0268	2890	2209	0	0.0	4	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0014	0.6532						
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	OpenKit_v2_EB	0.0395	0.0126	3000	2308	0	0.0	1	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	834.0	0.0	0.3614	1113.0	0.0	0.4822
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	Simple_1Bin_Unk_3Way_EB	0.0333	0.0095	3000	2308	0	0.0	1	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1318.0	0.0	0.5711	1604.0	0.0	0.695
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	Harmony_Transfer_3Way_EB	0.034	0.0098	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1265.0	0.0	0.5481	1546.0	0.0	0.6698
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	Scanpy_Ingest_3Way_EB	0.0415	0.0134	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	730.0	0.0	0.3163	1026.0	0.0	0.4445
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	SingleR_Spearman_3Way_EB	0.0348	0.0096	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1202.0	0.0	0.5208	1532.0	0.0	0.6638
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	CellTypist_L2_3Way_EB	0.0577	0.0252	3000	2308	0	0.0	2	0.0	0.13	0.0017	0.2595	0.0022	0.3891	0.0147	0.6404	0.0	0.0	0.0	0.0	0.0	0.0
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	Hard_LogReg_3Way_EB	0.0341	0.01	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1253.0	0.0	0.5429	1548.0	0.0	0.6707
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	Pseudobulk_EB_DE	0.0327	0.0091	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1494.0	0.0	0.6473	1772.0	0.0006	0.7673
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	kNN_Neighborhood_DE	0.0384	0.0121	3000	2308	0	0.0	2	0.0	0.13	0.0	0.26	0.0	0.3899	0.0007	0.6495	689.0	0.0	0.2985	1005.0	0.0	0.4354
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	scANVI_3Way_Closed_EB	0.0366	0.0107	3000	2308	0	0.0	0	0.0	0.13	0.0	0.26	0.0	0.3899	0.0007	0.6495	963.0	0.0	0.4172	1255.0	0.0	0.5438
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	scANVI_3Way_1BinUnk_EB	0.0341	0.01	3000	2308	0	0.0	3	0.0	0.13	0.0	0.26	0.0	0.3899	0.0	0.6499	1274.0	0.0	0.552	1545.0	0.0	0.6694
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	scANVI_3Way_OpenOOD_EB	0.1003	0.0523	3000	2308	0	0.0	3	0.0	0.13	0.0	0.26	0.0078	0.3869	0.0607	0.6105	1.0	0.0	0.0004	2.0	0.0	0.0009
+Omit_BLineage_MalignantPlasma_Stress	AllExpressed	OpenKit_v1_Legacy	0.0445	0.0158	3000	2308	0	0.0	2	0.0	0.13	0.0	0.26	0.0	0.3899	0.0007	0.6495						
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	OpenKit_v2_EB	0.0413	0.0132	2890	2209	0	0.0	1	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	760.0	0.0	0.344	1035.0	0.0	0.4685
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	Simple_1Bin_Unk_3Way_EB	0.0348	0.0101	2890	2209	0	0.0	1	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1240.0	0.0	0.5613	1523.0	0.0	0.6895
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	Harmony_Transfer_3Way_EB	0.0355	0.0103	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1187.0	0.0	0.5373	1465.0	0.0	0.6632
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	Scanpy_Ingest_3Way_EB	0.0434	0.0141	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	657.0	0.0	0.2974	949.0	0.0	0.4296
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	SingleR_Spearman_3Way_EB	0.0362	0.0101	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1125.0	0.0	0.5093	1450.0	0.0	0.6564
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	CellTypist_L2_3Way_EB	0.0603	0.0264	2890	2209	0	0.0	2	0.0	0.1308	0.0017	0.2612	0.0023	0.3916	0.0166	0.6433	0.0	0.0	0.0	0.0	0.0	0.0
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	Hard_LogReg_3Way_EB	0.0356	0.0105	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1176.0	0.0	0.5324	1467.0	0.0	0.6641
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	Pseudobulk_EB_DE	0.0341	0.0096	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1414.0	0.0	0.6401	1689.0	0.0006	0.7641
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	kNN_Neighborhood_DE	0.0399	0.0124	2890	2209	0	0.0	2	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0014	0.6532	620.0	0.0	0.2807	931.0	0.0	0.4215
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	scANVI_3Way_Closed_EB	0.038	0.0111	2890	2209	0	0.0	0	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0007	0.6537	891.0	0.0	0.4033	1176.0	0.0	0.5324
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	scANVI_3Way_1BinUnk_EB	0.0355	0.0105	2890	2209	0	0.0	3	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0	0.6541	1196.0	0.0	0.5414	1463.0	0.0	0.6623
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	scANVI_3Way_OpenOOD_EB	0.1051	0.0551	2890	2209	0	0.0	3	0.0	0.1308	0.0	0.2617	0.0104	0.3884	0.0644	0.612	1.0	0.0	0.0005	1.0	0.0	0.0005
+Omit_BLineage_MalignantPlasma_Stress	MarkerExcluded	OpenKit_v1_Legacy	0.0465	0.0166	2890	2209	0	0.0	2	0.0	0.1308	0.0	0.2617	0.0	0.3925	0.0014	0.6532						
