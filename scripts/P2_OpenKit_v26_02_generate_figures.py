@@ -117,7 +117,7 @@ PAL = {
 
 SHORT = {
     "OpenKit_v2_EB": "OpenKit",
-    "OpenKit_v1_Legacy": "OpenKit-Proto",
+    "OpenKit_v1_Legacy": "RefPCA-Uncal",
     "Harmony_Transfer_3Way_EB": "Harmony 3-Way",
     "Scanpy_Ingest_3Way_EB": "Scanpy 3-Way",
     "SingleR_Spearman_3Way_EB": "SingleR 3-Way",
@@ -158,7 +158,14 @@ def frame_panel(ax):
 def save_fig_exact(fig, out_dir: Path, stem: str, make_tif: bool = True):
     pdf_p = out_dir / f"{stem}.pdf"
     png_p = out_dir / f"{stem}.png"
-    fig.savefig(pdf_p, format="pdf", dpi=300)
+    fig.savefig(
+        pdf_p, format="pdf", dpi=300,
+        metadata={
+            "Title": f"OpenKit — {stem.replace('_', ' ')}",
+            "Author": "Jiang Zhang, Zihan Dong, Ming Li",
+            "Creator": "OpenKit Publication Figure Generator",
+        },
+    )
     fig.savefig(png_p, format="png", dpi=300)
     if make_tif:
         Image.open(png_p).convert("RGB").save(
@@ -420,13 +427,13 @@ def _draw_fig1a_pure_vector(axA, fig):
                                  fc="#0B4F6C", ec="none", transform=axA.transAxes, zorder=5))
     axA.add_patch(FancyBboxPatch((mid_x + 0.004, 0.250), 0.066, 0.056, boxstyle="round,pad=0.0,rounding_size=0.008",
                                  fc="#B91C1C", ec="none", transform=axA.transAxes, zorder=5))
-    axA.text(0.538, 0.278, r"$S_{\mathrm{sh}}$", transform=axA.transAxes, ha="center", va="center", fontsize=5.4, fontweight="bold", color="#0B4F6C", zorder=6)
+    axA.text(0.537, 0.278, r"$S_{\mathrm{shared}}$", transform=axA.transAxes, ha="center", va="center", fontsize=4.85, fontweight="bold", color="#0B4F6C", zorder=6)
     # Row 2: S_insuff (absent/sparse control stub, strong case)
     axA.add_patch(FancyBboxPatch((mid_x - 0.018, 0.162), 0.015, 0.056, boxstyle="round,pad=0.0,rounding_size=0.006",
                                  fc="#E2E8F0", ec="#94A3B8", ls="--", lw=0.6, transform=axA.transAxes, zorder=5))
     axA.add_patch(FancyBboxPatch((mid_x + 0.004, 0.162), 0.080, 0.056, boxstyle="round,pad=0.0,rounding_size=0.008",
                                  fc="#EF4444", ec="#991B1B", lw=0.45, transform=axA.transAxes, zorder=5))
-    axA.text(0.538, 0.190, r"$S_{\mathrm{ins}}$", transform=axA.transAxes, ha="center", va="center", fontsize=5.4, fontweight="bold", color="#991B1B", zorder=6)
+    axA.text(0.537, 0.190, r"$S_{\mathrm{insuff}}$", transform=axA.transAxes, ha="center", va="center", fontsize=4.85, fontweight="bold", color="#991B1B", zorder=6)
     axA.text(0.626, 0.066, "Shared vs single-arm states", transform=axA.transAxes, ha="center", va="center",
              fontsize=5.85, fontweight="bold", color="#4C1D95", zorder=10)
 
@@ -458,7 +465,7 @@ def _draw_fig6d_uniform_cards(axD, fig, no_ai: bool = False):
 
     card_specs = [
         (0.006, 0.215, "#EEF6FC", "#D6E8F6", "#0B4F6C", 1, "Input"),
-        (0.245, 0.258, "#F8FAFC", "#E2E8F0", "#0F766E", 2, "Inspect reference"),
+        (0.245, 0.258, "#F8FAFC", "#E2E8F0", "#0F766E", 2, "Select routing mode"),
         (0.527, 0.214, "#F5F3FF", "#EDE9FE", "#5B21B6", 3, "Three-way engine"),
         (0.765, 0.229, "#F1F6FA", "#DDEAF4", "#0B4F6C", 4, "Report outcomes"),
     ]
@@ -503,8 +510,8 @@ def _draw_fig6d_uniform_cards(axD, fig, no_ai: bool = False):
     # 2A Upper pathway: Adequate reference coverage -> direct bilateral support check
     axD.add_patch(FancyBboxPatch((0.258, 0.425), 0.232, 0.340, boxstyle="round,pad=0.004,rounding_size=0.018",
                                  fc="#ECFDF5", ec="#16A34A", lw=0.80, transform=axD.transAxes, zorder=3))
-    axD.text(0.374, 0.725, "2A  Adequate reference coverage", transform=axD.transAxes,
-             ha="center", va="center", fontsize=6.15, fontweight="bold", color="#14532D", zorder=10)
+    axD.text(0.374, 0.725, "2A  Complete ref (enable_ood=False)", transform=axD.transAxes,
+             ha="center", va="center", fontsize=5.85, fontweight="bold", color="#14532D", zorder=10)
     c2a_x, c2a_y, r2a = 0.312, 0.555, 0.115
     axD.add_patch(Ellipse((c2a_x, c2a_y), width=2 * r2a / aspect, height=2 * r2a,
                           fc="white", ec="#16A34A", lw=0.80, ls="--", transform=axD.transAxes, zorder=4))
@@ -518,8 +525,8 @@ def _draw_fig6d_uniform_cards(axD, fig, no_ai: bool = False):
     # 2B Lower pathway: Reference omission or platform shift -> OOD gate & multi-cluster
     axD.add_patch(FancyBboxPatch((0.258, 0.065), 0.232, 0.335, boxstyle="round,pad=0.004,rounding_size=0.018",
                                  fc="#FFF7ED", ec="#D97706", lw=0.80, transform=axD.transAxes, zorder=3))
-    axD.text(0.374, 0.360, "2B  Missing states or assay shift", transform=axD.transAxes,
-             ha="center", va="center", fontsize=6.15, fontweight="bold", color="#9A3412", zorder=10)
+    axD.text(0.374, 0.360, "2B  Open-set / shift (default)", transform=axD.transAxes,
+             ha="center", va="center", fontsize=5.95, fontweight="bold", color="#9A3412", zorder=10)
     # Mini assay microwell grid + arrow into circle with OOD starbursts
     gx0, gy0 = 0.268, 0.130
     for r_i in range(3):
@@ -572,8 +579,8 @@ def _draw_fig6d_uniform_cards(axD, fig, no_ai: bool = False):
         [[px - 0.020, py_b - 0.105], [px + 0.020, py_b - 0.105], [px, py_b - 0.025]],
         closed=True, fc="#64748B", ec="#334155", lw=0.7, transform=axD.transAxes, zorder=6,
     ))
-    axD.text(0.634, 0.095, r"$\hat{\beta}_{\mathrm{tot}}\equiv\hat{\beta}_{\mathrm{sh}}+\hat{\beta}_{\mathrm{wi}}+\hat{\beta}_{\mathrm{unid}}$",
-             transform=axD.transAxes, ha="center", va="center", fontsize=6.1, fontweight="bold", color="#4C1D95", zorder=10)
+    axD.text(0.634, 0.095, r"$\hat{\beta}_{\mathrm{total}}\equiv\hat{\beta}_{\mathrm{shift}}+\hat{\beta}_{\mathrm{within}}+\hat{\beta}_{\mathrm{unident}}$",
+             transform=axD.transAxes, ha="center", va="center", fontsize=5.65, fontweight="bold", color="#4C1D95", zorder=10)
 
     # ---- CARD 4: Three Actionable Outcomes with Icons ----
     pills = [
@@ -694,8 +701,8 @@ def build_figure_1(no_ai: bool = False):
     axB.text(0.136, 0.33, "S1", transform=axB.transAxes, ha="center", va="center", fontsize=6.0, color="white", fontweight="bold", zorder=6)
     axB.text(0.207, 0.33, "S2", transform=axB.transAxes, ha="center", va="center", fontsize=6.0, color="white", fontweight="bold", zorder=6)
     axB.text(0.269, 0.33, "S3*", transform=axB.transAxes, ha="center", va="center", fontsize=6.1, color="white", fontweight="bold", zorder=6)
-    axB.text(0.160, 0.12, "S1 & S2 unchanged (Δ=0); S3* case-only (+2.0)",
-             transform=axB.transAxes, ha="center", va="center", fontsize=6.05, color="#334155", zorder=5)
+    axB.text(0.160, 0.12, r"S3*-exclusive ($\mu_{\mathrm{S1}}=\mu_{\mathrm{S2}}=0$); S3* case-only (+2.0)",
+             transform=axB.transAxes, ha="center", va="center", fontsize=5.75, color="#334155", zorder=5)
 
     axB.add_patch(FancyBboxPatch((0.348, 0.03), 0.305, 0.80, boxstyle="round,pad=0.008,rounding_size=0.024",
                                  fc="#FEF2F2", ec="#B2182B", lw=0.78, transform=axB.transAxes, zorder=2))
@@ -738,44 +745,45 @@ def build_figure_1(no_ai: bool = False):
     yb = np.arange(len(bases)); soft_grid(axC, "x")
     for yi, (a2, a3) in enumerate(zip(v2w, v3w)):
         axC.plot([a3, a2], [yi, yi], color="#94A3B8", lw=1.35, zorder=2)
-    axC.scatter(v2w, yb, s=28, color="#B2182B", zorder=4, label="2-Way")
-    axC.scatter(v3w, yb, s=31, marker="D", color="#0B4F6C", zorder=5, label=r"3-Way ($S_{\mathrm{insuff}}$)")
     for yi, (a2, a3) in enumerate(zip(v2w, v3w)):
         if a2 - a3 > 1.0:
-            axC.text(a3 - 0.7, yi, f"{a3:.1f}", va="center", ha="right", fontsize=5.95,
+            axC.scatter([a2], [yi], s=28, color="#B2182B", zorder=4, label="2-Way" if yi == 0 else None)
+            axC.scatter([a3], [yi], s=31, marker="D", color="#0B4F6C", zorder=5, label=r"3-Way ($S_{\mathrm{insuff}}$)" if yi == 0 else None)
+            axC.text(a3 - 0.75, yi, f"{a3:.1f}", va="center", ha="right", fontsize=5.95,
                      fontweight="bold" if yi == 0 else "normal", color="#0B4F6C")
-            axC.text(a2 + 0.7, yi, f"{a2:.1f}", va="center", ha="left", fontsize=5.9, color="#991B1B")
+            axC.text(a2 + 0.75, yi, f"{a2:.1f}", va="center", ha="left", fontsize=5.9, color="#991B1B")
         else:
-            axC.text(a2 + 0.7, yi, f"{a3:.1f}", va="center", ha="left", fontsize=5.9, color="#475569")
+            # Show overlapping 2-Way (outer crimson ring) and 3-Way (inner navy diamond) clearly with non-colliding label
+            axC.scatter([a2], [yi], s=44, facecolors="none", edgecolors="#B2182B", lw=1.2, zorder=4)
+            axC.scatter([a3], [yi], s=18, marker="D", color="#0B4F6C", zorder=5)
+            axC.text(max(a2, a3) + 1.15, yi, f"{a3:.1f} / {a2:.1f}", va="center", ha="left", fontsize=5.65, color="#475569")
     axC.set_yticks(yb); axC.set_yticklabels(nice_b, fontsize=6.4); axC.invert_yaxis()
-    axC.set_xlim(1.2, 22.8); axC.set_xticks([5, 10, 15, 20])
+    axC.set_xlim(1.2, 24.8); axC.set_xticks([5, 10, 15, 20])
     axC.set_xlabel("Emergent false calls @20% (%)", fontsize=6.6)
     axC.set_title(r"3-Way ($S_{\mathrm{insuff}}$) Gain", pad=17, fontsize=7.4)
     axC.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=6.0, handletextpad=0.2, columnspacing=0.45)
 
-    # ---- Panel D: LOCKED SINGLE-THREAD BMMC 2x2 ABLATION (NO CLUTTERING TEXT BOX!) ----
+    # ---- Panel D: LOCKED SINGLE-THREAD BMMC 2x2 ABLATION (UNIFORM LEGEND-FAITHFUL FOLD COLORS!) ----
     df_fac = pd.read_csv(V17 / "V22_Table1C_BMMC_SameModel_2x2_LockedEnv.tsv", sep="\t")
     df_cp = pd.read_csv(V17 / "V22_Table1D_CrossPlatform_SameModel_2x2_MultiSeed.tsv", sep="\t")
     om_fac = df_fac[(df_fac["RefRegime"] != "Complete_Ref") & (df_fac["Scenario"] != "CaseOnly_EmergentState")]
     piv = (om_fac.groupby(["Method", "Fold"])["FAR_cov10"].mean().unstack() * 100.0)
     ord_d = [
-        ("1_Closed_NoOOD", "Closed", "#64748B"),
-        ("2_AnchorOff_1Bin", "1-Bin\nOff", "#D49B00"),
-        ("3_AnchorOn_1Bin", "1-Bin\nOn", "#E6B422"),
-        ("4_AnchorOff_MultiCluster", "Multi\nOff", "#2B8CBE"),
-        ("5_AnchorOn_MultiCluster", "Multi\nOn", "#0B4F6C"),
+        ("1_Closed_NoOOD", "Closed"),
+        ("2_AnchorOff_1Bin", "1-Bin\nOff"),
+        ("3_AnchorOn_1Bin", "1-Bin\nOn"),
+        ("4_AnchorOff_MultiCluster", "Multi\nOff"),
+        ("5_AnchorOn_MultiCluster", "Multi\nOn"),
     ]
     xd = np.arange(len(ord_d)); soft_grid(axD, "y")
-    fa_d = [float(piv.loc[k, "FoldA_TestD6toD9"]) for k, _, _ in ord_d]
-    fb_d = [float(piv.loc[k, "FoldB_TestD2toD5"]) for k, _, _ in ord_d]
-    cols_d = [c for _, _, c in ord_d]
-    axD.bar(xd - 0.18, fa_d, width=0.34, color=cols_d, alpha=0.92, zorder=4)
+    fa_d = [float(piv.loc[k, "FoldA_TestD6toD9"]) for k, _ in ord_d]
+    fb_d = [float(piv.loc[k, "FoldB_TestD2toD5"]) for k, _ in ord_d]
+    axD.bar(xd - 0.18, fa_d, width=0.34, color="#0B4F6C", alpha=0.92, zorder=4)
     axD.bar(xd + 0.18, fb_d, width=0.32, color="#CBD5E1", edgecolor="#475569", lw=0.6, zorder=3)
     for xi, (va, vb) in enumerate(zip(fa_d, fb_d)):
-        axD.text(xi - 0.18, va + 1.2, f"{va:.1f}", ha="center", va="bottom", fontsize=6.05,
+        axD.text(xi - 0.18, va + 1.2, f"{va:.1f}", ha="center", va="bottom", fontsize=5.95,
                  fontweight="bold" if xi == 4 else "normal", color="#0B4F6C" if xi == 4 else "#0F172A")
-        if vb >= 1.5:
-            axD.text(xi + 0.18, vb + 1.2, f"{vb:.1f}", ha="center", va="bottom", fontsize=5.8, color="#475569")
+        axD.text(xi + 0.18, vb + 1.2, f"{vb:.1f}", ha="center", va="bottom", fontsize=5.6, color="#475569")
     axD.set_xticks(xd); axD.set_xticklabels([x[1] for x in ord_d], fontsize=6.15)
     axD.set_ylabel("BMMC 16-Omit FAR@10% (%)", fontsize=6.6); axD.set_ylim(0, 54)
     axD.set_title("BMMC 2×2 + Closed", pad=17, fontsize=7.4)
@@ -812,9 +820,11 @@ def build_figure_1(no_ai: bool = False):
     axE1.set_title("Wilk Seq-Well (5 Seeds)", pad=17, fontsize=7.4)
     axE1.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=5.85, handletextpad=0.15, columnspacing=0.45)
 
-    # E2 (Bottom): 1-Bin FAR@10% (↓) AND Multi-Cluster FAR@10% (↑) across all 5 seeds!
+    # E2 (Bottom): 1-Bin FAR@10% (↓), Multi-Cluster FAR@10% (↑), and Closed_NoOOD reference across 5 seeds!
     soft_grid(axE2, "y")
     b1_off_s, b1_on_s, mc_off_s, mc_on_s = [], [], [], []
+    cl_mean = float(w5[w5["Method"] == "1_Closed_NoOOD"]["FAR_cov10"].mean()) * 100.0
+    axE2.axhline(cl_mean, color="#64748B", ls=":", lw=0.95, zorder=2, label=f"Closed ({cl_mean:.1f}%)")
     for sd in seeds:
         sub = w5[w5["Seed"] == sd].set_index("Method")
         b1o, b1n = float(sub.loc["2_AnchorOff_1Bin", "FAR_cov10"]) * 100.0, float(sub.loc["3_AnchorOn_1Bin", "FAR_cov10"]) * 100.0
@@ -826,14 +836,14 @@ def build_figure_1(no_ai: bool = False):
     axE2.scatter(np.ones(len(seeds)), b1_on_s, s=16, marker="^", color="#D49B00", zorder=5)
     axE2.scatter(np.zeros(len(seeds)), mc_off_s, s=16, marker="o", color="#1B9E77", zorder=6, label="Multi-Cl. (↑)")
     axE2.scatter(np.ones(len(seeds)), mc_on_s, s=16, marker="o", color="#1B9E77", zorder=6)
-    axE2.text(-0.07, np.mean(b1_off_s), f"{np.mean(b1_off_s):.1f}%", ha="right", va="center", fontsize=5.95, fontweight="bold", color="#9E7022")
-    axE2.text(1.07, np.mean(b1_on_s) + 0.3, f"{np.mean(b1_on_s):.1f}%", ha="left", va="center", fontsize=5.95, fontweight="bold", color="#9E7022")
-    axE2.text(-0.07, np.mean(mc_off_s), f"{np.mean(mc_off_s):.1f}%", ha="right", va="center", fontsize=5.95, fontweight="bold", color="#0F766E")
-    axE2.text(1.07, np.mean(mc_on_s) - 0.3, f"{np.mean(mc_on_s):.1f}%", ha="left", va="center", fontsize=5.95, fontweight="bold", color="#0F766E")
-    axE2.set_xlim(-0.46, 1.46); axE2.set_ylim(-0.4, 10.6); axE2.set_yticks([0, 5, 10])
+    axE2.text(-0.07, np.mean(b1_off_s), f"{np.mean(b1_off_s):.1f}%", ha="right", va="center", fontsize=5.85, fontweight="bold", color="#9E7022")
+    axE2.text(1.07, np.mean(b1_on_s) + 0.3, f"{np.mean(b1_on_s):.1f}%", ha="left", va="center", fontsize=5.85, fontweight="bold", color="#9E7022")
+    axE2.text(-0.07, np.mean(mc_off_s), f"{np.mean(mc_off_s):.1f}%", ha="right", va="center", fontsize=5.85, fontweight="bold", color="#0F766E")
+    axE2.text(1.07, np.mean(mc_on_s) - 0.1, f"{np.mean(mc_on_s):.1f}%", ha="left", va="center", fontsize=5.85, fontweight="bold", color="#0F766E")
+    axE2.set_xlim(-0.46, 1.46); axE2.set_ylim(-0.4, 11.4); axE2.set_yticks([0, 5, 10])
     axE2.set_xticks([0, 1]); axE2.set_xticklabels(["Anc Off", "Anc On"], fontsize=6.3)
     axE2.set_ylabel("FAR@10%", fontsize=6.4, labelpad=2)
-    axE2.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD5E1", fontsize=5.55, handletextpad=0.15, borderpad=0.22, labelspacing=0.15)
+    axE2.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD5E1", fontsize=5.1, handletextpad=0.15, borderpad=0.20, labelspacing=0.12)
 
     # Pure-vector no_ai=True is now the PRIMARY Springer Nature / Genome Biology submission figure!
     save_fig_exact(fig, FIG_DIR if no_ai else NOAI_DIR, "Figure_1" if no_ai else "Figure_1_illustrated", make_tif=no_ai)
@@ -878,11 +888,13 @@ def build_figure_2():
         else:
             axA.text(cx, cy, nice_st.get(s, s), fontsize=6.4, fontweight="bold", ha="center", va="center",
                      color="#0F172A", bbox=dict(boxstyle="round,pad=0.13", fc="white", ec=st_cols[k], lw=0.6, alpha=0.90))
-    axA.scatter(um[is_ood, 0], um[is_ood, 1], s=5.2, facecolors="none", edgecolors="#0F172A", lw=0.28, alpha=0.32, label="OpenKit OOD", rasterized=True)
+    axA.scatter(um[is_ood, 0], um[is_ood, 1], s=5.2, facecolors="none", edgecolors="#0F172A", lw=0.28, alpha=0.35, rasterized=True)
     frame_panel(axA); axA.set_xticks([]); axA.set_yticks([])
     axA.set_xlabel("UMAP 1", fontsize=7.1); axA.set_ylabel("UMAP 2", fontsize=7.1)
     axA.set_title("BMMC Fold A (D6–D9; Omit Myeloid* + B*)", pad=5, fontsize=7.8)
-    axA.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92, edgecolor="#CBD5E1", fontsize=6.4, markerscale=1.8)
+    ood_proxy = plt.Line2D([0], [0], marker="o", linestyle="none", markersize=4.8,
+                           markerfacecolor="none", markeredgecolor="#0F172A", markeredgewidth=0.95, label="OpenKit OOD")
+    axA.legend(handles=[ood_proxy], loc="lower right", frameon=True, facecolor="white", framealpha=0.94, edgecolor="#CBD5E1", fontsize=6.4)
 
     cm = z["cm"].astype(float); pnames = list(z["pred_names"]); k_ref = int(z["k_ref"])
     row_n = cm.sum(axis=1).astype(int)
@@ -918,7 +930,7 @@ def build_figure_2():
     meth_order = [
         ("OpenKit", "OpenKit_v2_EB", "c"), ("scANVI OpenOOD†", "scANVI_3Way_OpenOOD_EB", "t"),
         ("scPoli OpenOOD†", "scPoli_3Way_OpenOOD_EB", "t"), ("Harmony 3-Way", "Harmony_Transfer_3Way_EB", "c"),
-        ("scPoli Closed†", "scPoli_3Way_Closed_EB", "t"), ("OpenKit-Proto", "OpenKit_v1_Legacy", "c"),
+        ("scPoli Closed†", "scPoli_3Way_Closed_EB", "t"), ("RefPCA-Uncal", "OpenKit_v1_Legacy", "c"),
         ("CellTypist 3-Way", "CellTypist_L2_3Way_EB", "c"), ("scANVI Closed†", "scANVI_3Way_Closed_EB", "t"),
         ("SingleR 3-Way", "SingleR_Spearman_3Way_EB", "c"), ("Simple 1-Bin", "Simple_1Bin_Unk_3Way_EB", "c"),
     ]
@@ -929,14 +941,16 @@ def build_figure_2():
             fa, fb = float(tbl.loc[mkey, "FoldA_TestD6toD9"]), float(tbl.loc[mkey, "FoldB_TestD2toD5"])
             col = PAL[mkey]
             ax.plot([fb, fa], [yi, yi], color=col, lw=1.5 if yi == 0 else 1.1, alpha=0.85, zorder=3)
-            ax.scatter([fa], [yi], s=36 if yi == 0 else 26, marker="o", color=col,
+            # Draw larger hollow diamond first when fa & fb are very close so both markers remain visible
+            z_fb = 4 if abs(fa - fb) < 1.2 else 6
+            ax.scatter([fb], [yi], s=38 if abs(fa - fb) < 1.2 else (32 if yi == 0 else 24), marker="D", facecolors="white",
+                       edgecolors=col, lw=1.05, zorder=z_fb, label="Fold B (D2–D5)" if yi == 0 else None)
+            ax.scatter([fa], [yi], s=32 if yi == 0 else 24, marker="o", color=col,
                        edgecolors="#0F172A" if yi == 0 else "white", lw=0.6, zorder=5, label="Fold A (D6–D9)" if yi == 0 else None)
-            ax.scatter([fb], [yi], s=32 if yi == 0 else 24, marker="D", facecolors="white",
-                       edgecolors=col, lw=1.05, zorder=6, label="Fold B (D2–D5)" if yi == 0 else None)
-            ax.text(max(fa, fb) + 1.1, yi, f"{fa:.1f} / {fb:.1f}", va="center", ha="left", fontsize=6.25,
+            ax.text(max(fa, fb) + 1.85, yi, f"{fa:.1f} / {fb:.1f}", va="center", ha="left", fontsize=6.15,
                     fontweight="bold" if yi == 0 else "normal", color="#0B4F6C" if yi == 0 else "#334155")
         ax.set_yticks(ym); ax.set_yticklabels([x[0] for x in meth_order], fontsize=6.5); ax.invert_yaxis()
-        ax.set_xlim(-1.5, 53.5); ax.set_xticks([0, 10, 20, 30, 40, 50])
+        ax.set_xlim(-1.5, 55.5); ax.set_xticks([0, 10, 20, 30, 40, 50])
         ax.set_xlabel(xlabel, fontsize=7.0); ax.set_title(title, pad=19 if show_leg else 5, fontsize=7.8)
         if show_leg:
             ax.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=6.5, handletextpad=0.3)
@@ -961,9 +975,10 @@ def build_figure_2():
         axD.plot(covs, subB, marker=mk, ms=2.6, lw=lw * 0.72, ls="--", color=PAL[m], alpha=0.55, zorder=3)
     axD.set_xticks(covs); axD.set_xticklabels(["10%", "20%", "30%", "50%"], fontsize=6.8)
     axD.set_xlabel("Pre-specified reporting coverage", fontsize=7.1); axD.set_ylabel("BMMC 16-Omit Mean FAR (%)", fontsize=7.1)
-    axD.set_ylim(-2, 84); axD.set_title("16-Omit Risk–Coverage\n(Fold A solid, Fold B dashed)", pad=5, fontsize=7.8)
-    axD.legend(loc="center left", bbox_to_anchor=(0.015, 0.66), frameon=True, facecolor="white",
-               framealpha=0.95, edgecolor="#CBD5E1", fontsize=6.25, ncol=1, labelspacing=0.25)
+    axD.set_ylim(-2, 108); axD.set_title("16-Omit Risk–Coverage\n(Fold A solid, Fold B dashed)", pad=5, fontsize=7.8)
+    axD.legend(loc="upper left", bbox_to_anchor=(0.015, 0.99), frameon=True, facecolor="white",
+               framealpha=0.95, edgecolor="#CBD5E1", fontsize=5.55, ncol=2, labelspacing=0.18,
+               columnspacing=0.65, handletextpad=0.30)
 
     save_fig_exact(fig, FIG_DIR, "Figure_2")
 
@@ -1009,21 +1024,21 @@ def build_figure_3():
     axA11.scatter(um[~v1_d, 0], um[~v1_d, 1], s=0.8, color="#CBD5E1", alpha=0.40, rasterized=True)
     axA11.scatter(um[v1_d & (~unm), 0], um[v1_d & (~unm), 1], s=1.1, color="#B2182B", alpha=0.62, rasterized=True)
     axA11.scatter(um[v1_d & unm, 0], um[v1_d & unm, 1], s=1.9, color="#D95F02", alpha=0.92, rasterized=True)
-    axA11.set_title("Proto Dist: 73.5%", fontsize=7.0, color="#991B1B", pad=3)
+    axA11.set_title("RefPCA Dist: 73.5%", fontsize=7.0, color="#991B1B", pad=3)
     axA11.set_ylabel("UMAP 2", fontsize=6.6)
 
     # Top-right: v2.0 Distance Gate
     axA12.scatter(um[~v2_d, 0], um[~v2_d, 1], s=0.8, color="#CBD5E1", alpha=0.40, rasterized=True)
     axA12.scatter(um[v2_mod_dist, 0], um[v2_mod_dist, 1], s=1.5, color="#0B4F6C", alpha=0.80, rasterized=True)
     axA12.scatter(um[v2_d & unm, 0], um[v2_d & unm, 1], s=2.0, color="#D95F02", alpha=0.92, rasterized=True)
-    axA12.set_title("OpenKit Dist: 1.65%", fontsize=7.0, color="#0B4F6C", pad=3)
+    axA12.set_title("OpenKit Dist: 1.7%", fontsize=7.0, color="#0B4F6C", pad=3)
 
     # Bottom-left: v1.0 Union OOD (modeled dist in crimson, modeled conf-only in sky blue, unmodeled* in orange!)
     axA21.scatter(um[~v1_u, 0], um[~v1_u, 1], s=0.8, color="#CBD5E1", alpha=0.40, rasterized=True)
     axA21.scatter(um[v1_u & (~v1_d) & (~unm), 0], um[v1_u & (~v1_d) & (~unm), 1], s=1.1, color="#2B8CBE", alpha=0.65, rasterized=True)
     axA21.scatter(um[v1_d & (~unm), 0], um[v1_d & (~unm), 1], s=1.1, color="#B2182B", alpha=0.62, rasterized=True)
     axA21.scatter(um[v1_u & unm, 0], um[v1_u & unm, 1], s=1.9, color="#D95F02", alpha=0.92, rasterized=True)
-    axA21.set_title("Proto Union: 76.1%", fontsize=7.0, color="#991B1B", pad=3)
+    axA21.set_title("RefPCA Union: 76.1%", fontsize=7.0, color="#991B1B", pad=3)
     axA21.set_xlabel("UMAP 1", fontsize=6.6); axA21.set_ylabel("UMAP 2", fontsize=6.6)
 
     # Bottom-right: v2.0 Union OOD — STRICTLY COLORED BY EXACT GATE SOURCE (navy=dist 149, sky=conf-only 1,191, orange=unmodeled*)!
@@ -1040,13 +1055,13 @@ def build_figure_3():
     fig.legend(
         handles=[
             patches.Patch(color="#CBD5E1", label="In-dist"),
-            patches.Patch(color="#B2182B", label="Proto Dist"),
+            patches.Patch(color="#B2182B", label="RefPCA Dist"),
             patches.Patch(color="#0B4F6C", label="OpenKit Dist"),
             patches.Patch(color="#2B8CBE", label="Conf-only"),
             patches.Patch(color="#D95F02", label="Unmodeled*"),
         ],
         loc="upper left", bbox_to_anchor=(0.032, 0.992), ncol=5, frameon=False,
-        fontsize=6.2, handlelength=0.9, handletextpad=0.25, columnspacing=0.50,
+        fontsize=6.1, handlelength=0.9, handletextpad=0.25, columnspacing=0.45,
     )
 
     ood_fix = pd.read_csv(DEV / "V16_TableS1C_CrossPlatform_v1_vs_v2_OODFix_Summary.tsv", sep="\t")
@@ -1068,17 +1083,18 @@ def build_figure_3():
         axB.plot([d2, d1], [yi - 0.17, yi - 0.17], color="#0B4F6C", lw=1.45, zorder=3)
         if np.isfinite(u1):
             axB.plot([u2, u1], [yi + 0.17, yi + 0.17], color="#D95F02", lw=1.25, ls="--", zorder=2)
-    axB.scatter([r[1] for r in b_rows], yb - 0.17, s=32, color="#B2182B", zorder=5, label="Proto Dist")
+    axB.scatter([r[1] for r in b_rows], yb - 0.17, s=32, color="#B2182B", zorder=5, label="RefPCA Dist")
     axB.scatter([r[2] for r in b_rows], yb - 0.17, s=34, marker="D", color="#0B4F6C", zorder=6, label="OpenKit Dist")
-    axB.scatter([r[3] for r in b_rows], yb + 0.17, s=30, facecolors="white", edgecolors="#B2182B", lw=1.05, zorder=5, label="Proto Union")
+    axB.scatter([r[3] for r in b_rows], yb + 0.17, s=30, facecolors="white", edgecolors="#B2182B", lw=1.05, zorder=5, label="RefPCA Union")
     axB.scatter([r[4] for r in b_rows], yb + 0.17, s=32, marker="D", facecolors="white", edgecolors="#D95F02", lw=1.15, zorder=6, label="OpenKit Union")
     axB.text(73.2, 3.17, "71.6%\n(low-conf)", va="center", ha="left", fontsize=6.2, color="#9A3412", fontweight="bold")
     axB.text(77.5, -0.22, "73.5→1.7%", va="center", ha="left", fontsize=6.2, color="#0B4F6C", fontweight="bold")
+    axB.text(18.0, 4.17, "14.7% (RefPCA Union N/A)", va="center", ha="left", fontsize=5.65, style="italic", color="#64748B")
     axB.set_yticks(yb); axB.set_yticklabels([r[0] for r in b_rows], fontsize=6.6); axB.invert_yaxis()
     axB.set_xlim(-3, 106); axB.set_ylim(4.65, -0.60)
-    axB.set_xlabel("Cells flagged OOD (%) — Dist vs Union", fontsize=7.1)
-    axB.set_title("Cross-Platform Gate Fix (Dist & Union)", pad=20, fontsize=7.9)
-    axB.legend(loc="lower center", bbox_to_anchor=(0.46, 1.01), ncol=4, frameon=False, fontsize=6.25, handletextpad=0.15, columnspacing=0.42)
+    axB.set_xlabel("Cells flagged OOD (%) — Dist vs Union (*external)", fontsize=6.8)
+    axB.set_title("Cross-Platform Gate Fix (Dist & Union)", pad=28, fontsize=7.9)
+    axB.legend(loc="lower center", bbox_to_anchor=(0.46, 1.01), ncol=2, frameon=False, fontsize=5.95, handletextpad=0.18, columnspacing=0.65)
 
     wilk_ood = pd.read_csv(DEV / "V16_TableA2_Wilk44721_v2_OODGate_Breakdown.tsv", sep="\t").sort_values("v2_OOD_Union")
     unm_set = {"RBC", "Platelet", "Granulocyte", "gd T"}
@@ -1086,7 +1102,7 @@ def build_figure_3():
     axC.barh(yc, wilk_ood["v2_OOD_Union"] * 100, height=0.68,
              color=["#D95F02" if s in unm_set else "#5B9BD5" for s in wilk_ood["Author_Coarse13"]], alpha=0.90, zorder=3)
     axC.barh(yc, wilk_ood["v2_OOD_SphDist"] * 100, height=0.30, color="#0F172A", zorder=4)
-    axC.set_yticks(yc); axC.set_yticklabels([f"{s}*" if s in unm_set else s for s in wilk_ood["Author_Coarse13"]], fontsize=6.5)
+    axC.set_yticks(yc); axC.set_yticklabels([("Plasmablast" if s == "PB" else (f"{s}*" if s in unm_set else s)) for s in wilk_ood["Author_Coarse13"]], fontsize=6.5)
     axC.set_xlabel("Cells flagged OOD (%)", fontsize=7.1); axC.set_xlim(0, 82)
     axC.set_title("Wilk OOD Specificity (Top-4*)", pad=5, fontsize=7.8)
     for yi, v in enumerate(wilk_ood["v2_OOD_Union"] * 100):
@@ -1125,12 +1141,20 @@ def build_figure_3():
                 ax.plot([hi, hi], [yi - 0.15, yi + 0.15], color=col_hex, lw=0.95, zorder=5)
             else:
                 ax.scatter([XHI], [yi], s=22, marker=">", facecolors="white", edgecolors=col_hex, lw=1.0, zorder=7)
-            # Clean non-overlapping value label above each point (plus exact CI bounds if clipped!)
+            # Clean non-overlapping value label above each point (opaque white halo; shift off x=0 dashed line!)
             clipped = (lo < XLO) or (hi > XHI)
             lbl = f"{pt:+.1f} [{lo:.0f},{hi:+.0f}]" if clipped else f"{pt:+.1f}"
-            ax.text(pt, yi - 0.25, lbl, ha="center", va="bottom", fontsize=5.75,
+            x_txt = pt
+            ha_txt = "center"
+            if not clipped and -9.0 < pt < 0.0:
+                x_txt = pt - 3.0; ha_txt = "right"
+            elif not clipped and 0.0 <= pt < 9.0:
+                x_txt = pt + 3.0; ha_txt = "left"
+            elif clipped:
+                x_txt = min(max(pt, XLO + 22.0), -10.0)
+            ax.text(x_txt, yi - 0.24, lbl, ha=ha_txt, va="bottom", fontsize=5.65,
                     fontweight="bold" if clipped else "normal", color="#0F172A",
-                    bbox=dict(boxstyle="round,pad=0.05", fc="white", ec="none", alpha=0.82), zorder=8)
+                    bbox=dict(boxstyle="round,pad=0.06", fc="white", ec="none", alpha=0.96), zorder=10)
         ax.set_yticks(yd)
         if show_yticks:
             ax.set_yticklabels([x[0] for x in d_items], fontsize=6.4)
@@ -1146,7 +1170,7 @@ def build_figure_3():
     _draw_single_forest(axD10, "Delta_FAR10_pp", "CI95_FAR10_Lo_pp", "CI95_FAR10_Hi_pp", "#0B4F6C", "o",
                         "ΔFAR@10% (n=12–13; ←/→ clipped)", show_yticks=True)
     _draw_single_forest(axD20, "Delta_FAR20_pp", "CI95_FAR20_Lo_pp", "CI95_FAR20_Hi_pp", "#D95F02", "s",
-                        "ΔFAR@20% (exact CIs in Table 3)", show_yticks=False)
+                        "ΔFAR@20% (exact CIs in Table 2)", show_yticks=False)
 
     save_fig_exact(fig, FIG_DIR, "Figure_3")
 
@@ -1158,15 +1182,15 @@ def build_figure_3():
 def build_figure_4():
     H_MM = 166.0
     fig = plt.figure(figsize=(W_FULL, H_MM * MM_TO_IN))
-    axA = fig.add_axes([0.220, 0.728, 0.515, 0.220])
-    axB = fig.add_axes([0.075, 0.382, 0.905, 0.194])
-    axC = fig.add_axes([0.082, 0.062, 0.395, 0.244])
-    axD = fig.add_axes([0.585, 0.062, 0.395, 0.244])
+    axA = fig.add_axes([0.232, 0.708, 0.470, 0.244])
+    axB = fig.add_axes([0.075, 0.378, 0.905, 0.190])
+    axC = fig.add_axes([0.082, 0.062, 0.395, 0.240])
+    axD = fig.add_axes([0.585, 0.062, 0.395, 0.240])
 
     grid_label(fig, "A", 0.008, 0.992)
-    grid_label(fig, "B", 0.008, 0.635)
-    grid_label(fig, "C", 0.008, 0.340)
-    grid_label(fig, "D", 0.505, 0.340)
+    grid_label(fig, "B", 0.008, 0.626)
+    grid_label(fig, "C", 0.008, 0.336)
+    grid_label(fig, "D", 0.505, 0.336)
 
     jk_m = pd.read_csv(V17 / "V20_TableP1C_MARSseq66d_FullySymmetricCellTypistJK.tsv", sep="\t")
     jk_l = pd.read_csv(V17 / "V20_TableP2C_Liu46d_FullySymmetricCellTypistJK.tsv", sep="\t")
@@ -1183,10 +1207,12 @@ def build_figure_4():
         ("Liu 46d vs CellTypist", jk_l[jk_l["GeneSet"] == "AllExpressed"], "CellTypist_L2_3Way_EB", "Full_Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", False),
         ("RA Blood 36d vs Harmony", jk_r[(jk_r["Regime"] == "Natural_8LeukocyteRef_SexAgeBatchAdj") & (jk_r["GeneSet"] == "AllExpressed")], "Harmony_Transfer_3Way_EB", "Full_Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", False),
         ("Pure 39-ADT vs Harmony", jk_p5[(jk_p5["Regime"] == "Pure39ADT_OmitMonoBPB") & (jk_p5["GeneSet"] == "MarkerExcluded")], "Harmony_Transfer_3Way_EB", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Subsets_AURC", False),
-        ("E-MTAB CanGate* vs scANVI†", jk_em_can, "scANVI_3Way_OpenOOD_EB", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
-        ("E-MTAB CanGate* vs scAdam†", jk_em_can, "scAdam_1Bin_3Way_EB", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
-        ("E-MTAB CrossSite* vs scANVI†", jk_em_xs, "scANVI_3Way_OpenOOD_EB", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
-        ("E-MTAB CrossSite* vs PB", jk_em_xs, "Pseudobulk_EB_DE", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
+        ("E-MTAB CanGate* vs scANVI Open†", jk_em_can, "scANVI_3Way_OpenOOD_EB", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
+        ("E-MTAB CanGate* vs scAdam 1-Bin†", jk_em_can, "scAdam_1Bin_3Way_EB", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
+        ("E-MTAB CanGate* vs OK 1-Bin", jk_em_can, "OpenKit_v2_1Bin_EB", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
+        ("E-MTAB CanGate* vs Whole PB", jk_em_can, "Pseudobulk_EB_DE", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
+        ("E-MTAB CrossSite* vs scANVI Open†", jk_em_xs, "scANVI_3Way_OpenOOD_EB", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
+        ("E-MTAB CrossSite* vs Whole PB", jk_em_xs, "Pseudobulk_EB_DE", "Delta_AURC", "CI95_AURC_Lo", "CI95_AURC_Hi", "Win_Blocks_AURC", True),
     ]
     a_rows = []
     for clbl, dfj, comp, cpt, clo, chi, cw, is_em in a_specs:
@@ -1198,13 +1224,13 @@ def build_figure_4():
     ya = np.arange(len(a_rows)); soft_grid(axA, "x"); axA.axvline(0.0, color="#334155", ls="--", lw=0.9)
     axA.axhline(5.5, color="#94A3B8", ls=":", lw=0.8)
     for yi, (_, pt, lo, hi, wins, is_em) in enumerate(a_rows):
-        col = "#0F766E" if is_em else "#0B4F6C"
-        axA.errorbar(pt, yi, xerr=[[max(pt - lo, 0)], [max(hi - pt, 0)]], fmt="s" if is_em else "o", color=col, ms=4.1, lw=1.25, capsize=2.1, zorder=5)
-        axA.text(1.03, yi, f"{pt:+.4f} [{lo:+.3f}, {hi:+.3f}]  ({wins})", transform=axA.get_yaxis_transform(), va="center", ha="left", fontsize=5.95, fontweight="bold" if is_em else "normal", color="#0F766E" if is_em else "#0F172A")
-    axA.text(1.03, -0.78, "ΔAURC [95% CI]  (wins)", transform=axA.get_yaxis_transform(), va="bottom", ha="left", fontsize=6.1, fontweight="bold", color="#0B4F6C")
-    axA.set_yticks(ya); axA.set_yticklabels([r[0] for r in a_rows], fontsize=6.05); axA.invert_yaxis()
-    axA.set_xlim(-0.245, 0.215); axA.set_xlabel("Paired ΔAURC (< 0 favors OpenKit; *E-MTAB 96d; †GPU upstream preds fixed)", fontsize=6.4)
-    axA.set_title("Retrospective Symmetric & Blinded 96-Donor 192-ADT Paired Jackknife", pad=12, fontsize=7.5)
+        col = "#B2182B" if lo > 0 else ("#0F766E" if is_em else "#0B4F6C")
+        axA.errorbar(pt, yi, xerr=[[max(pt - lo, 0)], [max(hi - pt, 0)]], fmt="s" if is_em else "o", color=col, ms=3.8, lw=1.15, capsize=1.9, zorder=5)
+        axA.text(1.03, yi, f"{pt:+.4f} [{lo:+.4f}, {hi:+.4f}] ({wins})", transform=axA.get_yaxis_transform(), va="center", ha="left", fontsize=5.35, fontweight="bold" if (is_em or lo > 0) else "normal", color=col if lo > 0 else ("#0F766E" if is_em else "#0F172A"))
+    axA.text(1.03, -0.78, "ΔAURC [95% CI] (wins)", transform=axA.get_yaxis_transform(), va="bottom", ha="left", fontsize=5.8, fontweight="bold", color="#0B4F6C")
+    axA.set_yticks(ya); axA.set_yticklabels([r[0] for r in a_rows], fontsize=5.6); axA.invert_yaxis()
+    axA.set_xlim(-0.245, 0.215); axA.set_xlabel("Paired ΔAURC (< 0 favors OpenKit; *E-MTAB 96d; †GPU upstream preds fixed)", fontsize=6.25)
+    axA.set_title("Retrospective Symmetric & Blinded 96-Donor 192-ADT Paired Jackknife", pad=11, fontsize=7.5)
 
     p5a = pd.read_csv(V17 / "V17_TableP5A_GSE155673_Pure39ADT_ZeroRNA_FullComparison.tsv", sep="\t")
     p5_om = p5a[(p5a["Regime"] == "Pure39ADT_OmitMonoBPB") & (p5a["GeneSet"] == "MarkerExcluded")].set_index("Method")
@@ -1216,7 +1242,7 @@ def build_figure_4():
     xb = np.arange(len(ord_b)); soft_grid(axB, "y")
     v_om = [float(p5_om.loc[m, "FAR_cov10"]) * 100 for m in ord_b]
     v_na = [float(p5_na.loc[m, "FAR_cov10"]) * 100 for m in ord_b]
-    axB.bar(xb - 0.19, v_om, width=0.36, color=[PAL[m] for m in ord_b], label="Omit Mono+B+PB (genuine omission)", zorder=4)
+    axB.bar(xb - 0.19, v_om, width=0.36, color=[PAL[m] for m in ord_b], label="Omit Mono+B+Plasmablast (genuine omission)", zorder=4)
     axB.bar(xb + 0.19, v_na, width=0.34, color="#CBD5E1", edgecolor="#475569", lw=0.6, label="Coarse 8-Gate (no CD41/CD235a)", zorder=3)
     for xi, (vo, vn) in enumerate(zip(v_om, v_na)):
         axB.text(xi - 0.19, vo + 1.0, f"{vo:.1f}%", ha="center", va="bottom", fontsize=6.4,
@@ -1238,21 +1264,30 @@ def build_figure_4():
                     color=PAL.get(m, "#555"), edgecolors="#0F172A" if is_k else "white", lw=0.55, zorder=6 if is_k else 4)
     la_i = la.set_index("Method")
     for m, (tx, ty, bld, col) in {
-        "OpenKit_v2_EB": (14.4, 58.2, True, "#0B4F6C"), "Pseudobulk_EB_DE": (15.0, 83.2, True, "#B2182B"),
-        "scANVI_3Way_OpenOOD_EB": (7.3, 76.2, False, "#0F766E"), "Harmony_Transfer_3Way_EB": (18.0, 68.5, False, "#9A3412"),
-        "SingleR_Spearman_3Way_EB": (16.5, 77.2, False, "#3F6212"), "CellTypist_L2_3Way_EB": (9.8, 50.2, False, "#9D174D"),
+        "OpenKit_v2_EB": (14.4, 57.5, True, "#0B4F6C"),
+        "Pseudobulk_EB_DE": (16.2, 84.5, True, "#B2182B"),
+        "scANVI_3Way_OpenOOD_EB": (6.5, 69.0, False, "#0F766E"),
+        "scANVI_3Way_1BinUnk_EB": (6.5, 61.5, False, "#2D8A6B"),
+        "scANVI_3Way_Closed_EB": (14.2, 74.5, False, "#478A78"),
+        "Simple_1Bin_Unk_3Way_EB": (6.6, 76.2, False, "#A16207"),
+        "Hard_LogReg_3Way_EB": (7.2, 81.0, False, "#78350F"),
+        "Scanpy_Ingest_3Way_EB": (13.8, 80.5, False, "#5B21B6"),
+        "kNN_Neighborhood_DE": (14.6, 62.5, False, "#0369A1"),
+        "Harmony_Transfer_3Way_EB": (18.8, 68.0, False, "#9A3412"),
+        "SingleR_Spearman_3Way_EB": (18.4, 76.0, False, "#3F6212"),
+        "CellTypist_L2_3Way_EB": (10.0, 49.5, False, "#9D174D"),
     }.items():
         if m in la_i.index:
             axC.annotate(SHORT[m], xy=(la_i.loc[m, "FAR_FDR05"] * 100, la_i.loc[m, "Power_FDR05"] * 100),
-                         xytext=(tx, ty), fontsize=6.4, fontweight="bold" if bld else "normal", color=col,
-                         arrowprops=dict(arrowstyle="-", lw=0.58, color="#64748B"))
-    axC.set_xlim(6.5, 28.0); axC.set_ylim(47, 89)
-    axC.set_xlabel(r"Empirical FAR at $\mathrm{FDR}\leq 0.05$ (%)", fontsize=7.0)
-    axC.set_ylabel(r"Recall / Power at $\mathrm{FDR}\leq 0.05$ (%)", fontsize=7.0)
+                         xytext=(tx, ty), fontsize=5.35 if not bld else 6.0, fontweight="bold" if bld else "normal", color=col,
+                         arrowprops=dict(arrowstyle="-", lw=0.5, color="#94A3B8"))
+    axC.set_xlim(6.3, 28.0); axC.set_ylim(47, 89.5)
+    axC.set_xlabel(r"Empirical FAR at nominal $\mathrm{FDR}\leq 0.05$ (%)", fontsize=6.9)
+    axC.set_ylabel(r"Recall / Power at nominal $\mathrm{FDR}\leq 0.05$ (%)", fontsize=6.9)
     axC.set_title("Liu 46d (~COVID+Age+Sex): Error–Power Trade-Off", pad=5, fontsize=7.8)
-    axC.text(0.97, 0.04, "OpenKit vs PB: FAR 24.8%→11.5%\nRecall 81.4%→64.2% (n=785)",
-             transform=axC.transAxes, ha="right", va="bottom", fontsize=6.2, fontweight="bold", color="#0B4F6C",
-             bbox=dict(boxstyle="round,pad=0.20", fc="#F0F6FA", ec="#0B4F6C", lw=0.58))
+    axC.text(0.97, 0.04, "OpenKit vs PB: FAR 24.8%→11.5%\nRecall 81.4%→64.2% (785 TP / 887 calls)",
+             transform=axC.transAxes, ha="right", va="bottom", fontsize=5.8, fontweight="bold", color="#0B4F6C",
+             bbox=dict(boxstyle="round,pad=0.18", fc="#F0F6FA", ec="#0B4F6C", lw=0.58))
 
     bio = pd.read_csv(PROSP / "V16_TableP2D_Liu46d_AgeSexAdj_BiologicalDiscovery_3000Genes.tsv", sep="\t")
     ts, tw = bio["true_beta_shift"].abs(), bio["true_beta_within"].abs()
@@ -1277,8 +1312,8 @@ def build_figure_4():
             axD.annotate(gn, xy=(gx, gy), xytext=(gx + ox, gy + oy), fontsize=6.4, fontweight="bold", color="#0F172A",
                          arrowprops=dict(arrowstyle="-", lw=0.6, color="#475569"))
     axD.set_xlim(-0.55, 0.65); axD.set_ylim(-1.1, 1.1)
-    axD.set_xlabel(r"Age+Sex-adjusted $\hat{\beta}_{\mathrm{shift}}$ (Liu 46d)", fontsize=7.0)
-    axD.set_ylabel(r"Age+Sex-adjusted $\hat{\beta}_{\mathrm{within}}$", fontsize=7.0)
+    axD.set_xlabel(r"OpenKit Age+Sex-adj. $\hat{\beta}_{\mathrm{shift}}$ (Liu 46d)", fontsize=6.8)
+    axD.set_ylabel(r"OpenKit Age+Sex-adj. $\hat{\beta}_{\mathrm{within}}$", fontsize=6.8)
     axD.set_title("Author-Annotated Reference Attribution (Liu 46d)", pad=5, fontsize=7.8)
     axD.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.94, edgecolor="#CBD5E1", fontsize=6.2)
 
@@ -1341,21 +1376,21 @@ def build_figure_5():
         axB1.text(xi, float(r["Pct"]) + ymax1 * 0.04, f"{float(r['Pct']):.2f}%\n({nstr}/{round(den/1000)}k)",
                   ha="center", va="bottom", fontsize=5.75, color="#0F5132", fontweight="bold")
 
-    h3 = float(d4[d4["Category"] == "Model_Closed_Uncentered_DonorMean_H3d"]["Pct"].iloc[0])
-    d8 = float(d4[d4["Category"] == "Model_Closed_Uncentered_DonorMean_D8d"]["Pct"].iloc[0])
+    unc_all = float(d4[d4["Category"] == "Model_Closed_Uncentered_DonorMean_All11d"]["Pct"].iloc[0])
     c_230 = d4[(d4["Category"] == "Model_Closed_EnsNoOOD_CellLevel") & (d4["Cohort"] == "GSE230809_11d")].iloc[0]
     v2_230 = d4[(d4["Category"] == "Model_OpenKit_v2_CellLevel") & (d4["Cohort"] == "GSE230809_11d")].iloc[0]
+    c_153 = d4[(d4["Category"] == "Model_Closed_EnsNoOOD_CellLevel") & (d4["Cohort"] == "GSE153066_16d")].iloc[0]
     v2_153 = d4[(d4["Category"] == "Model_OpenKit_v2_CellLevel") & (d4["Cohort"] == "GSE153066_16d")].iloc[0]
-    b2_lbls = ["Unc.H\n(d-avg)", "Unc.D\n(d-avg)", "OK Cl.\n230", "OK Op.\n230*", "OK Op.\n153*"]
-    b2_vals = [h3, d8, float(c_230["Pct"]), float(v2_230["Pct"]), float(v2_153["Pct"])]
+    b2_lbls = ["Unc. 230\n(d-avg)", "OK Cl.\n230", "OK Op.\n230*", "OK Cl.\n153", "OK Op.\n153*"]
+    b2_vals = [unc_all, float(c_230["Pct"]), float(v2_230["Pct"]), float(c_153["Pct"]), float(v2_153["Pct"])]
     xb2 = np.arange(len(b2_lbls)); soft_grid(axB2, "y")
-    axB2.bar(xb2, b2_vals, width=0.62, color=["#B2182B", "#991B1B", "#D95F02", "#0B4F6C", "#0B4F6C"], zorder=3)
-    axB2.set_xticks(xb2); axB2.set_xticklabels(b2_lbls, fontsize=5.85)
+    axB2.bar(xb2, b2_vals, width=0.60, color=["#B2182B", "#D95F02", "#0B4F6C", "#D95F02", "#0B4F6C"], zorder=3)
+    axB2.set_xticks(xb2); axB2.set_xticklabels(b2_lbls, fontsize=5.65)
     axB2.set_ylim(0, 128); axB2.set_ylabel("Model Endo (%)", fontsize=6.4); axB2.set_title("Model Endo % (*Union OOD)", fontsize=7.0, pad=4)
     for xi, vv in enumerate(b2_vals):
-        extra = f"\n({float(v2_230['Union_OOD_Pct']):.0f}%)" if xi == 3 else (f"\n({float(v2_153['Union_OOD_Pct']):.0f}%)" if xi == 4 else "")
+        extra = f"\n({float(v2_230['Union_OOD_Pct']):.0f}%)" if xi == 2 else (f"\n({float(v2_153['Union_OOD_Pct']):.0f}%)" if xi == 4 else "")
         axB2.text(xi, vv + 3.0, f"{vv:.1f}%{extra}" if vv >= 5 else f"{vv:.2f}%{extra}", ha="center", va="bottom",
-                  fontsize=5.65, fontweight="bold", color="#991B1B" if xi < 2 else ("#9A3412" if xi == 2 else "#0B4F6C"))
+                  fontsize=5.55, fontweight="bold", color="#991B1B" if xi == 0 else ("#9A3412" if xi in (1, 3) else "#0B4F6C"))
 
     v3_df = pd.read_csv(V3 / "P2_V3_LOCKED_DECISION_VERDICT.tsv", sep="\t").iloc[0]
     def _ci(s):
@@ -1365,8 +1400,8 @@ def build_figure_5():
     ep = [
         ("Primary ΔR\n(All-Cell)", float(v3_df["Primary_DeltaR_vs_AllCell"]), lo_all, hi_all, "#B2182B"),
         ("Primary ΔR\n(Conv. Log2)", float(v3_df["Primary_DeltaR_vs_ConvLog2"]), lo_log, hi_log, "#B2182B"),
-        ("Sens. 1\n(No Trauma)", float(v3_df["Sens1_ExclTrauma_DeltaR"]), np.nan, np.nan, "#D95F02"),
-        ("Sens. 2\n(No Age Ext.)", float(v3_df["Sens2_ExclAge_DeltaR"]), np.nan, np.nan, "#D95F02"),
+        ("Sens. 1 (No Trauma)\n[pt. est. only]", float(v3_df["Sens1_ExclTrauma_DeltaR"]), np.nan, np.nan, "#D95F02"),
+        ("Sens. 2 (No Age Ext.)\n[pt. est. only]", float(v3_df["Sens2_ExclAge_DeltaR"]), np.nan, np.nan, "#D95F02"),
     ]
     yc = np.arange(len(ep)); soft_grid(axC, "x")
     axC.axvline(0.0, color="#0F172A", ls="--", lw=0.85, label="Null (0)")
@@ -1374,17 +1409,17 @@ def build_figure_5():
     axC.axvspan(-0.26, 0.0, color="#FEF2F2", alpha=0.45, zorder=0)
     for yi, (_, pt, lo, hi, col) in enumerate(ep):
         if np.isfinite(lo):
-            axC.errorbar(pt, yi, xerr=[[pt - lo], [hi - pt]], fmt="D", color=col, ms=4.5, lw=1.3, capsize=2.4, zorder=5)
-            axC.text(pt, yi - 0.25, f"{pt:+.3f}", va="bottom", ha="center", fontsize=6.3, fontweight="bold", color=col)
+            axC.errorbar(pt, yi, xerr=[[pt - lo], [hi - pt]], fmt="D", color=col, ms=4.3, lw=1.3, capsize=2.4, zorder=5)
+            axC.text(pt, yi - 0.25, f"{pt:+.4f}", va="bottom", ha="center", fontsize=6.0, fontweight="bold", color=col)
         else:
-            axC.scatter([pt], [yi], s=32, marker="s", color=col, zorder=5)
-            axC.text(pt + 0.015, yi, f"{pt:+.3f}", va="center", ha="left", fontsize=6.3, color=col)
-    axC.set_yticks(yc); axC.set_yticklabels([r[0] for r in ep], fontsize=6.4)
-    axC.set_ylim(4.15, -0.60); axC.set_xlim(-0.26, 0.22)
-    axC.set_xlabel("Locked GSE230809 ΔR (95% CI)", fontsize=6.9); axC.set_title("Locked Endpoints (Track B)", pad=15, fontsize=7.8)
+            axC.scatter([pt], [yi], s=30, marker="s", color=col, zorder=5)
+            axC.text(pt + 0.015, yi, f"{pt:+.4f}", va="center", ha="left", fontsize=6.0, color=col)
+    axC.set_yticks(yc); axC.set_yticklabels([r[0] for r in ep], fontsize=5.8)
+    axC.set_ylim(4.15, -0.60); axC.set_xlim(-0.26, 0.23)
+    axC.set_xlabel("Pre-locked GSE230809 ΔR (primary 95% CI)", fontsize=6.5); axC.set_title("Pre-Locked Replication Boundary", pad=15, fontsize=7.6)
     axC.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=6.3, handletextpad=0.25)
-    axC.text(0.50, 0.04, "All cross 0 → Track B boundary", transform=axC.transAxes, ha="center", va="bottom",
-             fontsize=6.2, fontweight="bold", color="#991B1B", bbox=dict(boxstyle="round,pad=0.16", fc="#FFF5F5", ec="#DC2626", lw=0.58))
+    axC.text(0.50, 0.04, "Primary 95% CIs cross 0; all < +0.10 pass", transform=axC.transAxes, ha="center", va="bottom",
+             fontsize=5.8, fontweight="bold", color="#991B1B", bbox=dict(boxstyle="round,pad=0.15", fc="#FFF5F5", ec="#DC2626", lw=0.58))
 
     ages = pd.read_csv(V17 / "V20_TableD5_Spine_DonorAge_Audit.tsv", sep="\t")
     groups_age = [
@@ -1399,7 +1434,7 @@ def build_figure_5():
         axD1.plot([xi - 0.25, xi + 0.25], [np.median(arr), np.median(arr)], color="#0F172A", lw=1.45, zorder=5)
     axD1.axvline(1.5, color="#CBD5E1", lw=0.85, ls="--")
     axD1.set_xticks(range(4)); axD1.set_xticklabels([g[0] for g in groups_age], fontsize=6.3)
-    axD1.set_ylim(15, 76); axD1.set_ylabel("Donor age (years)", fontsize=7.0); axD1.set_title("Donor Ages", pad=5, fontsize=7.8)
+    axD1.set_ylim(15, 76); axD1.set_ylabel("Donor age (years)", fontsize=7.0); axD1.set_title("Donor Ages (medians)", pad=5, fontsize=7.4)
 
     g230 = pd.read_csv(DEV / "V16_TableD2_GSE230809_v2_GeneTable.tsv", sep="\t")
     u_sig, a_sig = g230["p_dom_within_unadj"] < 0.05, g230["p_dom_within_ageadj"] < 0.05
@@ -1412,7 +1447,7 @@ def build_figure_5():
     axD2.plot([-1.8, 1.8], [-1.8, 1.8], "--", color="#64748B", lw=0.7)
     axD2.set_xlim(-1.8, 1.8); axD2.set_ylim(-1.8, 1.8)
     axD2.set_xlabel(r"Unadjusted $\hat{\beta}_{\mathrm{within}}$", fontsize=7.0); axD2.set_ylabel(r"Age-adj. $\hat{\beta}_{\mathrm{within}}$ (~Deg+Age)", fontsize=7.0)
-    axD2.set_title("GSE230809: 804 → 449 (−44.2%)", pad=5, fontsize=7.8)
+    axD2.set_title("GSE230809: 804→449 (0 FDR≤0.05)", pad=5, fontsize=7.3)
     axD2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.93, edgecolor="#CBD5E1", fontsize=6.1, handletextpad=0.25)
     axD2.text(0.97, 0.04, "804 = 159 + 645\n449 = 159 + 290", transform=axD2.transAxes, ha="right", va="bottom",
               fontsize=6.1, fontweight="bold", color="#0F172A", bbox=dict(boxstyle="round,pad=0.16", fc="#F8FAFC", ec="#94A3B8", lw=0.55))
@@ -1425,8 +1460,8 @@ def build_figure_5():
     axE.set_xticks(xe)
     axE.set_xticklabels([f"{r['gene']}\n.{int(round(r['p_dom_within_agesexadj']*1000)):03d}" for _, r in top6.iterrows()], fontsize=6.3)
     axE.set_xlabel(r"Top-6 clean HGNC genes (nominal $p_{\mathrm{dom}}$)", fontsize=6.9)
-    axE.set_ylabel(r"Adjusted $\hat{\beta}$ (CP10K)", fontsize=7.0); axE.set_ylim(-1.35, 1.15)
-    axE.set_title("Exploratory GSE153066 Top-6 (0 FDR≤0.05)", pad=20, fontsize=7.8)
+    axE.set_ylabel(r"Adjusted $\hat{\beta}$ (scaled to pooled CP10K)", fontsize=6.7); axE.set_ylim(-1.35, 1.15)
+    axE.set_title("Exploratory GSE153066 Top-6 (all FDR=1.00)", pad=20, fontsize=7.5)
     axE.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=3, frameon=False, fontsize=6.6, handletextpad=0.3)
 
     save_fig_exact(fig, FIG_DIR, "Figure_5")
@@ -1478,15 +1513,16 @@ def build_figure_6(no_ai: bool = False):
 
     soft_grid(axA, "y")
     axA.bar(xa - 0.18, f10_a, width=0.34, color="#CBD5E1", edgecolor="#475569", lw=0.6, label="Forced top-10% obs.", zorder=3)
-    for xi, (nc, fv) in enumerate(zip(nc10_a, fdr10_a)):
+    for xi, (fv10, nc, fv) in enumerate(zip(f10_a, nc10_a, fdr10_a)):
+        axA.text(xi - 0.18, fv10 + 1.8, f"{fv10:.1f}", ha="center", va="bottom", fontsize=5.35, color="#334155")
         if nc > 0:
             axA.bar(xi + 0.18, fv, width=0.34, color="#B2182B", label="FDR≤0.10 FAR (n>0)", zorder=4)
-            axA.text(xi + 0.18, fv * 0.50, f"{fv:.1f}%", ha="center", va="center", rotation=90, fontsize=6.4, fontweight="bold", color="white", zorder=7)
+            axA.text(xi + 0.18, fv * 0.50, f"{fv:.1f}%", ha="center", va="center", rotation=90, fontsize=6.3, fontweight="bold", color="white", zorder=7)
     axA.axhline(71.67, color="#0F766E", ls="--", lw=1.05, label="Min. floor 71.7% (85 TP)", zorder=5)
     axA.set_xlim(-0.55, 4.55)
-    axA.set_xticks(xa); axA.set_xticklabels(["OpenKit", "Har", "scANVI", "scPoli", "PB"], fontsize=6.4)
-    axA.set_ylim(0, 128); axA.set_yticks([0, 25, 50, 75, 100]); axA.set_ylabel("FAR (%)", fontsize=7.0)
-    axA.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, edgecolor="#CBD5E1", fontsize=5.55, borderpad=0.22, labelspacing=0.18)
+    axA.set_xticks(xa); axA.set_xticklabels(["OpenKit", "Har.", "scANVI\nOpen", "scPoli\nOpen", "Whole\nPB"], fontsize=5.85)
+    axA.set_ylim(0, 134); axA.set_yticks([0, 25, 50, 75, 100]); axA.set_ylabel("FAR (%)", fontsize=7.0)
+    axA.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, edgecolor="#CBD5E1", fontsize=5.45, borderpad=0.22, labelspacing=0.16)
 
     m_f10 = pd.read_csv(V17 / "V17_Table4B_Master_10Regime_FAR10.tsv", sep="\t").set_index("Method")
     m_aur = pd.read_csv(V17 / "V17_Table4A_Master_10Regime_AURC.tsv", sep="\t").set_index("Method")
@@ -1497,26 +1533,35 @@ def build_figure_6(no_ai: bool = False):
         if m == "Pseudobulk_EB_DE": continue
         xv, yv = m_f10.loc[m, "Mean9"], m_aur.loc[m, "Mean9"]
         is_v2 = (m == "OpenKit_v2_EB")
-        axB.scatter(xv, yv, s=82 if is_v2 else 30, marker="*" if is_v2 else "o",
+        axB.scatter(xv, yv, s=82 if is_v2 else 28, marker="*" if is_v2 else "o",
                     color=PAL[m], edgecolors="#0F172A" if is_v2 else "white", lw=0.58, zorder=6 if is_v2 else 4)
     for m, (tx, ty, bld, col) in {
-        "OpenKit_v2_EB": (11.75, 0.4115, True, "#0B4F6C"), "kNN_Neighborhood_DE": (15.4, 0.3985, False, "#2B8CBE"),
-        "scANVI_3Way_OpenOOD_EB": (11.75, 0.4275, False, "#1B9E77"), "scPoli_3Way_OpenOOD_EB": (12.1, 0.4405, False, "#008080"),
-        "Harmony_Transfer_3Way_EB": (16.8, 0.4135, False, "#9A3412"), "OpenKit_v1_Legacy": (17.0, 0.4285, False, "#475569"),
+        "OpenKit_v2_EB": (11.75, 0.4095, True, "#0B4F6C"),
+        "kNN_Neighborhood_DE": (15.1, 0.3945, False, "#2B8CBE"),
+        "scANVI_3Way_OpenOOD_EB": (11.75, 0.4225, False, "#1B9E77"),
+        "scANVI_3Way_1BinUnk_EB": (14.8, 0.4035, False, "#2D8A6B"),
+        "scPoli_3Way_Closed_EB": (15.5, 0.4110, False, "#0F766E"),
+        "scPoli_3Way_OpenOOD_EB": (11.8, 0.4360, False, "#008080"),
+        "Simple_1Bin_Unk_3Way_EB": (12.0, 0.4445, False, "#A16207"),
+        "Harmony_Transfer_3Way_EB": (17.2, 0.4180, False, "#9A3412"),
+        "CellTypist_L2_3Way_EB": (17.2, 0.4260, False, "#9D174D"),
+        "SingleR_Spearman_3Way_EB": (14.8, 0.4475, False, "#3F6212"),
+        "OpenKit_v1_Legacy": (18.2, 0.4465, False, "#475569"),
     }.items():
         axB.annotate(SHORT[m], xy=(m_f10.loc[m, "Mean9"], m_aur.loc[m, "Mean9"]), xytext=(tx, ty),
-                     fontsize=6.05, fontweight="bold" if bld else "normal", color=col,
-                     arrowprops=dict(arrowstyle="-", lw=0.58, color="#64748B"))
-    axB.set_xlim(11.5, 21.8); axB.set_ylim(0.384, 0.449)
+                     fontsize=5.25 if not bld else 5.95, fontweight="bold" if bld else "normal", color=col,
+                     arrowprops=dict(arrowstyle="-", lw=0.48, color="#94A3B8"))
+    axB.set_xlim(11.4, 21.8); axB.set_ylim(0.384, 0.4535)
     axB.set_xlabel("9-Regime Mean FAR@10% (%)", fontsize=7.0); axB.set_ylabel("9-Regime Mean AURC", fontsize=7.0)
     axB.set_title("9-Regime Pareto (PB: 39.3%)", pad=5, fontsize=7.7)
-    axB.text(0.97, 0.04, "OpenKit: 12.48% vs kNN 12.66%\nRef max-regret: 14.1 pp",
-             transform=axB.transAxes, ha="right", va="bottom", fontsize=5.85, fontweight="bold", color="#0B4F6C",
-             bbox=dict(boxstyle="round,pad=0.17", fc="#F0F6FA", ec="#0B4F6C", lw=0.58))
+    axB.text(0.97, 0.04, "OpenKit: 12.48% / 0.3952\nkNN: 12.66% / 0.3920",
+             transform=axB.transAxes, ha="right", va="bottom", fontsize=5.65, fontweight="bold", color="#0B4F6C",
+             bbox=dict(boxstyle="round,pad=0.16", fc="#F0F6FA", ec="#0B4F6C", lw=0.58))
 
     sc_df = pd.read_csv(DEV / "V16_TableE1_OpenKit_v2_Scalability_5k_to_80k.tsv", sep="\t")
     rf_df = pd.read_csv(V17 / "V20_TableE2_ReferenceFit_Runtime.tsv", sep="\t").set_index("Stage")
     fit10, fit18 = float(rf_df.loc["Reference_Model_Fit_10k_Liu", "Runtime_Sec"]), float(rf_df.loc["Reference_Model_Fit_18k_HaoPBMC", "Runtime_Sec"])
+    n18 = int(rf_df.loc["Reference_Model_Fit_18k_HaoPBMC", "N_Cells"])
     frame_panel(axC); soft_grid(axC, "both")
     slope = sc_df["Runtime_Sec"].iloc[-1] / (sc_df["N_Cells"].iloc[-1] / 1e3)
     axC.plot([0, 80], [0, slope * 80], "--", color="#94A3B8", lw=0.9, label=f"O(N): {slope*10:.2f}s/10k")
@@ -1526,8 +1571,8 @@ def build_figure_6(no_ai: bool = False):
     axC.set_xlabel("Query cells (k; 3k g, 46d)", fontsize=7.0); axC.set_ylabel("Post-fit CPU time (s)", fontsize=7.0)
     axC.set_xlim(0, 92); axC.set_ylim(-0.25, 6.4); axC.set_title("Post-Fit Scaling (80k: 4.69 s)", pad=5, fontsize=7.7)
     axC.legend(loc="upper left", frameon=False, fontsize=6.0)
-    axC.text(0.97, 0.05, f"One-time ref fit:\n10k: {fit10:.1f}s | 18k: {fit18:.1f}s",
-             transform=axC.transAxes, ha="right", va="bottom", fontsize=5.9, color="#334155",
+    axC.text(0.97, 0.05, f"One-time ref fit:\n10k: {fit10:.2f}s | {n18/1e3:.1f}k: {fit18:.2f}s",
+             transform=axC.transAxes, ha="right", va="bottom", fontsize=5.75, color="#334155",
              bbox=dict(boxstyle="round,pad=0.18", fc="#F8FAFC", ec="#CBD5E1", lw=0.58))
 
     _draw_fig6d_uniform_cards(axD, fig, no_ai=no_ai)
@@ -1543,11 +1588,16 @@ def build_figure_6(no_ai: bool = False):
 # ==============================================================================
 
 def _draw_16x10_matrix(ax, fig, cax, df_mat, cols_10, nice_c, fmt_str, title_str):
+    from scipy.stats import rankdata
     mat = df_mat[cols_10].to_numpy(dtype=float)
     mat_n = np.zeros_like(mat)
     for j in range(mat.shape[1]):
-        c = mat[:, j]; lo, hi = np.nanmin(c), np.nanmax(c)
-        mat_n[:, j] = (c - lo) / max(hi - lo, 1e-6)
+        c = mat[:, j]
+        if np.nanmax(c) - np.nanmin(c) < 1e-12:
+            mat_n[:, j] = 0.0  # All-equal tie column (e.g., MARS 0.0% across all 16 methods)
+        else:
+            rk = rankdata(c, method="average")
+            mat_n[:, j] = (rk - 1.0) / max(len(c) - 1.0, 1.0)
     im = ax.imshow(mat_n, cmap="RdYlBu_r", aspect="auto", vmin=0, vmax=1)
     cb = fig.colorbar(im, cax=cax)
     cb.set_ticks([0.05, 0.95]); cb.set_ticklabels(["Best", "Worst"])
@@ -1580,35 +1630,39 @@ def build_supplementary_figures():
     sp_df = pd.read_csv(DEV / "V16_TableD1_Spine_v2_AgeSexAdjusted_Theorem2.tsv", sep="\t")
     p4_tel = pd.read_csv(V17 / "V17_TableP4D_GSE164378_5P_OODTelemetry.tsv", sep="\t")
     cons = [
-        ("GSE155 (~Cond+Age+Sex)", 3.77e-15),
-        ("GSE230 (~Deg+Age)", float(sp_df[sp_df["Cohort"] == "GSE230809_AgeAdjusted"]["Max_Conservation_Err"].iloc[0])),
-        ("GSE153 (~Deg+Age+Sex)", float(sp_df[sp_df["Cohort"] == "GSE153066_AgeSexAdjusted"]["Max_Conservation_Err"].iloc[0])),
+        ("GSE155673 (~Cond+Age+Sex)", 3.77e-15),
+        ("GSE230809 (~Deg+Age)", float(sp_df[sp_df["Cohort"] == "GSE230809_AgeAdjusted"]["Max_Conservation_Err"].iloc[0])),
+        ("GSE153066 (~Deg+Age+Sex)", float(sp_df[sp_df["Cohort"] == "GSE153066_AgeSexAdjusted"]["Max_Conservation_Err"].iloc[0])),
         ("Vacc 5' (~Day2+Donor)", float(p4_tel["Paired_Design_Conservation_Err"].iloc[0])),
         ("Liu 80k (~COVID+Age+Sex)", float(sc_df[sc_df["N_Cells"] == 80000]["CovAdj_Beta_Conservation_Err"].iloc[0])),
     ]
     vl = [-np.log10(max(v, 1e-16)) for _, v in cons]; yb = np.arange(len(cons)); soft_grid(axB, "x")
-    axB.barh(yb, vl, color="#0B4F6C", height=0.60, zorder=3); axB.axvline(14.0, color="#B2182B", ls="--", lw=0.9)
-    axB.set_yticks(yb); axB.set_yticklabels([k for k, _ in cons], fontsize=6.3)
-    axB.set_xlabel(r"$-\log_{10}(\mathrm{max\ conservation\ error})$", fontsize=6.9); axB.set_xlim(0, 23.5)
-    axB.set_title(r"Theorem 2 Conservation ($\leq 1.24\times 10^{-14}$)", fontsize=7.5, pad=6)
+    axB.barh(yb, vl, color="#0B4F6C", height=0.60, zorder=3)
+    axB.axvline(-np.log10(1.243e-14), color="#B2182B", ls="--", lw=0.85, label=r"Max $1.24\times 10^{-14}$")
+    axB.set_yticks(yb); axB.set_yticklabels([k for k, _ in cons], fontsize=5.85)
+    axB.set_xlabel(r"$-\log_{10}(\mathrm{max\ conservation\ error})$", fontsize=6.8); axB.set_xlim(0, 24.5)
+    axB.set_title(r"Theorem 2 Conservation ($\leq 1.24\times 10^{-14}$)", fontsize=7.4, pad=16)
     for yi, (_, v), vll in zip(yb, cons, vl):
-        axB.text(vll + 0.45, yi, f"{v:.1e}", va="center", fontsize=6.2, fontweight="bold", color="#0B4F6C")
+        axB.text(vll + 0.40, yi, f"{v:.2e}", va="center", fontsize=5.9, fontweight="bold", color="#0B4F6C")
+    axB.legend(loc="lower center", bbox_to_anchor=(0.50, 1.01), frameon=False, fontsize=5.8)
 
     ndf = pd.read_csv(DEV / "V16_TableC2_BMMC_GlobalNull_20Perm_v2_vs_v1.tsv", sep="\t")
     cols_c = [("v2_pWithin_lt005", "Within\np<.05", "#0B4F6C"), ("v2_pTotal_lt005", "Total\np<.05", "#2B8CBE"),
               ("v2_pShift_lt005", "Shift\np<.05", "#64748B"), ("v2_pDomIUT_lt005", "IUT\np<.05", "#1B9E77"),
-              ("v2_FDR_Dom_le005", "IUT\nFDR≤.05", "#006D2C"), ("v1_Score_gt20", "Proto\nSc>2", "#D95F02")]
+              ("v2_FDR_Dom_le005", "IUT\nFDR≤.05", "#006D2C"), ("v1_Score_gt20", "RefPCA\nSc>2", "#D95F02")]
     xc = np.arange(len(cols_c)); rng_j = np.random.default_rng(7); soft_grid(axC, "y")
     for xi, (colk, _, col) in enumerate(cols_c):
-        arr = ndf[colk].to_numpy() * 100.0; mv, se = arr.mean(), arr.std() / np.sqrt(len(arr))
+        arr = ndf[colk].to_numpy() * 100.0; mv, se = arr.mean(), arr.std(ddof=1) / np.sqrt(len(arr))
         axC.bar(xi, mv, width=0.55, color=col, alpha=0.84, zorder=3)
         axC.errorbar(xi, mv, yerr=se, fmt="none", ecolor="#0F172A", lw=0.9, capsize=2.2, zorder=5)
-        axC.scatter(xi + rng_j.uniform(-0.14, 0.14, len(arr)), arr, s=6.0, color="#0F172A", alpha=0.32, edgecolors="none", zorder=4)
-        axC.text(xi, mv + se + 0.55, f"{mv:.2f}%", ha="center", va="bottom", fontsize=6.0, fontweight="bold")
+        axC.scatter(xi + rng_j.uniform(-0.14, 0.14, len(arr)), arr, s=6.5, color="#0F172A", alpha=0.38, edgecolors="none", zorder=4)
+        axC.text(xi, mv + se + 0.95, f"{mv:.2f}%", ha="center", va="bottom", fontsize=5.85, fontweight="bold",
+                 bbox=dict(boxstyle="round,pad=0.05", fc="white", ec="none", alpha=0.82))
     axC.axhline(5.0, color="#B2182B", ls="--", lw=0.9, label=r"Nominal $\alpha=5\%$")
-    axC.set_xticks(xc); axC.set_xticklabels([c[1] for c in cols_c], fontsize=6.2)
-    axC.set_ylabel("Null call rate (%)", fontsize=6.9); axC.set_ylim(0, 14.8); axC.set_title("20-Perm Global Null (All Components)", fontsize=7.5, pad=6)
-    axC.legend(loc="upper right", frameon=False, fontsize=6.4)
+    axC.set_xticks(xc); axC.set_xticklabels([c[1] for c in cols_c], fontsize=6.1)
+    axC.set_ylabel("Null call rate (%)", fontsize=6.9); axC.set_ylim(0, 35.5); axC.set_yticks([0, 5, 10, 20, 30])
+    axC.set_title("20-Perm Global Null (All Permutations Shown)", fontsize=7.3, pad=6)
+    axC.legend(loc="upper right", frameon=False, fontsize=6.3)
     save_fig_exact(fig, SFIG_DIR, "Figure_S1", make_tif=False)
 
     m_aur = pd.read_csv(V17 / "V17_Table4A_Master_10Regime_AURC.tsv", sep="\t").set_index("Method")
@@ -1667,13 +1721,13 @@ def build_supplementary_figures():
     for yi, (_, r) in enumerate(ms.iterrows()):
         ax1.text(r["AURC_AllExpressed"] + 0.002, yi, f"{r['AURC_AllExpressed']:.4f}", va="center", fontsize=6.2, fontweight="bold" if r["Method"] == "OpenKit_v2_EB" else "normal")
     ax1.set_yticks(ym); ax1.set_yticklabels([SHORT.get(m, m) for m in ms["Method"]], fontsize=6.5); ax1.invert_yaxis()
-    ax1.set_xlim(0, 0.122); ax1.set_xlabel("AURC (lower is better)", fontsize=7.0); ax1.set_title("MARS-seq 66d B-Omit Stress (Metric: AURC)", fontsize=7.5, pad=6)
+    ax1.set_xlim(0, 0.122); ax1.set_xlabel("AURC (lower is better)", fontsize=7.0); ax1.set_title("MARS-seq 66d B-Omit (13 Methods; AURC)", fontsize=7.3, pad=6)
     yw = np.arange(len(wf20)); soft_grid(ax2, "x")
     ax2.barh(yw, wf20["FAR_cov10"] * 100, height=0.66, color=[PAL.get(m, "#64748B") for m in wf20["Method"]], zorder=3)
     for yi, (_, r) in enumerate(wf20.iterrows()):
         ax2.text(r["FAR_cov10"] * 100 + 1.0, yi, f"{r['FAR_cov10']*100:.1f}%", va="center", fontsize=6.2, fontweight="bold" if r["Method"] == "OpenKit_v2_EB" else "normal")
     ax2.set_yticks(yw); ax2.set_yticklabels([SHORT.get(m, m) for m in wf20["Method"]], fontsize=6.5); ax2.invert_yaxis()
-    ax2.set_xlim(0, 86); ax2.set_xlabel("FAR@10% (%, lower is better)", fontsize=7.0); ax2.set_title("Wilk AuthorFine20 (Metric: FAR@10%)", fontsize=7.5, pad=6)
+    ax2.set_xlim(0, 86); ax2.set_xlabel("FAR@10% (%, lower is better)", fontsize=7.0); ax2.set_title("Wilk AuthorFine20 (13 Methods; FAR@10%)", fontsize=7.3, pad=6)
     save_fig_exact(fig, SFIG_DIR, "Figure_S4", make_tif=False)
 
     # ---- FIGURE S5 (UPGRADED v25!): BOTH CanonicalGate (Pure Antibody Rule) & CrossSite SIDE-BY-SIDE ----
@@ -1716,7 +1770,7 @@ def build_supplementary_figures():
     ord_b5 = [
         ("scAdam_1Bin_3Way_EB", "scAdam 1-Bin"),
         ("OpenKit_v2_1Bin_EB", "OpenKit 1-Bin"),
-        ("Harmony_Transfer_3Way_EB", "Harmony"),
+        ("Harmony_Transfer_3Way_EB", "Harmony 3-Way"),
         ("OpenKit_v2_Closed_EB", "OpenKit Closed"),
         ("scANVI_3Way_Closed_EB", "scANVI Closed"),
         ("scAdam_OpenOOD_3Way_EB", "scAdam Open"),
@@ -1728,8 +1782,8 @@ def build_supplementary_figures():
     yb5 = np.arange(len(ord_b5)); soft_grid(axB, "x")
     v_can_f10 = [float(em_can.loc[m, "FAR_cov10"]) * 100.0 for m, _ in ord_b5]
     v_xs_f10 = [float(em_xs.loc[m, "FAR_cov10"]) * 100.0 for m, _ in ord_b5]
-    axB.barh(yb5 - 0.18, v_can_f10, height=0.34, color="#0B4F6C", label="CanonicalGate (pure Ab, §5)", zorder=4)
-    axB.barh(yb5 + 0.18, v_xs_f10, height=0.34, color="#74ADD1", edgecolor="#0B4F6C", lw=0.45, label="CrossSite (Ab on auth., §3)", zorder=3)
+    axB.barh(yb5 - 0.18, v_can_f10, height=0.34, color="#0B4F6C", label="CanonicalGate (pure Ab)", zorder=4)
+    axB.barh(yb5 + 0.18, v_xs_f10, height=0.34, color="#74ADD1", edgecolor="#0B4F6C", lw=0.45, label="CrossSite (Ab on auth.)", zorder=3)
     for yi, (vc, vx) in enumerate(zip(v_can_f10, v_xs_f10)):
         axB.text(max(vc, vx) + 0.8, yi, f"{vc:.1f} / {vx:.1f}%", va="center", ha="left",
                  fontsize=5.8, fontweight="bold" if ord_b5[yi][0] == "OpenKit_v2_EB" else "normal",
@@ -1737,8 +1791,8 @@ def build_supplementary_figures():
     axB.set_yticks(yb5); axB.set_yticklabels([x[1] for x in ord_b5], fontsize=6.0); axB.invert_yaxis()
     axB.set_xlim(0, 60.0); axB.set_xticks([0, 10, 20, 30, 40, 50])
     axB.set_xlabel("Forced top-10% FAR@10% (%; FDR≤0.05 in D & Table S46)", fontsize=6.45)
-    axB.set_title("Both Protocol Truths (68.6% Agree; >92% Ref Cov.)", fontsize=7.2, pad=18)
-    axB.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=5.5, handletextpad=0.3)
+    axB.set_title("Both 192-ADT Truths (68.6% Agree; >92% Ref Cov.)", fontsize=7.1, pad=18)
+    axB.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=5.6, handletextpad=0.3)
 
     # Panel C: 21-Block Stratified Paired Jackknife (Delta FAR@10%, BOTH CanonicalGate & CrossSite, ±2pp equivalence band!)
     ord_c = [
@@ -1747,7 +1801,7 @@ def build_supplementary_figures():
         ("scAdam_OpenOOD_3Way_EB", "vs scAdam Open†"),
         ("scANVI_3Way_Closed_EB", "vs scANVI Closed†"),
         ("OpenKit_v2_Closed_EB", "vs OpenKit Closed"),
-        ("Harmony_Transfer_3Way_EB", "vs Harmony"),
+        ("Harmony_Transfer_3Way_EB", "vs Harmony 3-Way"),
         ("OpenKit_v2_1Bin_EB", "vs OpenKit 1-Bin"),
         ("scAdam_1Bin_3Way_EB", "vs scAdam 1-Bin†"),
         ("Pseudobulk_EB_DE", "vs Whole PB"),
@@ -1761,35 +1815,42 @@ def build_supplementary_figures():
         ptx, lox, hix = float(rx["Delta_FAR10_pp"]), float(rx["CI95_FAR10_Lo_pp"]), float(rx["CI95_FAR10_Hi_pp"])
         axC.errorbar(ptc, yi - 0.16, xerr=[[max(ptc - loc, 0)], [max(hic - ptc, 0)]], fmt="o", color="#0B4F6C", ms=3.3, lw=1.05, capsize=1.6, zorder=5, label="CanonicalGate" if yi == 0 else None)
         axC.errorbar(ptx, yi + 0.16, xerr=[[max(ptx - lox, 0)], [max(hix - ptx, 0)]], fmt="s", color="#D95F02", ms=3.0, lw=1.05, capsize=1.6, zorder=5, label="CrossSite" if yi == 0 else None)
-    axC.set_yticks(yc); axC.set_yticklabels([x[1] for x in ord_c], fontsize=5.85); axC.invert_yaxis()
-    axC.set_xlim(-12.5, 31.0); axC.set_xlabel("Paired ΔFAR@10% (pp; †GPU preds fixed)", fontsize=6.6)
+    axC.set_yticks(yc); axC.set_yticklabels([x[1] for x in ord_c], fontsize=5.75); axC.invert_yaxis()
+    axC.set_xlim(-12.5, 31.0); axC.set_xlabel("Paired ΔFAR@10% (pp; <0 favors OpenKit; †GPU fixed)", fontsize=6.05)
     axC.set_title("21-Block JK: All CIs Cross ±2 pp Band", fontsize=7.2, pad=18)
     axC.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=3, frameon=False, fontsize=5.2, handletextpad=0.25, columnspacing=0.6)
 
-    # Panel D: Wall-Clock Compute (log10 s) vs Calibrated FAR@FDR05 (CanonicalGate pure Ab rule, exact Table S46)
+    # Panel D: Wall-Clock Compute (log10 s) vs Nominal FDR<=0.05 Empirical FAR (ALL 10 METHODS, ZERO CROSSED LEADERS!)
     lbl_map = {
         "OpenKit_v2_EB": ("OpenKit", "#0B4F6C", "*", 95),
-        "OpenKit_v2_1Bin_EB": ("OpenKit 1-Bin", "#D49B00", "^", 46),
-        "OpenKit_v2_Closed_EB": ("OpenKit Closed", "#64748B", "s", 38),
-        "scANVI_3Way_OpenOOD_EB": ("scANVI Open", "#1B9E77", "o", 46),
-        "scANVI_3Way_Closed_EB": ("scANVI Closed", "#66C2A5", "s", 36),
+        "OpenKit_v2_1Bin_EB": ("OpenKit 1-Bin", "#B45309", "^", 46),
+        "OpenKit_v2_Closed_EB": ("OpenKit Closed", "#475569", "s", 38),
+        "scANVI_3Way_OpenOOD_EB": ("scANVI Open", "#0F766E", "o", 46),
+        "scANVI_3Way_Closed_EB": ("scANVI Closed", "#16A34A", "s", 40),
         "scPoli_3Way_OpenOOD_EB": ("scPoli Open", "#7570B3", "o", 46),
-        "scAdam_1Bin_3Way_EB": ("scAdam 1-Bin", "#E7298A", "^", 48),
-        "scAdam_OpenOOD_3Way_EB": ("scAdam Open", "#984EA3", "o", 46),
-        "Harmony_Transfer_3Way_EB": ("Harmony 3-Way", "#D95F02", "s", 42),
+        "scAdam_1Bin_3Way_EB": ("scAdam 1-Bin", "#DB2777", "^", 48),
+        "scAdam_OpenOOD_3Way_EB": ("scAdam Open", "#4C1D95", "o", 46),
+        "Harmony_Transfer_3Way_EB": ("Harmony 3-Way", "#EA580C", "s", 42),
         "Pseudobulk_EB_DE": ("Whole PB", "#B2182B", "X", 65),
     }
     frame_panel(axD); soft_grid(axD, "both")
     rt_meths = [
         "OpenKit_v2_EB", "OpenKit_v2_1Bin_EB", "OpenKit_v2_Closed_EB",
         "Harmony_Transfer_3Way_EB", "scAdam_1Bin_3Way_EB", "scAdam_OpenOOD_3Way_EB",
-        "scANVI_3Way_OpenOOD_EB", "scPoli_3Way_OpenOOD_EB", "Pseudobulk_EB_DE",
+        "scANVI_3Way_OpenOOD_EB", "scANVI_3Way_Closed_EB", "scPoli_3Way_OpenOOD_EB", "Pseudobulk_EB_DE",
     ]
+    # Carefully arranged non-crossing vertical placements matching exact y-order at each runtime!
     off_d = {
-        "OpenKit_v2_EB": (4.0, 51.6), "OpenKit_v2_1Bin_EB": (3.2, 46.2), "OpenKit_v2_Closed_EB": (3.2, 43.8),
-        "Harmony_Transfer_3Way_EB": (88, 44.3), "scAdam_1Bin_3Way_EB": (68, 53.0),
-        "scAdam_OpenOOD_3Way_EB": (136, 50.6), "scANVI_3Way_OpenOOD_EB": (195, 47.4),
-        "scPoli_3Way_OpenOOD_EB": (275, 54.0), "Pseudobulk_EB_DE": (4.5, 57.0),
+        "OpenKit_v2_EB": (3.2, 52.2),
+        "OpenKit_v2_1Bin_EB": (2.5, 48.8),
+        "OpenKit_v2_Closed_EB": (2.5, 44.0),
+        "Harmony_Transfer_3Way_EB": (7.5, 43.3),
+        "scAdam_1Bin_3Way_EB": (58, 45.4),       # y=48.44% -> below scAdam Open (y=49.30%), ZERO crossing!
+        "scAdam_OpenOOD_3Way_EB": (46, 53.3),    # y=49.30% -> above scAdam 1-Bin, ZERO crossing!
+        "scANVI_3Way_OpenOOD_EB": (210, 51.0),   # y=48.09% -> above scANVI Closed (y=46.61%)
+        "scANVI_3Way_Closed_EB": (210, 44.3),    # y=46.61% -> below scANVI Open, ZERO crossing!
+        "scPoli_3Way_OpenOOD_EB": (240, 55.2),   # y=49.16% at 1715s
+        "Pseudobulk_EB_DE": (5.5, 57.2),
     }
     for m in rt_meths:
         lb, col, mk, sz = lbl_map[m]
@@ -1797,13 +1858,13 @@ def build_supplementary_figures():
         yv = float(em_can.loc[m, "FAR_FDR05"]) * 100.0
         axD.scatter(sec, yv, s=sz, marker=mk, color=col, edgecolors="#0F172A" if m in ("OpenKit_v2_EB", "Pseudobulk_EB_DE") else "white", lw=0.6, zorder=6 if m == "OpenKit_v2_EB" else 4)
         tx, ty = off_d[m]
-        axD.annotate(f"{lb} ({sec:.0f}s)", xy=(sec, yv), xytext=(tx, ty), fontsize=5.55,
+        axD.annotate(f"{lb} ({sec:.0f}s)", xy=(sec, yv), xytext=(tx, ty), fontsize=5.35,
                      fontweight="bold" if m == "OpenKit_v2_EB" else "normal", color=col,
-                     arrowprops=dict(arrowstyle="-", lw=0.55, color="#94A3B8"))
-    axD.set_xscale("log"); axD.set_xlim(2.0, 2600); axD.set_ylim(42.5, 59.5)
-    axD.set_xlabel("Total wall-clock runtime on 214,362 cells (s, log scale)", fontsize=6.8)
-    axD.set_ylabel("CanonicalGate FDR≤0.05 empirical FAR (%)", fontsize=6.7)
-    axD.set_title("Runtime Efficiency (CPU vs RTX 5090 GPU)", fontsize=7.3, pad=6)
+                     arrowprops=dict(arrowstyle="-", lw=0.52, color="#94A3B8"))
+    axD.set_xscale("log"); axD.set_xlim(2.0, 2600); axD.set_ylim(42.2, 59.5)
+    axD.set_xlabel("Total wall-clock runtime on 214,362 cells (s, log scale)", fontsize=6.7)
+    axD.set_ylabel("CanonicalGate nominal FDR≤0.05 FAR (%)", fontsize=6.5)
+    axD.set_title("Runtime Efficiency (All 10 Methods: CPU vs GPU)", fontsize=7.1, pad=6)
     save_fig_exact(fig, SFIG_DIR, "Figure_S5", make_tif=False)
 
     # ---- FIGURE S6 (COMPLETELY REDESIGNED v26!): PURE WITHIN-STATE RECALL, EXPLICIT N/E (0 pos)
@@ -1827,9 +1888,9 @@ def build_supplementary_figures():
         grid_label(fig, "C", 0.008, 0.495); grid_label(fig, "D", 0.530, 0.495)
 
         sc_ord = [
-            ("EMTAB_Pure192ADT_CD169hi", "Nat: CD169hi (0 unid)*"),
-            ("EMTAB_Clinical_FullClustering", "Nat: Clinical 51-St (0)*"),
-            ("Wilk_Natural_ActivatedGranulocyte", "Nat: Wilk Act.Gran (0)*"),
+            ("EMTAB_Pure192ADT_CD169hi", "Nat: CD169hi (0 unid)"),
+            ("EMTAB_Clinical_FullClustering", "Nat: Clinical 51-St (0)"),
+            ("Wilk_Natural_ActivatedGranulocyte", "Nat: Wilk Act.Gran (0)"),
             ("Ctrl_Asym_Platelet_CD41_0Hlt", "Ctrl: Platelet (0 unid)"),
             ("Ctrl_Asym_Plasmablast_0Hlt", "Ctrl: Plasmablast (N=5)"),
             ("Ctrl_Asym_RBC_CD235ab_0Hlt", "Ctrl: RBC (N=2)"),
@@ -1911,11 +1972,11 @@ def build_supplementary_figures():
         axB.set_title("Endpoint 1: Unidentifiable Calls & Explicit N/E", fontsize=7.0, pad=22)
         axB.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=5.15, handletextpad=0.25, columnspacing=0.6)
 
-        # Panel C: Explicit Calibrated FDR <= 0.05 Recall Trade-Off across ALL 4 METHODS (7 rows aligned with Panel D!)
+        # Panel C: Explicit Nominal BH FDR <= 0.05 Recall Trade-Off across ALL 4 METHODS (7 rows aligned with Panel D!)
         cd_ord = [
-            ("EMTAB_Pure192ADT_CD169hi", "Nat: CD169hi*"),
-            ("EMTAB_Clinical_FullClustering", "Nat: Clinical 51-St*"),
-            ("Wilk_Natural_ActivatedGranulocyte", "Nat: Wilk Act.Gran*"),
+            ("EMTAB_Pure192ADT_CD169hi", "Nat: CD169hi"),
+            ("EMTAB_Clinical_FullClustering", "Nat: Clinical 51-St"),
+            ("Wilk_Natural_ActivatedGranulocyte", "Nat: Wilk Act.Gran"),
             ("Ctrl_Asym_Platelet_CD41_0Hlt", "Ctrl: Platelet"),
             ("Ctrl_Asym_Plasmablast_0Hlt", "Ctrl: Plasmablast"),
             ("Ctrl_Asym_RBC_CD235ab_0Hlt", "Ctrl: RBC"),
@@ -1936,20 +1997,20 @@ def build_supplementary_figures():
                 txt = "0% all (n=13d)"
                 col_t = "#64748B"
             elif k == "Ctrl_Asym_CD14_Mono_0Hlt":
-                txt = f"{a:.0f}/{b:.0f}/{s_:.1f}→0%\n(Drop:190 FP!)"
+                txt = f"{a:.0f}/{b:.0f}/{s_:.1f}→0%\n(Drop:190 FP)"
                 col_t = "#991B1B"
             elif k == "Ctrl_Asym_RBC_CD235ab_0Hlt":
                 txt = f"{a:.0f}/{b:.0f}/{s_:.0f}→{c_:.1f}%\n(Drop:1/2 FP)"
                 col_t = "#991B1B"
             else:
-                txt = f"{a:.1f}→{c_:.1f}% (S:{s_:.1f}%)"
-                col_t = "#0F766E" if c_ >= a else "#991B1B"
-            axC.text(max(a, b, s_, c_) + 1.8, yi, txt, va="center", ha="left", fontsize=4.85, fontweight="bold", color=col_t)
+                txt = f"{a:.0f}/{b:.0f}/{s_:.0f}→{c_:.1f}%"
+                col_t = "#334155" if c_ >= a else "#991B1B"
+            axC.text(max(a, b, s_, c_) + 1.8, yi, txt, va="center", ha="left", fontsize=4.75, fontweight="bold", color=col_t)
         axC.set_yticks(ycd); axC.set_yticklabels([l for _, l in cd_ord], fontsize=5.75); axC.invert_yaxis()
         axC.axhline(2.5, color="#94A3B8", ls=":", lw=0.8)
-        axC.set_xlim(0, 140); axC.set_xticks([0, 25, 50, 75, 100])
-        axC.set_xlabel("Pure Within Recall at calibrated FDR ≤ 0.05 (%)", fontsize=6.2)
-        axC.set_title("Calibrated FDR ≤ 0.05 Trade-Off (4 Methods)", fontsize=6.9, pad=22)
+        axC.set_xlim(0, 146); axC.set_xticks([0, 25, 50, 75, 100])
+        axC.set_xlabel("Pure Within Recall at nominal BH FDR ≤ 0.05 (%)", fontsize=6.0)
+        axC.set_title("Nominal FDR ≤ 0.05 Trade-Off (F/D/S→3W)", fontsize=6.75, pad=22)
         axC.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=4.95, handletextpad=0.2, columnspacing=0.55)
 
         # Panel D: Strictly Symmetric Donor JK 95% CIs — BOTH Abstaining Baselines Side-by-Side on SAME Axis!
@@ -1960,25 +2021,26 @@ def build_supplementary_figures():
             pt1, lo1, hi1 = float(r_dr["Delta_WTop20_pp"]), float(r_dr["CI95_WTop20_Lo"]), float(r_dr["CI95_WTop20_Hi"])
             pt2, lo2, hi2 = float(r_sh["Delta_WTop20_pp"]), float(r_sh["CI95_WTop20_Lo"]), float(r_sh["CI95_WTop20_Hi"])
             axD.errorbar(pt1, yi - 0.16, xerr=[[max(pt1 - lo1, 0)], [max(hi1 - pt1, 0)]], fmt="D", color="#0B4F6C", ms=3.4, lw=1.10, capsize=1.6, zorder=5,
-                         label="vs 2W_DropReNorm (ΔWTop20)" if yi == 0 else None)
+                         label="vs 2W Drop-ReNorm (ΔWTop20)" if yi == 0 else None)
             axD.errorbar(pt2, yi + 0.16, xerr=[[max(pt2 - lo2, 0)], [max(hi2 - pt2, 0)]], fmt="s", color="#1B9E77", ms=3.1, lw=1.10, capsize=1.6, zorder=6,
-                         label="vs 2W_Shared2IUT (ΔWTop20)" if yi == 0 else None)
+                         label="vs 2W Shared-2IUT (ΔWTop20)" if yi == 0 else None)
             sig1 = "*" if lo1 > 0 else ""
-            axD.text(max(hi1, hi2) + 1.8, yi, f"{pt1:+.1f}{sig1} / {pt2:+.1f}", va="center", ha="left", fontsize=5.05, color="#0F172A")
+            axD.text(max(hi1, hi2) + 1.8, yi, f"{pt1:+.1f}{sig1} / {pt2:+.1f}", va="center", ha="left", fontsize=4.95, color="#0F172A")
         axD.set_yticks(ycd); axD.set_yticklabels(["" for _ in cd_ord]); axD.invert_yaxis()
         axD.axhline(2.5, color="#94A3B8", ls=":", lw=0.8)
-        axD.set_xlim(-16, 122); axD.set_xticks([0, 20, 40, 60, 80, 100])
-        axD.set_xlabel("3-Way minus Abstaining 2-Way (ΔWTop20 pp; 95% CI)", fontsize=6.15)
+        axD.set_xlim(-16, 152); axD.set_xticks([0, 25, 50, 75, 100])
+        axD.set_xlabel("3-Way minus Abstaining 2-Way (ΔWTop20 pp; *CI > 0)", fontsize=5.95)
         axD.set_title("Symmetric JK: Both Abstaining Baselines", fontsize=6.9, pad=22)
-        axD.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=1, frameon=False, fontsize=5.05, handletextpad=0.25)
-        axD.text(0.985, 0.96,
-                 "Added over 2W_Shared2IUT (CD14 Mono):\n"
+        axD.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=1, frameon=False, fontsize=5.0, handletextpad=0.25)
+        axD.text(0.988, 0.972,
+                 "CD14 Mono (3-Way vs 2W Shared-2IUT):\n"
                  "• ΔUnidFC20 = −14.3 pp [−20.1, −8.6]*\n"
                  "• Exact conservation (vs max err 0.84)\n"
-                 "Indep. OLS vs DropReNorm: +9.7 [+1.2,+18.1]*\n"
-                 "RNA check (S53): bleed → N_Sinsuff = 0",
-                 transform=axD.transAxes, ha="right", va="top", fontsize=4.55, color="#1E293B",
-                 bbox=dict(boxstyle="round,pad=0.16", fc="#F0FDF4", ec="#0F766E", lw=0.58))
+                 "Indep. OLS WTop20 (CD14 Mono):\n"
+                 "• vs Drop-ReNorm +9.7* | vs Shared −4.5 NS\n"
+                 "RNA check (Table S53): bleed → 0 S_insuff",
+                 transform=axD.transAxes, ha="right", va="top", fontsize=4.35, color="#1E293B",
+                 bbox=dict(boxstyle="round,pad=0.14", fc="#F0FDF4", ec="#0F766E", lw=0.55))
 
         save_fig_exact(fig, SFIG_DIR, "Figure_S6", make_tif=False)
 

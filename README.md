@@ -1,9 +1,12 @@
 # OpenKit (`openkit-sc` v2.0.0) — Reproducibility & Code Archive
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24688734.svg)](https://doi.org/10.5281/zenodo.24688734)
+
 Official code, frozen software package (`openkit-sc` v2.0.0, MIT license), locked validation protocols, 56 audited supplementary tables, formal claims traceability matrix, compact sufficient-statistics fixtures, and 8-check isolated `/tmp` verification suite accompanying the *Genome Biology* (Method) manuscript:
 
 > *Open-set three-way attribution isolates unidentifiable cell-state contributions and separates composition shifts from covariate-adjusted within-state changes*
 
+- Permanent Zenodo Archival Release (`v2.0.0`): [`https://doi.org/10.5281/zenodo.24688734`](https://doi.org/10.5281/zenodo.24688734) (Concept DOI: `10.5281/zenodo.24688733`)
 - Frozen core engine (`transfer.py + inference.py + pipeline.py + baselines.py`): `SHA256 = d385d5b1df282b83b26962da74f58fdd499e0098d7efb4a0c49cdef228044c29`
 - Claims traceability matrix: `V27_Claims_Traceability_Matrix.tsv` (maps all 9 headline claims to estimands, code locations, result tables, and operating boundaries)
 - Locked protocols: `V24_Blinded_External_Protocol_EMTAB10026.md`, `V25_Protocol_Sinsuff_Independent_Validation.md`, and `V26_Protocol_Sinsuff_CorrectedEndpoints_And_AbstainingBaselines.md`
