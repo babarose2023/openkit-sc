@@ -128,10 +128,67 @@ def test_anndata_native_api_end_to_end():
     assert len(res["gene_table"]) == 250
 
 
+def test_min_group_prop_sinsuff_trigger_and_conservation():
+    """Verify proportion-adaptive min_group_prop isolates trace bleed-through into S_insuff."""
+    X, donors, is_case, y, cov_df = _synth_multi_donor(n_donors=24, n_cells_per_d=200, G=120, K=4, seed=31)
+    y_bleed = y.copy()
+    # Remove state 3 from controls except 15 trace misclassified cells (0.625% of ctrl arm)
+    ctrl_idx = np.where(~is_case)[0]
+    y_bleed[ctrl_idx[y_bleed[ctrl_idx] == 3]] = 0
+    # Inject 3 bleed-through cells into each of 5 control donors (15 total -> breaks O(1) >=10 / >=2d)
+    ctrl_donors = sorted(np.unique(donors[~is_case]))
+    for cd in ctrl_donors[:5]:
+        c_cells = np.where((donors == cd) & (~is_case))[0][:3]
+        y_bleed[c_cells] = 3
+    Xcp, _ = normalize_log1p_cp10k(X)
+    W = labels_to_onehot(y_bleed, 4)
+
+    r0 = covariate_adjusted_3way_eb(Xcp, donors, is_case, W, donor_covariates=cov_df, min_group_prop=0.0)
+    r1 = covariate_adjusted_3way_eb(Xcp, donors, is_case, W, donor_covariates=cov_df, min_group_prop=0.01)
+    assert r0["n_single_states"] == 0, f"Expected O(1) bleed-through at mgp=0.0, got {r0['n_single_states']}"
+    assert r1["n_single_states"] == 1, f"Expected S_insuff trigger at mgp=0.01, got {r1['n_single_states']}"
+    assert r1["single_mask"][3] and r1["max_err"] < 1e-13 and r1["donor_max_err"] < 1e-13
+
+
+def test_donor_wls_exact_theorem2_conservation():
+    """Verify positive donor weights (WLS) preserve Theorem 2 conservation <= 1e-13."""
+    X, donors, is_case, y, cov_df = _synth_multi_donor(n_donors=16, add_age_confound=True, seed=37)
+    Xcp, _ = normalize_log1p_cp10k(X)
+    W = labels_to_onehot(y, 4)
+    w_vec = np.linspace(1.0, 10.0, 16)
+    r_wls = covariate_adjusted_3way_eb(Xcp, donors, is_case, W, donor_covariates=cov_df, donor_weights=w_vec)
+    assert r_wls["max_err"] < 1e-13, f"WLS beta conservation err {r_wls['max_err']}"
+    assert r_wls["donor_max_err"] < 1e-13, f"WLS donor conservation err {r_wls['donor_max_err']}"
+
+
+def test_enable_ood_false_and_min_group_prop_anndata():
+    """Verify enable_ood=False (closed mode) and min_group_prop forward cleanly in AnnData API."""
+    X_r, d_r, _, y_r, _ = _synth_multi_donor(n_donors=6, n_cells_per_d=100, G=250, K=4, pure_null=True, seed=41)
+    X_q, d_q, c_q, _, cov_q = _synth_multi_donor(n_donors=12, n_cells_per_d=100, G=250, K=4, pure_null=False, add_age_confound=True, seed=42)
+    genes = [f"G{i}" for i in range(250)]
+    ad_r = ad.AnnData(X=X_r, obs=pd.DataFrame({"cell_type": [f"S{i}" for i in y_r], "donor": d_r}), var=pd.DataFrame(index=genes))
+    ad_q = ad.AnnData(
+        X=X_q,
+        obs=pd.DataFrame({"donor": d_q, "disease": np.where(c_q, "Case", "Ctrl"), "age": [cov_q.loc[d, "age"] for d in d_q]}),
+        var=pd.DataFrame(index=genes),
+    )
+    res_closed = openkit_decompose_anndata(
+        ad_q, ad_r, ref_label_key="cell_type", ref_donor_key="donor",
+        query_donor_key="donor", condition_key="disease", case_value="Case",
+        covariate_keys=["age"], n_hvgs=200, seed=42, enable_ood=False, min_group_prop=0.005,
+    )
+    assert res_closed["K_open"] == res_closed["K_ref"]
+    assert res_closed["frac_ood"] == 0.0
+    assert res_closed["max_err"] < 1e-13
+
+
 if __name__ == "__main__":
     test_theorem1_and_theorem2_exact_conservation()
     test_global_null_calibration_and_iut_validity()
     test_platform_invariant_ood_gate_resists_affine_shift()
     test_tie_safe_abstain_all_adversarial()
     test_anndata_native_api_end_to_end()
-    print("[ALL OPENKIT_SC v2.0 UNIT TESTS PASSED 100%]")
+    test_min_group_prop_sinsuff_trigger_and_conservation()
+    test_donor_wls_exact_theorem2_conservation()
+    test_enable_ood_false_and_min_group_prop_anndata()
+    print("[ALL 8/8 OPENKIT_SC v2.1.0 UNIT TESTS PASSED 100%]")

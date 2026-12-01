@@ -24,7 +24,7 @@ echo "=== 1. Verifying Bundle SHA256 Manifest ==="
 (cd "$BUNDLE_DIR" && sha256sum -c MANIFEST_SHA256.txt --quiet)
 echo "  [OK] 100% SHA256 manifest verified."
 
-echo "=== 2. Verifying Frozen openkit_sc v2.0.0 Core Composite SHA256 ==="
+echo "=== 2. Verifying openkit_sc v2.1.0 Core Composite SHA256 (bitwise backward-compatible with v2.0.0) ==="
 BUNDLE_DIR="$BUNDLE_DIR" "$PY" - <<'PY'
 import hashlib, os
 from pathlib import Path
@@ -32,9 +32,9 @@ pkg = Path(os.environ["BUNDLE_DIR"]) / "openkit_sc/openkit_sc"
 h = hashlib.sha256()
 for fn in sorted(["transfer.py", "inference.py", "pipeline.py", "baselines.py"]):
     h.update((pkg / fn).read_bytes())
-expected = "d385d5b1df282b83b26962da74f58fdd499e0098d7efb4a0c49cdef228044c29"
-assert h.hexdigest() == expected, f"Frozen core SHA256 mismatch: {h.hexdigest()} != {expected}"
-print(f"  [OK] Frozen openkit_sc v2.0.0 composite SHA256 verified ({h.hexdigest()}).")
+expected = "f060205885a884458e2e5fa6f16e140d729037f7736130b514e41a6a4613236b"
+assert h.hexdigest() == expected, f"Core SHA256 mismatch: {h.hexdigest()} != {expected}"
+print(f"  [OK] openkit_sc v2.1.0 composite SHA256 verified ({h.hexdigest()}).")
 PY
 
 echo "=== 3. Running Isolated /tmp Synthetic Theorem 1 & 2 Conservation ==="
@@ -113,7 +113,7 @@ echo "=== 5. Recomputing v26 E-MTAB-10026 (96d) + Wilk (13d) + BMMC CaseOnly 4-M
 echo "=== 6. Recomputing & Verifying Table S56 Known-Injection Semi-Synthetic Stress Test (Zero Workspace Paths!) ==="
 "$PY" "$BUNDLE_DIR/scripts/P2_OpenKit_v27_01_composite_null_calibration.py" --bundle-dir "$BUNDLE_DIR" --out-dir "$TMP_RUN" --verify
 
-echo "=== 7. Running Bundled openkit_sc/tests/test_openkit_sc.py (All 5 Unit Tests) ==="
+echo "=== 7. Running Bundled openkit_sc/tests/test_openkit_sc.py (All 8 Unit Tests) ==="
 BUNDLE_DIR="$BUNDLE_DIR" PYTHONPATH="$BUNDLE_DIR/openkit_sc" "$PY" - <<'PY'
 import importlib.util, os
 from pathlib import Path

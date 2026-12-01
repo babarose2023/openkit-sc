@@ -1,0 +1,286 @@
+Cohort	Scenario	Truth_Ref	GeneSet	RNA_Architecture	min_group_prop	N_Sinsuff_Triggered	Sinsuff_States	N_Within_GT	N_Unident_GT	Unident_FC_Cov20	N_Unident_FDR05	FAR10	FAR20	AURC	PureWithin_WTop20	PureWithin_FDR05	N_Called_FDR05	FAR_FDR05	Max_Conservation_Err
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.0	0.0	None	540.0	0.0			0.4	0.5217	0.6454	0.5315	0.4963	519.0	0.4836	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.0	0.0	None	466.0	0.0			0.4648	0.5599	0.6742	0.5365	0.4764	467.0	0.5246	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.002	2.0	Plasmablast;OOD_4	540.0	0.0			0.26	0.4467	0.6186	0.6148	0.45	349.0	0.3037	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.002	2.0	Plasmablast;OOD_4	466.0	0.0			0.3063	0.4947	0.6471	0.618	0.4485	313.0	0.3323	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.005	2.0	Plasmablast;OOD_4	540.0	0.0			0.26	0.4467	0.6186	0.6148	0.45	349.0	0.3037	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.005	2.0	Plasmablast;OOD_4	466.0	0.0			0.3063	0.4947	0.6471	0.618	0.4485	313.0	0.3323	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.01	3.0	Plasmablast;OOD_3;OOD_4	540.0	0.0			0.25	0.45	0.619	0.6185	0.3796	262.0	0.2176	1.55e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.01	3.0	Plasmablast;OOD_3;OOD_4	466.0	0.0			0.2958	0.4965	0.6487	0.6159	0.3691	228.0	0.2456	1.55e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.02	4.0	DC_pDC;Plasmablast;OOD_3;OOD_4	540.0	0.0			0.3	0.4683	0.627	0.5963	0.4074	319.0	0.3103	1.11e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.02	4.0	DC_pDC;Plasmablast;OOD_3;OOD_4	466.0	0.0			0.3556	0.5194	0.6584	0.5944	0.3884	278.0	0.3489	1.11e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.0	0.0	None	540.0	0.0			0.35	0.4733	0.6227	0.5852	0.5685	574.0	0.4652	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.0	0.0	None	466.0	0.0			0.412	0.5264	0.6518	0.5773	0.5451	510.0	0.502	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.002	1.0	Plasmablast	540.0	0.0			0.2467	0.4083	0.5999	0.6574	0.5296	425.0	0.3271	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.002	1.0	Plasmablast	466.0	0.0			0.2887	0.4595	0.6292	0.6588	0.515	374.0	0.3583	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.005	1.0	Plasmablast	540.0	0.0			0.2467	0.4083	0.5999	0.6574	0.5296	425.0	0.3271	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.005	1.0	Plasmablast	466.0	0.0			0.2887	0.4595	0.6292	0.6588	0.515	374.0	0.3583	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.01	1.0	Plasmablast	540.0	0.0			0.2467	0.4083	0.5999	0.6574	0.5296	425.0	0.3271	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.01	1.0	Plasmablast	466.0	0.0			0.2887	0.4595	0.6292	0.6588	0.515	374.0	0.3583	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.02	1.0	Plasmablast	540.0	0.0			0.2467	0.4083	0.5999	0.6574	0.5296	425.0	0.3271	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.02	1.0	Plasmablast	466.0	0.0			0.2887	0.4595	0.6292	0.6588	0.515	374.0	0.3583	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.0	0.0	None	540.0	0.0			0.3867	0.5117	0.6365	0.5444	0.5037	524.0	0.4809	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.0	0.0	None	466.0	0.0			0.4331	0.5563	0.6645	0.5408	0.485	472.0	0.5212	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.002	1.0	Plasmablast	540.0	0.0			0.27	0.45	0.6133	0.613	0.4722	379.0	0.3272	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.002	1.0	Plasmablast	466.0	0.0			0.3204	0.4877	0.6401	0.633	0.4635	338.0	0.3609	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.005	1.0	Plasmablast	540.0	0.0			0.27	0.45	0.6133	0.613	0.4722	379.0	0.3272	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.005	1.0	Plasmablast	466.0	0.0			0.3204	0.4877	0.6401	0.633	0.4635	338.0	0.3609	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.01	2.0	Plasmablast;OOD_2	540.0	0.0			0.2767	0.455	0.6148	0.6093	0.4741	383.0	0.3316	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.01	2.0	Plasmablast;OOD_2	466.0	0.0			0.331	0.4912	0.6424	0.6266	0.4657	342.0	0.3655	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.02	6.0	CD16_Mono;DC_pDC;Plasmablast;OOD_2;OOD_3;OOD_4	540.0	0.0			0.3767	0.5383	0.6538	0.5148	0.3481	304.0	0.3816	1.44e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.02	6.0	CD16_Mono;DC_pDC;Plasmablast;OOD_2;OOD_3;OOD_4	466.0	0.0			0.4401	0.5898	0.6855	0.5086	0.324	264.0	0.428	1.44e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.0	0.0	None	540.0	0.0			0.42	0.5267	0.6497	0.5259	0.4463	474.0	0.4916	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.0	0.0	None	466.0	0.0			0.4683	0.5739	0.6783	0.5215	0.4356	433.0	0.5312	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.002	1.0	Plasmablast	540.0	0.0			0.3167	0.4717	0.6283	0.5963	0.4278	357.0	0.3529	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.002	1.0	Plasmablast	466.0	0.0			0.3627	0.5088	0.656	0.5987	0.427	323.0	0.3839	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.005	2.0	Plasmablast;OOD_1	540.0	0.0			0.2533	0.46	0.619	0.6093	0.3889	276.0	0.2391	1.05e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.005	2.0	Plasmablast;OOD_1	466.0	0.0			0.2923	0.4982	0.6453	0.6202	0.3991	250.0	0.256	1.05e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.01	2.0	Plasmablast;OOD_1	540.0	0.0			0.2533	0.46	0.619	0.6093	0.3889	276.0	0.2391	1.05e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.01	2.0	Plasmablast;OOD_1	466.0	0.0			0.2923	0.4982	0.6453	0.6202	0.3991	250.0	0.256	1.05e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.02	5.0	CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	540.0	0.0			0.2767	0.4917	0.6381	0.5759	0.2389	145.0	0.1103	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.02	5.0	CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	466.0	0.0			0.3204	0.5405	0.6666	0.5773	0.2403	127.0	0.1181	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.0	0.0	None	540.0	0.0			0.38	0.5033	0.6374	0.5519	0.537	572.0	0.493	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.0	0.0	None	466.0	0.0			0.4331	0.5475	0.666	0.5515	0.5236	520.0	0.5308	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.002	1.0	Plasmablast	540.0	0.0			0.3233	0.4633	0.6235	0.5981	0.5204	488.0	0.4242	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.002	1.0	Plasmablast	466.0	0.0			0.3732	0.5018	0.652	0.6073	0.5043	438.0	0.4635	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.005	1.0	Plasmablast	540.0	0.0			0.3233	0.4633	0.6235	0.5981	0.5204	488.0	0.4242	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.005	1.0	Plasmablast	466.0	0.0			0.3732	0.5018	0.652	0.6073	0.5043	438.0	0.4635	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.01	3.0	CD16_Mono;Plasmablast;OOD_3	540.0	0.0			0.37	0.5183	0.6456	0.537	0.463	471.0	0.4692	9.16e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.01	3.0	CD16_Mono;Plasmablast;OOD_3	466.0	0.0			0.4225	0.5687	0.676	0.5279	0.4378	421.0	0.5154	9.16e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.02	4.0	CD16_Mono;DC_pDC;Plasmablast;OOD_3	540.0	0.0			0.4	0.5467	0.655	0.5056	0.4315	454.0	0.4868	1.11e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.02	4.0	CD16_Mono;DC_pDC;Plasmablast;OOD_3	466.0	0.0			0.4718	0.5968	0.6859	0.4936	0.4034	404.0	0.5347	1.11e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.0	0.0	None	540.0	0.0			0.3267	0.4617	0.6031	0.5981	0.6426	673.0	0.4844	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.0	0.0	None	466.0	0.0			0.3732	0.5088	0.6323	0.5987	0.6266	606.0	0.5182	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.002	1.0	Plasmablast	540.0	0.0			0.2667	0.425	0.5911	0.6389	0.6259	585.0	0.4222	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.002	1.0	Plasmablast	466.0	0.0			0.3063	0.4701	0.6193	0.6459	0.6159	526.0	0.4544	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.005	1.0	Plasmablast	540.0	0.0			0.2667	0.425	0.5911	0.6389	0.6259	585.0	0.4222	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.005	1.0	Plasmablast	466.0	0.0			0.3063	0.4701	0.6193	0.6459	0.6159	526.0	0.4544	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.01	2.0	CD16_Mono;Plasmablast	540.0	0.0			0.3267	0.4717	0.6118	0.587	0.5796	577.0	0.4575	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.01	2.0	CD16_Mono;Plasmablast	466.0	0.0			0.3803	0.5264	0.6414	0.5773	0.5601	516.0	0.4942	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.02	3.0	CD16_Mono;DC_pDC;Plasmablast	540.0	0.0			0.32	0.4733	0.6146	0.5852	0.537	519.0	0.4412	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CanGate	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.02	3.0	CD16_Mono;DC_pDC;Plasmablast	466.0	0.0			0.3768	0.5246	0.6454	0.5794	0.5064	454.0	0.4802	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Open	0.0	0.0	None	390.0	0.0			0.43	0.5467	0.6613	0.6949	0.6462	519.0	0.5145	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Open	0.0	0.0	None	334.0	0.0			0.5	0.5863	0.6909	0.7036	0.6257	467.0	0.5525	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Open	0.002	2.0	Plasmablast;OOD_4	390.0	0.0			0.3267	0.495	0.6444	0.7667	0.5667	349.0	0.3668	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Open	0.002	2.0	Plasmablast;OOD_4	334.0	0.0			0.3803	0.5423	0.6748	0.7695	0.5599	313.0	0.4026	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Open	0.005	2.0	Plasmablast;OOD_4	390.0	0.0			0.3267	0.495	0.6444	0.7667	0.5667	349.0	0.3668	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Open	0.005	2.0	Plasmablast;OOD_4	334.0	0.0			0.3803	0.5423	0.6748	0.7695	0.5599	313.0	0.4026	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Open	0.01	3.0	Plasmablast;OOD_3;OOD_4	390.0	0.0			0.3133	0.4917	0.6434	0.7692	0.4872	262.0	0.2748	1.55e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Open	0.01	3.0	Plasmablast;OOD_3;OOD_4	334.0	0.0			0.3627	0.5405	0.6743	0.7695	0.4701	228.0	0.3114	1.55e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Open	0.02	4.0	DC_pDC;Plasmablast;OOD_3;OOD_4	390.0	0.0			0.3533	0.5133	0.6486	0.741	0.5205	319.0	0.3636	1.11e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Open	0.02	4.0	DC_pDC;Plasmablast;OOD_3;OOD_4	334.0	0.0			0.4155	0.5599	0.6811	0.7395	0.494	278.0	0.4065	1.11e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Closed	0.0	0.0	None	390.0	0.0			0.3933	0.5383	0.6599	0.7077	0.6821	574.0	0.5366	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Closed	0.0	0.0	None	334.0	0.0			0.4577	0.588	0.6896	0.7006	0.6587	510.0	0.5686	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Closed	0.002	1.0	Plasmablast	390.0	0.0			0.3167	0.5033	0.6456	0.759	0.6308	425.0	0.4212	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Closed	0.002	1.0	Plasmablast	334.0	0.0			0.3732	0.5458	0.6765	0.7695	0.6078	374.0	0.4572	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Closed	0.005	1.0	Plasmablast	390.0	0.0			0.3167	0.5033	0.6456	0.759	0.6308	425.0	0.4212	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Closed	0.005	1.0	Plasmablast	334.0	0.0			0.3732	0.5458	0.6765	0.7695	0.6078	374.0	0.4572	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Closed	0.01	1.0	Plasmablast	390.0	0.0			0.3167	0.5033	0.6456	0.759	0.6308	425.0	0.4212	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Closed	0.01	1.0	Plasmablast	334.0	0.0			0.3732	0.5458	0.6765	0.7695	0.6078	374.0	0.4572	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	OpenKit_Closed	0.02	1.0	Plasmablast	390.0	0.0			0.3167	0.5033	0.6456	0.759	0.6308	425.0	0.4212	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	OpenKit_Closed	0.02	1.0	Plasmablast	334.0	0.0			0.3732	0.5458	0.6765	0.7695	0.6078	374.0	0.4572	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scANVI_OpenOOD	0.0	0.0	None	390.0	0.0			0.42	0.5467	0.6594	0.6974	0.641	524.0	0.5229	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scANVI_OpenOOD	0.0	0.0	None	334.0	0.0			0.4754	0.5898	0.6885	0.6976	0.6198	472.0	0.5614	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scANVI_OpenOOD	0.002	1.0	Plasmablast	390.0	0.0			0.3367	0.505	0.6451	0.7513	0.5897	379.0	0.3931	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scANVI_OpenOOD	0.002	1.0	Plasmablast	334.0	0.0			0.3944	0.5493	0.6746	0.7665	0.5749	338.0	0.432	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scANVI_OpenOOD	0.005	1.0	Plasmablast	390.0	0.0			0.3367	0.505	0.6451	0.7513	0.5897	379.0	0.3931	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scANVI_OpenOOD	0.005	1.0	Plasmablast	334.0	0.0			0.3944	0.5493	0.6746	0.7665	0.5749	338.0	0.432	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scANVI_OpenOOD	0.01	2.0	Plasmablast;OOD_2	390.0	0.0			0.34	0.505	0.6451	0.7513	0.5923	383.0	0.3969	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scANVI_OpenOOD	0.01	2.0	Plasmablast;OOD_2	334.0	0.0			0.4014	0.5493	0.6754	0.7635	0.5778	342.0	0.4357	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scANVI_OpenOOD	0.02	6.0	CD16_Mono;DC_pDC;Plasmablast;OOD_2;OOD_3;OOD_4	390.0	0.0			0.41	0.5533	0.6578	0.6667	0.4564	304.0	0.4145	1.44e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scANVI_OpenOOD	0.02	6.0	CD16_Mono;DC_pDC;Plasmablast;OOD_2;OOD_3;OOD_4	334.0	0.0			0.4718	0.6039	0.6909	0.6647	0.4251	264.0	0.4621	1.44e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scPoli_OpenOOD	0.0	0.0	None	390.0	0.0			0.4467	0.5467	0.6624	0.6923	0.5872	474.0	0.5169	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scPoli_OpenOOD	0.0	0.0	None	334.0	0.0			0.4965	0.5933	0.6919	0.6886	0.5749	433.0	0.5566	8.88e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scPoli_OpenOOD	0.002	1.0	Plasmablast	390.0	0.0			0.36	0.51	0.6491	0.7462	0.5513	357.0	0.3978	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scPoli_OpenOOD	0.002	1.0	Plasmablast	334.0	0.0			0.412	0.5528	0.6788	0.7455	0.5479	323.0	0.4334	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scPoli_OpenOOD	0.005	2.0	Plasmablast;OOD_1	390.0	0.0			0.3133	0.5	0.6417	0.759	0.4949	276.0	0.3007	1.05e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scPoli_OpenOOD	0.005	2.0	Plasmablast;OOD_1	334.0	0.0			0.3556	0.544	0.6711	0.7665	0.506	250.0	0.324	1.05e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scPoli_OpenOOD	0.01	2.0	Plasmablast;OOD_1	390.0	0.0			0.3133	0.5	0.6417	0.759	0.4949	276.0	0.3007	1.05e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scPoli_OpenOOD	0.01	2.0	Plasmablast;OOD_1	334.0	0.0			0.3556	0.544	0.6711	0.7665	0.506	250.0	0.324	1.05e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scPoli_OpenOOD	0.02	5.0	CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	390.0	0.0			0.3	0.505	0.6426	0.741	0.3231	145.0	0.131	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scPoli_OpenOOD	0.02	5.0	CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	334.0	0.0			0.3486	0.5616	0.6756	0.7365	0.3263	127.0	0.1417	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_OpenOOD	0.0	0.0	None	390.0	0.0			0.41	0.5317	0.6597	0.7179	0.6923	572.0	0.528	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_OpenOOD	0.0	0.0	None	334.0	0.0			0.4648	0.5757	0.6887	0.7216	0.6796	520.0	0.5635	1.33e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_OpenOOD	0.002	1.0	Plasmablast	390.0	0.0			0.3633	0.5183	0.6514	0.741	0.659	488.0	0.4734	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_OpenOOD	0.002	1.0	Plasmablast	334.0	0.0			0.419	0.5528	0.6813	0.7575	0.6407	438.0	0.5114	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_OpenOOD	0.005	1.0	Plasmablast	390.0	0.0			0.3633	0.5183	0.6514	0.741	0.659	488.0	0.4734	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_OpenOOD	0.005	1.0	Plasmablast	334.0	0.0			0.419	0.5528	0.6813	0.7575	0.6407	438.0	0.5114	9.99e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_OpenOOD	0.01	3.0	CD16_Mono;Plasmablast;OOD_3	390.0	0.0			0.41	0.545	0.6588	0.6923	0.6	471.0	0.5032	9.16e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_OpenOOD	0.01	3.0	CD16_Mono;Plasmablast;OOD_3	334.0	0.0			0.4683	0.5933	0.6903	0.6856	0.5719	421.0	0.5463	9.16e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_OpenOOD	0.02	4.0	CD16_Mono;DC_pDC;Plasmablast;OOD_3	390.0	0.0			0.43	0.5683	0.6632	0.6564	0.5641	454.0	0.5154	1.11e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_OpenOOD	0.02	4.0	CD16_Mono;DC_pDC;Plasmablast;OOD_3	334.0	0.0			0.5	0.6092	0.6949	0.6587	0.5329	404.0	0.5594	1.11e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_1Bin	0.0	0.0	None	390.0	0.0			0.3767	0.5333	0.6601	0.7179	0.7692	673.0	0.5542	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_1Bin	0.0	0.0	None	334.0	0.0			0.4296	0.5757	0.6887	0.7216	0.7575	606.0	0.5825	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_1Bin	0.002	1.0	Plasmablast	390.0	0.0			0.34	0.5217	0.6551	0.7359	0.7231	585.0	0.5179	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_1Bin	0.002	1.0	Plasmablast	334.0	0.0			0.3979	0.5634	0.6838	0.7425	0.7066	526.0	0.5513	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_1Bin	0.005	1.0	Plasmablast	390.0	0.0			0.34	0.5217	0.6551	0.7359	0.7231	585.0	0.5179	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_1Bin	0.005	1.0	Plasmablast	334.0	0.0			0.3979	0.5634	0.6838	0.7425	0.7066	526.0	0.5513	1.22e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_1Bin	0.01	2.0	CD16_Mono;Plasmablast	390.0	0.0			0.3733	0.5383	0.6583	0.7103	0.7026	577.0	0.5251	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_1Bin	0.01	2.0	CD16_Mono;Plasmablast	334.0	0.0			0.4366	0.5827	0.6875	0.7096	0.6826	516.0	0.5581	1.03e-15
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	AllExpressed	scAdam_1Bin	0.02	3.0	CD16_Mono;DC_pDC;Plasmablast	390.0	0.0			0.37	0.5283	0.6545	0.7231	0.6718	519.0	0.4952	9.44e-16
+EMTAB10026_96d_192ADT	Natural_96d_CrossSite	Pure192ADT_CrossSite	MarkerExcluded	scAdam_1Bin	0.02	3.0	CD16_Mono;DC_pDC;Plasmablast	334.0	0.0			0.4225	0.5687	0.6848	0.7305	0.6467	454.0	0.5242	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.0	0.0	None	83.0	739.0	0.3017	3.0	0.8267	0.8017	0.7629	0.7108	0.3614	209.0	0.8435	1.33e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.0	0.0	None	67.0	713.0	0.3011	3.0	0.8556	0.8151	0.7756	0.7164	0.2836	192.0	0.8792	1.33e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.002	2.0	Plasmablast;OOD_4	83.0	739.0	0.31	3.0	0.75	0.7267	0.7263	0.7108	0.3133	125.0	0.7718	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.002	2.0	Plasmablast;OOD_4	67.0	713.0	0.3099	3.0	0.7817	0.743	0.7391	0.7015	0.2388	112.0	0.8122	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.005	3.0	CD14_Mono;Plasmablast;OOD_4	83.0	739.0	0.0	0.0	0.43	0.4583	0.5946	0.9518	0.0	0.0		9.58e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.005	3.0	CD14_Mono;Plasmablast;OOD_4	67.0	713.0	0.0	0.0	0.4542	0.4771	0.6092	0.9403	0.0	0.0		9.58e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.01	4.0	CD14_Mono;Plasmablast;OOD_3;OOD_4	83.0	739.0	0.0	0.0	0.4033	0.4483	0.5929	0.9157	0.0	0.0		9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.01	4.0	CD14_Mono;Plasmablast;OOD_3;OOD_4	67.0	713.0	0.0	0.0	0.4225	0.4595	0.6073	0.9104	0.0	0.0		9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.02	5.0	CD14_Mono;DC_pDC;Plasmablast;OOD_3;OOD_4	83.0	739.0	0.0	0.0	0.3667	0.4283	0.5884	0.9036	0.0	0.0		1.08e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Open	0.02	5.0	CD14_Mono;DC_pDC;Plasmablast;OOD_3;OOD_4	67.0	713.0	0.0	0.0	0.3873	0.4454	0.6029	0.8806	0.0	0.0		1.08e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.0	0.0	None	83.0	739.0	0.2817	3.0	0.8433	0.8183	0.7699	0.6867	0.3735	229.0	0.8635	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.0	0.0	None	67.0	713.0	0.2799	3.0	0.8768	0.831	0.7804	0.7164	0.2985	208.0	0.8966	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.002	1.0	Plasmablast	83.0	739.0	0.2883	6.0	0.8033	0.755	0.7398	0.747	0.3253	155.0	0.8208	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.002	1.0	Plasmablast	67.0	713.0	0.2817	6.0	0.8134	0.7588	0.7488	0.7463	0.2537	137.0	0.8579	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.005	2.0	CD14_Mono;Plasmablast	83.0	739.0	0.0	0.0	0.4333	0.4533	0.5959	0.9518	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.005	2.0	CD14_Mono;Plasmablast	67.0	713.0	0.0	0.0	0.4542	0.4718	0.6098	0.9403	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.01	2.0	CD14_Mono;Plasmablast	83.0	739.0	0.0	0.0	0.4333	0.4533	0.5959	0.9518	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.01	2.0	CD14_Mono;Plasmablast	67.0	713.0	0.0	0.0	0.4542	0.4718	0.6098	0.9403	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.02	2.0	CD14_Mono;Plasmablast	83.0	739.0	0.0	0.0	0.4333	0.4533	0.5959	0.9518	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	OpenKit_Closed	0.02	2.0	CD14_Mono;Plasmablast	67.0	713.0	0.0	0.0	0.4542	0.4718	0.6098	0.9403	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.0	0.0	None	83.0	739.0	0.2933	1.0	0.8267	0.8067	0.7623	0.6988	0.3735	209.0	0.8397	1.17e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.0	0.0	None	67.0	713.0	0.2905	1.0	0.8556	0.8222	0.7748	0.7015	0.2985	192.0	0.876	1.17e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.002	3.0	CD14_Mono;Plasmablast;OOD_2	83.0	739.0	0.0	0.0	0.42	0.4483	0.5927	0.9518	0.012	1.0	0.4174	9.02e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.002	3.0	CD14_Mono;Plasmablast;OOD_2	67.0	713.0	0.0	0.0	0.4401	0.4665	0.6078	0.9403	0.0	0.0		9.02e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.005	3.0	CD14_Mono;Plasmablast;OOD_2	83.0	739.0	0.0	0.0	0.42	0.4483	0.5927	0.9518	0.012	1.0	0.4174	9.02e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.005	3.0	CD14_Mono;Plasmablast;OOD_2	67.0	713.0	0.0	0.0	0.4401	0.4665	0.6078	0.9403	0.0	0.0		9.02e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.01	3.0	CD14_Mono;Plasmablast;OOD_2	83.0	739.0	0.0	0.0	0.42	0.4483	0.5927	0.9518	0.012	1.0	0.4174	9.02e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.01	3.0	CD14_Mono;Plasmablast;OOD_2	67.0	713.0	0.0	0.0	0.4401	0.4665	0.6078	0.9403	0.0	0.0		9.02e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.02	7.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast;OOD_2;OOD_3;OOD_4	83.0	739.0	0.0	0.0	0.3733	0.4233	0.5877	0.9157	0.012	1.0	0.2386	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scANVI_OpenOOD	0.02	7.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast;OOD_2;OOD_3;OOD_4	67.0	713.0	0.0	0.0	0.4014	0.4419	0.6037	0.8955	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.0	0.0	None	83.0	739.0	0.32	2.0	0.8167	0.795	0.7603	0.6867	0.3253	186.0	0.8304	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.0	0.0	None	67.0	713.0	0.3169	2.0	0.8556	0.8134	0.7743	0.6716	0.2388	170.0	0.8696	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.002	2.0	CD14_Mono;Plasmablast	83.0	739.0	0.0	0.0	0.39	0.4333	0.5891	0.9518	0.0	0.0		8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.002	2.0	CD14_Mono;Plasmablast	67.0	713.0	0.0	0.0	0.4085	0.4577	0.6048	0.9403	0.0	0.0		8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.005	3.0	CD14_Mono;Plasmablast;OOD_1	83.0	739.0	0.0	0.0	0.3867	0.4367	0.5898	0.9518	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.005	3.0	CD14_Mono;Plasmablast;OOD_1	67.0	713.0	0.0	0.0	0.4049	0.4577	0.6046	0.9403	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.01	3.0	CD14_Mono;Plasmablast;OOD_1	83.0	739.0	0.0	0.0	0.3867	0.4367	0.5898	0.9518	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.01	3.0	CD14_Mono;Plasmablast;OOD_1	67.0	713.0	0.0	0.0	0.4049	0.4577	0.6046	0.9403	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.02	6.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	83.0	739.0	0.0	0.0	0.3733	0.4233	0.5891	0.9036	0.0	0.0		9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scPoli_OpenOOD	0.02	6.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	67.0	713.0	0.0	0.0	0.4014	0.4437	0.604	0.8806	0.0	0.0		9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.0	0.0	None	83.0	739.0	0.3133	3.0	0.8433	0.825	0.7707	0.6747	0.3494	218.0	0.8586	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.0	0.0	None	67.0	713.0	0.3081	3.0	0.8768	0.8415	0.7839	0.6567	0.2687	201.0	0.8922	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.002	2.0	CD14_Mono;Plasmablast	83.0	739.0	0.0	0.0	0.3433	0.4183	0.5861	0.988	0.0482	4.0	0.1429	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.002	2.0	CD14_Mono;Plasmablast	67.0	713.0	0.0	0.0	0.3697	0.4366	0.601	0.9851	0.0149	1.0	0.1875	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.005	3.0	CD14_Mono;Plasmablast;OOD_1	83.0	739.0	0.0	0.0	0.4333	0.4617	0.5958	0.988	0.012	1.0	0.434	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.005	3.0	CD14_Mono;Plasmablast;OOD_1	67.0	713.0	0.0	0.0	0.4542	0.4789	0.6109	0.9851	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.01	5.0	CD14_Mono;CD16_Mono;Plasmablast;OOD_1;OOD_3	83.0	739.0	0.0	0.0	0.41	0.435	0.5907	0.9277	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.01	5.0	CD14_Mono;CD16_Mono;Plasmablast;OOD_1;OOD_3	67.0	713.0	0.0	0.0	0.4331	0.4525	0.6065	0.9104	0.0	0.0		1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.02	6.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	83.0	739.0	0.0	0.0	0.3933	0.4117	0.5863	0.9277	0.0241	2.0	0.1765	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_OpenOOD	0.02	6.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	67.0	713.0	0.0	0.0	0.4261	0.4313	0.6022	0.9104	0.0	0.0		1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.0	0.0	None	83.0	739.0	0.1417	28.0	0.88	0.8833	0.8149	0.6506	0.4578	336.0	0.8869	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.0	0.0	None	67.0	713.0	0.1496	28.0	0.912	0.9049	0.8275	0.6119	0.403	305.0	0.9115	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.002	2.0	CD14_Mono;Plasmablast	83.0	739.0	0.0	0.0	0.4433	0.5367	0.631	0.9639	0.1084	9.0	0.0	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.002	2.0	CD14_Mono;Plasmablast	67.0	713.0	0.0	0.0	0.4683	0.5423	0.6435	0.9552	0.0597	4.0	0.0	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.005	2.0	CD14_Mono;Plasmablast	83.0	739.0	0.0	0.0	0.4433	0.5367	0.631	0.9639	0.1084	9.0	0.0	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.005	2.0	CD14_Mono;Plasmablast	67.0	713.0	0.0	0.0	0.4683	0.5423	0.6435	0.9552	0.0597	4.0	0.0	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.01	3.0	CD14_Mono;CD16_Mono;Plasmablast	83.0	739.0	0.01	0.0	0.4633	0.5633	0.647	0.9518	0.1325	12.0	0.0833	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.01	3.0	CD14_Mono;CD16_Mono;Plasmablast	67.0	713.0	0.0123	0.0	0.4859	0.581	0.6596	0.9552	0.0896	7.0	0.1429	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.02	4.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast	83.0	739.0	0.0283	0.0	0.5267	0.5967	0.6676	0.9277	0.1325	13.0	0.1538	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt	Pure192ADT_CanonicalGate	MarkerExcluded	scAdam_1Bin	0.02	4.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast	67.0	713.0	0.0352	0.0	0.5493	0.6092	0.68	0.9254	0.0896	7.0	0.1429	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.0	0.0	None	86.0	716.0	0.185	9.0	0.8433	0.85	0.7933	0.6628	0.3953	279.0	0.8781	1.3e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.002	2.0	Plasmablast;OOD_4	86.0	716.0	0.2367	13.0	0.8	0.785	0.762	0.7442	0.3605	172.0	0.8198	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.005	2.0	Plasmablast;OOD_4	86.0	716.0	0.2367	13.0	0.8	0.785	0.762	0.7442	0.3605	172.0	0.8198	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.01	3.0	Plasmablast;OOD_3;OOD_4	86.0	716.0	0.215	10.0	0.7433	0.725	0.7352	0.7442	0.3372	126.0	0.7698	1.28e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.02	4.0	DC_pDC;Plasmablast;OOD_3;OOD_4	86.0	716.0	0.2333	8.0	0.8033	0.775	0.7557	0.7209	0.3256	155.0	0.8194	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.0	0.0	None	86.0	716.0	0.1617	10.0	0.8667	0.8633	0.8011	0.6744	0.4186	308.0	0.8831	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.002	1.0	Plasmablast	86.0	716.0	0.2083	12.0	0.8367	0.8133	0.7749	0.7209	0.3953	210.0	0.8381	1.17e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.005	1.0	Plasmablast	86.0	716.0	0.2083	12.0	0.8367	0.8133	0.7749	0.7209	0.3953	210.0	0.8381	1.17e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.01	1.0	Plasmablast	86.0	716.0	0.2083	12.0	0.8367	0.8133	0.7749	0.7209	0.3953	210.0	0.8381	1.17e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.02	1.0	Plasmablast	86.0	716.0	0.2083	12.0	0.8367	0.8133	0.7749	0.7209	0.3953	210.0	0.8381	1.17e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.0	0.0	None	86.0	716.0	0.1683	7.0	0.8467	0.8533	0.7933	0.6628	0.407	284.0	0.8768	1.22e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.002	1.0	Plasmablast	86.0	716.0	0.2133	10.0	0.81	0.8	0.7661	0.686	0.3837	196.0	0.8316	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.005	2.0	Plasmablast;OOD_2	86.0	716.0	0.22	11.0	0.81	0.7917	0.7637	0.7209	0.3721	176.0	0.8182	1.33e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.01	2.0	Plasmablast;OOD_2	86.0	716.0	0.22	11.0	0.81	0.7917	0.7637	0.7209	0.3721	176.0	0.8182	1.33e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.02	6.0	CD16_Mono;DC_pDC;Plasmablast;OOD_2;OOD_3;OOD_4	86.0	716.0	0.3117	0.0	0.8433	0.85	0.7916	0.6395	0.2558	134.0	0.8358	1.25e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.0	0.0	None	86.0	716.0	0.1917	7.0	0.8433	0.8417	0.7901	0.6628	0.3721	256.0	0.875	1.17e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.002	1.0	Plasmablast	86.0	716.0	0.2317	10.0	0.8033	0.7867	0.7649	0.6628	0.3488	181.0	0.8343	1.19e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.005	2.0	Plasmablast;OOD_1	86.0	716.0	0.2417	7.0	0.7667	0.75	0.7447	0.7558	0.3605	140.0	0.7786	1.08e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.01	2.0	Plasmablast;OOD_1	86.0	716.0	0.2417	7.0	0.7667	0.75	0.7447	0.7558	0.3605	140.0	0.7786	1.08e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.02	5.0	CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	86.0	716.0	0.285	0.0	0.7333	0.7117	0.7287	0.7442	0.1744	55.0	0.7273	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.0	0.0	None	86.0	716.0	0.1933	11.0	0.8567	0.8567	0.8019	0.6744	0.4419	310.0	0.8774	1.22e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.002	1.0	Plasmablast	86.0	716.0	0.23	17.0	0.84	0.8383	0.7891	0.6628	0.4186	264.0	0.8636	1.25e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.005	1.0	Plasmablast	86.0	716.0	0.23	17.0	0.84	0.8383	0.7891	0.6628	0.4186	264.0	0.8636	1.25e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.01	3.0	CD16_Mono;Plasmablast;OOD_3	86.0	716.0	0.265	5.0	0.86	0.8667	0.7985	0.6279	0.3605	241.0	0.8714	1.17e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.02	6.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	86.0	716.0	0.0	0.0	0.3867	0.4717	0.6174	0.8721	0.0349	3.0	0.0	1.14e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.0	0.0	None	86.0	716.0	0.145	52.0	0.9	0.905	0.8394	0.593	0.4767	427.0	0.904	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.002	1.0	Plasmablast	86.0	716.0	0.1917	69.0	0.8767	0.8933	0.8286	0.6628	0.4651	391.0	0.8977	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.005	1.0	Plasmablast	86.0	716.0	0.1917	69.0	0.8767	0.8933	0.8286	0.6628	0.4651	391.0	0.8977	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.01	2.0	CD16_Mono;Plasmablast	86.0	716.0	0.1433	27.0	0.89	0.9017	0.843	0.6047	0.407	362.0	0.9033	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_CD14_Mono_PureADT_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.02	4.0	CD14_Mono;CD16_Mono;DC_pDC;Plasmablast	86.0	716.0	0.0683	0.0	0.67	0.7217	0.7367	0.8721	0.1512	16.0	0.1875	1.22e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.0	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.3033	0.4617	0.63	0.6262	0.4528	363.0	0.3526	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.002	2.0	Plasmablast;OOD_4	519.0	5.0	0.0	0.0	0.2833	0.4567	0.6269	0.6281	0.4509	344.0	0.3198	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.005	2.0	Plasmablast;OOD_4	519.0	5.0	0.0	0.0	0.2833	0.4567	0.6269	0.6281	0.4509	344.0	0.3198	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.01	3.0	Plasmablast;OOD_3;OOD_4	519.0	5.0	0.0	0.0	0.2733	0.4617	0.6273	0.6281	0.3757	253.0	0.2292	8.47e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.02	4.0	DC_pDC;Plasmablast;OOD_3;OOD_4	519.0	5.0	0.0	0.0	0.3233	0.48	0.6355	0.6031	0.395	303.0	0.3234	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.0	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2533	0.4117	0.6061	0.6782	0.5434	421.0	0.3302	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.002	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2533	0.4117	0.6061	0.6782	0.5434	421.0	0.3302	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.005	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2533	0.4117	0.6061	0.6782	0.5434	421.0	0.3302	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.01	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2533	0.4117	0.6061	0.6782	0.5434	421.0	0.3302	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.02	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2533	0.4117	0.6061	0.6782	0.5434	421.0	0.3302	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.0	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2833	0.455	0.6204	0.6339	0.4778	373.0	0.3351	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.002	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2833	0.455	0.6204	0.6339	0.4778	373.0	0.3351	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.005	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2833	0.455	0.6204	0.6339	0.4778	373.0	0.3351	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.01	2.0	Plasmablast;OOD_2	519.0	5.0	0.0	0.0	0.2933	0.4583	0.6223	0.6262	0.474	374.0	0.3422	9.71e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.02	6.0	CD16_Mono;DC_pDC;Plasmablast;OOD_2;OOD_3;OOD_4	519.0	5.0	0.0	0.0	0.4033	0.5467	0.663	0.5222	0.3449	300.0	0.4033	9.3e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.0	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.3433	0.4883	0.6375	0.6069	0.4239	350.0	0.3714	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.002	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.3433	0.4883	0.6375	0.6069	0.4239	350.0	0.3714	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.005	2.0	Plasmablast;OOD_1	519.0	5.0	0.0	0.0	0.2833	0.4683	0.6277	0.6204	0.3796	268.0	0.2649	9.16e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.01	2.0	Plasmablast;OOD_1	519.0	5.0	0.0	0.0	0.2833	0.4683	0.6277	0.6204	0.3796	268.0	0.2649	9.16e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.02	5.0	CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	519.0	5.0	0.0	0.0	0.3033	0.505	0.6459	0.5877	0.2447	145.0	0.1241	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.0	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.3533	0.4817	0.6379	0.6012	0.5241	487.0	0.4415	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.002	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.3533	0.4817	0.6379	0.6012	0.5241	487.0	0.4415	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.005	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.3533	0.4817	0.6379	0.6012	0.5241	487.0	0.4415	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.01	3.0	CD16_Mono;Plasmablast;OOD_3	519.0	5.0	0.0	0.0	0.3967	0.5367	0.6605	0.5337	0.4528	462.0	0.4913	8.47e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.02	4.0	CD16_Mono;DC_pDC;Plasmablast;OOD_3	519.0	5.0	0.0	0.0	0.4233	0.5667	0.6695	0.501	0.4316	459.0	0.512	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.0	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2833	0.44	0.6028	0.6474	0.6378	588.0	0.4371	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.002	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2833	0.44	0.6028	0.6474	0.6378	588.0	0.4371	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.005	1.0	Plasmablast	519.0	5.0	0.0	0.0	0.2833	0.44	0.6028	0.6474	0.6378	588.0	0.4371	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.01	2.0	CD16_Mono;Plasmablast	519.0	5.0	0.0	0.0	0.3533	0.49	0.6256	0.5896	0.58	580.0	0.481	8.47e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_Plasmablast_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.02	3.0	CD16_Mono;DC_pDC;Plasmablast	519.0	5.0	0.0	0.0	0.35	0.495	0.6292	0.5838	0.5434	529.0	0.4669	1.03e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.0	0.0	None	546.0	2.0	0.0	0.0	0.38	0.5	0.629	0.5458	0.4945	509.0	0.4695	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.002	2.0	Plasmablast;OOD_4	546.0	2.0	0.0	0.0	0.25	0.42	0.6012	0.6264	0.4377	332.0	0.2801	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.005	2.0	Plasmablast;OOD_4	546.0	2.0	0.0	0.0	0.25	0.42	0.6012	0.6264	0.4377	332.0	0.2801	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.01	3.0	Plasmablast;OOD_3;OOD_4	546.0	2.0	0.0	0.0	0.2333	0.42	0.5993	0.63	0.3571	243.0	0.1975	1.08e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Open	0.02	4.0	DC_pDC;Plasmablast;OOD_3;OOD_4	546.0	2.0	0.0	0.0	0.2867	0.44	0.6087	0.6081	0.3938	301.0	0.2857	1.11e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.0	0.0	None	546.0	2.0	0.0	0.0	0.3333	0.4717	0.6105	0.5788	0.5586	561.0	0.4563	9.71e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.002	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.2267	0.395	0.5863	0.663	0.5165	418.0	0.3254	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.005	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.2267	0.395	0.5863	0.663	0.5165	418.0	0.3254	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.01	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.2267	0.395	0.5863	0.663	0.5165	418.0	0.3254	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	OpenKit_Closed	0.02	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.2267	0.395	0.5863	0.663	0.5165	418.0	0.3254	8.88e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.0	0.0	None	546.0	2.0	0.0	0.0	0.3567	0.495	0.6211	0.5549	0.5018	512.0	0.4648	1.14e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.002	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.2667	0.4233	0.5968	0.6282	0.4707	372.0	0.3091	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.005	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.2667	0.4233	0.5968	0.6282	0.4707	372.0	0.3091	1.05e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.01	2.0	Plasmablast;OOD_2	546.0	2.0	0.0	0.0	0.2667	0.4267	0.5983	0.6227	0.467	369.0	0.3089	9.71e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scANVI_OpenOOD	0.02	6.0	CD16_Mono;DC_pDC;Plasmablast;OOD_2;OOD_3;OOD_4	546.0	2.0	0.0	0.0	0.3667	0.5133	0.6384	0.5275	0.3352	287.0	0.3624	9.71e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.0	0.0	None	546.0	2.0	0.0	0.0	0.4	0.51	0.6333	0.5348	0.4469	456.0	0.4649	1.03e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.002	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.3133	0.4417	0.6106	0.6081	0.4194	345.0	0.3362	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.005	2.0	Plasmablast;OOD_1	546.0	2.0	0.0	0.0	0.2433	0.425	0.6002	0.6264	0.3755	264.0	0.2235	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.01	2.0	Plasmablast;OOD_1	546.0	2.0	0.0	0.0	0.2433	0.425	0.6002	0.6264	0.3755	264.0	0.2235	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scPoli_OpenOOD	0.02	5.0	CD16_Mono;DC_pDC;Plasmablast;OOD_1;OOD_3	546.0	2.0	0.0	0.0	0.2533	0.4533	0.618	0.5934	0.2198	135.0	0.1111	9.71e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.0	0.0	None	546.0	2.0	0.0	0.0	0.36	0.4817	0.6232	0.5678	0.533	552.0	0.4728	1.03e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.002	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.31	0.4417	0.608	0.6136	0.533	485.0	0.4	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.005	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.31	0.4417	0.608	0.6136	0.533	485.0	0.4	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.01	3.0	CD16_Mono;Plasmablast;OOD_3	546.0	2.0	0.0	0.0	0.3533	0.495	0.6304	0.5513	0.4542	445.0	0.4427	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_OpenOOD	0.02	4.0	CD16_Mono;DC_pDC;Plasmablast;OOD_3	546.0	2.0	0.0	0.0	0.38	0.5317	0.6411	0.511	0.4267	426.0	0.4531	1.22e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.0	0.0	None	546.0	2.0	0.0	0.0	0.3133	0.445	0.5922	0.6099	0.6447	658.0	0.465	1.17e-15
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.002	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.2433	0.4083	0.5787	0.6502	0.6319	575.0	0.4	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.005	1.0	Plasmablast	546.0	2.0	0.0	0.0	0.2433	0.4083	0.5787	0.6502	0.6319	575.0	0.4	9.44e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.01	2.0	CD16_Mono;Plasmablast	546.0	2.0	0.0	0.0	0.2933	0.4567	0.6008	0.5971	0.5842	570.0	0.4404	9.99e-16
+EMTAB10026_96d_192ADT	Ctrl_Asym_RBC_CD235ab_0Hlt	Pure192ADT_CanonicalGate	AllExpressed	scAdam_1Bin	0.02	3.0	CD16_Mono;DC_pDC;Plasmablast	546.0	2.0	0.0	0.0	0.3167	0.46	0.6052	0.5934	0.5293	499.0	0.4208	1.11e-15
+Wilk_13d_SeqWell	Natural_CrossPlatform_SeqWell	AuthorCoarse13	AllExpressed	OpenKit_Open	0.0	0.0	None	605.0	0.0			0.0333	0.155	0.3769	0.7405	0.0	0.0		2.94e-15
+Wilk_13d_SeqWell	Natural_CrossPlatform_SeqWell	AuthorCoarse13	AllExpressed	OpenKit_Open	0.002	1.0	OOD_4	605.0	0.0			0.0333	0.1633	0.38	0.7388	0.0	0.0		2.94e-15
+Wilk_13d_SeqWell	Natural_CrossPlatform_SeqWell	AuthorCoarse13	AllExpressed	OpenKit_Open	0.005	2.0	Plasmablast;OOD_4	605.0	0.0			0.1867	0.3433	0.4726	0.7471	0.0	0.0		2.94e-15
+Wilk_13d_SeqWell	Natural_CrossPlatform_SeqWell	AuthorCoarse13	AllExpressed	OpenKit_Open	0.01	2.0	Plasmablast;OOD_4	605.0	0.0			0.1867	0.3433	0.4726	0.7471	0.0	0.0		2.94e-15
+Wilk_13d_SeqWell	Natural_CrossPlatform_SeqWell	AuthorCoarse13	AllExpressed	OpenKit_Open	0.02	5.0	DC_pDC;Plasmablast;OOD_1;OOD_3;OOD_4	605.0	0.0			0.23	0.4433	0.545	0.6942	0.0	0.0		2.89e-15
+BMMC_134ADT_9d	BMMC_CaseOnlyEmerg4_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.0	0.5	Mean=0.50 (4 combos)			0.0704		0.4892	0.6117	0.6746					3.3e-15
+BMMC_134ADT_9d	BMMC_CaseOnlyEmerg4_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.002	0.5	Mean=0.50 (4 combos)			0.0704		0.4892	0.6117	0.6746					3.3e-15
+BMMC_134ADT_9d	BMMC_CaseOnlyEmerg4_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.005	0.5	Mean=0.50 (4 combos)			0.0704		0.4892	0.6117	0.6746					3.3e-15
+BMMC_134ADT_9d	BMMC_CaseOnlyEmerg4_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.01	0.5	Mean=0.50 (4 combos)			0.0704		0.4892	0.6117	0.6746					3.3e-15
+BMMC_134ADT_9d	BMMC_CaseOnlyEmerg4_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.02	1.75	Mean=1.75 (4 combos)			0.0037		0.39	0.5158	0.6114					3.28e-15
+BMMC_134ADT_9d	BMMC_Omit16_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.0	0.19	Mean=0.19 (16 combos)			0.0		0.0031	0.0396	0.3164					3.33e-15
+BMMC_134ADT_9d	BMMC_Omit16_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.002	0.19	Mean=0.19 (16 combos)			0.0		0.0031	0.0396	0.3164					3.33e-15
+BMMC_134ADT_9d	BMMC_Omit16_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.005	0.19	Mean=0.19 (16 combos)			0.0		0.0031	0.0396	0.3164					3.33e-15
+BMMC_134ADT_9d	BMMC_Omit16_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.01	0.31	Mean=0.31 (16 combos)			0.0		0.0033	0.0395	0.3165					3.33e-15
+BMMC_134ADT_9d	BMMC_Omit16_Mean	Orthogonal_134ADT_CLR	AllExpressed	OpenKit_Open	0.02	0.75	Mean=0.75 (16 combos)			0.0		0.0177	0.0695	0.3354					3.33e-15

@@ -2038,7 +2038,8 @@ def build_supplementary_figures():
                  "• Exact conservation (vs max err 0.84)\n"
                  "Indep. OLS WTop20 (CD14 Mono):\n"
                  "• vs Drop-ReNorm +9.7* | vs Shared −4.5 NS\n"
-                 "RNA check (Table S53): bleed → 0 S_insuff",
+                 "RNA check (S53→S57): 0 S_insuff @ mgp=0\n"
+                 "• v2.1.0 mgp=0.005: 0.0% UnidFC20 (6/6 RNA)",
                  transform=axD.transAxes, ha="right", va="top", fontsize=4.35, color="#1E293B",
                  bbox=dict(boxstyle="round,pad=0.14", fc="#F0FDF4", ec="#0F766E", lw=0.55))
 

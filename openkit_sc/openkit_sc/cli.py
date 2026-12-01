@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--pair-key", default=None, help="Optional paired donor ID column")
     ap.add_argument("--n-hvgs", type=int, default=1200)
     ap.add_argument("--n-ood-clusters", type=int, default=4)
+    ap.add_argument("--disable-ood", action="store_true", help="Run closed-world mode (enable_ood=False; recommended for >92%%-covered references)")
+    ap.add_argument("--min-group-prop", type=float, default=0.0, help="Minimum mean arm proportion for S_shared bilateral support (default 0.0; recommended 0.005 for cohorts with >=20 donors/arm)")
     ap.add_argument("--out-tsv", required=True, help="Output gene-level decomposition TSV path")
     ap.add_argument("--out-query-h5ad", default=None, help="Optional annotated query AnnData output path")
     args = ap.parse_args()
@@ -42,14 +44,16 @@ def main():
         pair_key=args.pair_key,
         n_hvgs=args.n_hvgs,
         n_ood_clusters=args.n_ood_clusters,
+        enable_ood=not args.disable_ood,
+        min_group_prop=args.min_group_prop,
     )
     res["gene_table"].to_csv(args.out_tsv, sep="\t", index=False)
     if args.out_query_h5ad:
         ad_q.write_h5ad(args.out_query_h5ad)
     print(
-        f"[openkit-sc v2.0 OK] genes={len(res['gene_table'])} | "
+        f"[openkit-sc v2.1.0 OK] genes={len(res['gene_table'])} | "
         f"conservation_err={res['max_err']:.2e} | ood_frac={res['frac_ood']:.3f} | "
-        f"design={res['design_cols']} -> {args.out_tsv}"
+        f"min_group_prop={args.min_group_prop} | design={res['design_cols']} -> {args.out_tsv}"
     )
 
 

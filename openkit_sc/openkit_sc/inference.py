@@ -413,17 +413,27 @@ def covariate_adjusted_3way_eb(
     min_donors_per_group: int = 2,
     min_donor_cell_weight: float = 2.0,
     expr_min_mean: float = 0.05,
+    min_group_prop: float = 0.0,
+    donor_weights: np.ndarray | None = None,
+    _cached_stats: dict | None = None,
 ) -> dict:
     """
     Theorem 2: Group-Blind Donor-Level Exact 3-Way Decomposition + Covariate-Adjusted
     Smyth Empirical Bayes Moderated-t + Berger Two-Sided IUT Mechanism Dominance Inference.
+
+    Supports optional proportion-adaptive bilateral support (`min_group_prop`, default 0.0
+    for bitwise backward compatibility with v2.0.0; recommended 0.005 for large clinical
+    cohorts with >=20 donors/arm) and optional positive donor regression weights
+    (`donor_weights`, default None = equal-donor OLS; positive weights apply a shared
+    WLS projection preserving exact Theorem 2 additive conservation <= 1e-14).
     """
-    st = _compute_donor_sufficient_stats(X_cp10k, donors, is_case, W, pair_ids=pair_ids)
+    st = _cached_stats if _cached_stats is not None else _compute_donor_sufficient_stats(X_cp10k, donors, is_case, W, pair_ids=pair_ids)
     t1 = exact_3way_kitagawa_from_weights(
         X_cp10k, donors, is_case, W, eps=eps,
         min_cells_per_group=min_cells_per_group,
         min_donors_per_group=min_donors_per_group,
         min_donor_cell_weight=min_donor_cell_weight,
+        min_group_prop=min_group_prop,
         _cached_stats=st,
     )
 
@@ -471,11 +481,26 @@ def covariate_adjusted_3way_eb(
     )
     active_mask = (e_mat.mean(axis=0) > expr_min_mean)
 
-    # Fit exact OLS + Smyth EB moderated-t on each exact component
-    eb_tot = smyth_empirical_bayes_ols(Y_total, X_des, coef_idx=1, active_mask=active_mask)
-    eb_shf = smyth_empirical_bayes_ols(Y_shift, X_des, coef_idx=1, active_mask=active_mask)
-    eb_wth = smyth_empirical_bayes_ols(Y_within, X_des, coef_idx=1, active_mask=active_mask)
-    eb_uni = smyth_empirical_bayes_ols(Y_unident, X_des, coef_idx=1, active_mask=active_mask)
+    # Optional positive donor weights (shared WLS projection -> exact Theorem 2 conservation)
+    if donor_weights is not None:
+        w = np.asarray(donor_weights, dtype=np.float64)
+        if len(w) != n_don or np.any(~np.isfinite(w)) or np.any(w <= 0):
+            raise ValueError("donor_weights must be a finite strictly positive vector of length n_donors.")
+        sw = np.sqrt(w / np.mean(w))
+        X_fit = X_des * sw[:, None]
+        Yt_fit = Y_total * sw[:, None]
+        Ys_fit = Y_shift * sw[:, None]
+        Yw_fit = Y_within * sw[:, None]
+        Yu_fit = Y_unident * sw[:, None]
+    else:
+        X_fit = X_des
+        Yt_fit, Ys_fit, Yw_fit, Yu_fit = Y_total, Y_shift, Y_within, Y_unident
+
+    # Fit exact OLS/WLS + Smyth EB moderated-t on each exact component
+    eb_tot = smyth_empirical_bayes_ols(Yt_fit, X_fit, coef_idx=1, active_mask=active_mask)
+    eb_shf = smyth_empirical_bayes_ols(Ys_fit, X_fit, coef_idx=1, active_mask=active_mask)
+    eb_wth = smyth_empirical_bayes_ols(Yw_fit, X_fit, coef_idx=1, active_mask=active_mask)
+    eb_uni = smyth_empirical_bayes_ols(Yu_fit, X_fit, coef_idx=1, active_mask=active_mask)
 
     beta_max_err = float(np.max(np.abs(eb_tot["beta"] - (eb_shf["beta"] + eb_wth["beta"] + eb_uni["beta"]))))
 
@@ -483,8 +508,8 @@ def covariate_adjusted_3way_eb(
     #   H1_within: |beta_within| > max(|beta_shift|, |beta_unident|)
     #   H1_shift:  |beta_shift|  > max(|beta_within|, |beta_unident|)
     # Exact level-alpha finite-sample control using the donor-level paired contrast vectors!
-    eb_w_minus_s = smyth_empirical_bayes_ols(Y_within - Y_shift, X_des, coef_idx=1, active_mask=active_mask)
-    eb_w_plus_s = smyth_empirical_bayes_ols(Y_within + Y_shift, X_des, coef_idx=1, active_mask=active_mask)
+    eb_w_minus_s = smyth_empirical_bayes_ols(Yw_fit - Ys_fit, X_fit, coef_idx=1, active_mask=active_mask)
+    eb_w_plus_s = smyth_empirical_bayes_ols(Yw_fit + Ys_fit, X_fit, coef_idx=1, active_mask=active_mask)
 
     # Positive Within dominance: (+W - S > 0) AND (+W + S > 0)
     p_w_pos = np.maximum(eb_w_minus_s["p_pos"], eb_w_plus_s["p_pos"])
@@ -501,15 +526,15 @@ def covariate_adjusted_3way_eb(
     t_s_neg = np.minimum(-eb_w_plus_s["t_mod"], eb_w_minus_s["t_mod"])
 
     if has_single:
-        eb_w_minus_u = smyth_empirical_bayes_ols(Y_within - Y_unident, X_des, coef_idx=1, active_mask=active_mask)
-        eb_w_plus_u = smyth_empirical_bayes_ols(Y_within + Y_unident, X_des, coef_idx=1, active_mask=active_mask)
+        eb_w_minus_u = smyth_empirical_bayes_ols(Yw_fit - Yu_fit, X_fit, coef_idx=1, active_mask=active_mask)
+        eb_w_plus_u = smyth_empirical_bayes_ols(Yw_fit + Yu_fit, X_fit, coef_idx=1, active_mask=active_mask)
         p_w_pos = np.maximum(p_w_pos, np.maximum(eb_w_minus_u["p_pos"], eb_w_plus_u["p_pos"]))
         t_w_pos = np.minimum(t_w_pos, np.minimum(eb_w_minus_u["t_mod"], eb_w_plus_u["t_mod"]))
         p_w_neg = np.maximum(p_w_neg, np.maximum(eb_w_plus_u["p_neg"], eb_w_minus_u["p_neg"]))
         t_w_neg = np.minimum(t_w_neg, np.minimum(-eb_w_plus_u["t_mod"], -eb_w_minus_u["t_mod"]))
 
-        eb_s_minus_u = smyth_empirical_bayes_ols(Y_shift - Y_unident, X_des, coef_idx=1, active_mask=active_mask)
-        eb_s_plus_u = smyth_empirical_bayes_ols(Y_shift + Y_unident, X_des, coef_idx=1, active_mask=active_mask)
+        eb_s_minus_u = smyth_empirical_bayes_ols(Ys_fit - Yu_fit, X_fit, coef_idx=1, active_mask=active_mask)
+        eb_s_plus_u = smyth_empirical_bayes_ols(Ys_fit + Yu_fit, X_fit, coef_idx=1, active_mask=active_mask)
         p_s_pos = np.maximum(p_s_pos, np.maximum(eb_s_minus_u["p_pos"], eb_s_plus_u["p_pos"]))
         t_s_pos = np.minimum(t_s_pos, np.minimum(eb_s_minus_u["t_mod"], eb_s_plus_u["t_mod"]))
         p_s_neg = np.maximum(p_s_neg, np.maximum(eb_s_plus_u["p_neg"], eb_s_minus_u["p_neg"]))
@@ -583,6 +608,8 @@ def covariate_adjusted_3way_eb(
         "delta_q": t1["delta_q"],
         "q_case": t1["q_case"],
         "q_ctrl": t1["q_ctrl"],
+        "tot_w_case": t1["tot_w_case"],
+        "tot_w_ctrl": t1["tot_w_ctrl"],
         "e_case": t1["e_case"],
         "e_ctrl": t1["e_ctrl"],
         "n_donors": n_don,

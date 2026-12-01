@@ -85,9 +85,11 @@ def pack_3way_eb_method(
     pair_ids: np.ndarray | None = None,
     min_cells_per_group: float = 10.0,
     min_donors_per_group: int = 2,
+    min_group_prop: float = 0.0,
+    donor_weights: np.ndarray | None = None,
 ) -> dict:
     """
-    Applies the EXACT SAME OpenKit v2.0 Theorem 2 Covariate-Adjusted Exact 3-Way
+    Applies the EXACT SAME OpenKit Theorem 2 Covariate-Adjusted Exact 3-Way
     Empirical Bayes + Berger IUT engine to ANY cell-state weight matrix W!
     Ensures 100% apple-to-apple comparison across all external transfer baselines.
     """
@@ -100,6 +102,8 @@ def pack_3way_eb_method(
         pair_ids=pair_ids,
         min_cells_per_group=min_cells_per_group,
         min_donors_per_group=min_donors_per_group,
+        min_group_prop=min_group_prop,
+        donor_weights=donor_weights,
     )
 
 
@@ -115,23 +119,32 @@ def run_openkit_v2(
     min_cells_per_group: float = 10.0,
     min_donors_per_group: int = 2,
     seed: int = 42,
+    enable_ood: bool = True,
+    min_group_prop: float = 0.0,
+    donor_weights: np.ndarray | None = None,
 ) -> dict:
     """
-    Runs the complete streamlined OpenKit v2.0 engine:
+    Runs the complete streamlined OpenKit engine:
       1. Platform-invariant anchor-recentered spherical OOD + ensemble confidence flagging
+         (set `enable_ood=False` on high-coverage >92% references for closed-world routing)
       2. Strictly group-blind donor-only Harmony multi-cluster OOD discovery (zero cell deletion)
       3. Theorem 2 Covariate-Adjusted Exact 3-Way Decomposition + Smyth Empirical Bayes
-         moderated-t & Berger Two-Sided IUT Mechanism Dominance Inference (p-values & FDR).
+         moderated-t & Berger Two-Sided IUT Mechanism Dominance Inference (p-values & FDR),
+         with optional proportion-adaptive `min_group_prop` and donor WLS weights.
     """
     p_ens = pred_dict["p_ens"]
     K_ref = p_ens.shape[1]
     y_anchor = np.argmax(p_ens, axis=1).astype(np.int32)
-    is_ood = np.asarray(pred_dict["is_ood"], dtype=bool)
+    if enable_ood:
+        is_ood = np.asarray(pred_dict["is_ood"], dtype=bool)
+        y_open, K_open = discover_ood_clusters_group_blind(
+            X_log, y_anchor, is_ood, K_ref, donors,
+            pair_ids=pair_ids, n_ood_clusters=n_ood_clusters, seed=seed,
+        )
+    else:
+        is_ood = np.zeros(len(y_anchor), dtype=bool)
+        y_open, K_open = y_anchor.copy(), int(K_ref)
 
-    y_open, K_open = discover_ood_clusters_group_blind(
-        X_log, y_anchor, is_ood, K_ref, donors,
-        pair_ids=pair_ids, n_ood_clusters=n_ood_clusters, seed=seed,
-    )
     W_open = labels_to_onehot(y_open, K_open)
     res = pack_3way_eb_method(
         X_cp10k, donors, is_case, W_open,
@@ -139,14 +152,18 @@ def run_openkit_v2(
         pair_ids=pair_ids,
         min_cells_per_group=min_cells_per_group,
         min_donors_per_group=min_donors_per_group,
+        min_group_prop=min_group_prop,
+        donor_weights=donor_weights,
     )
     res["y_open"] = y_open
     res["K_open"] = K_open
     res["K_ref"] = K_ref
     res["is_ood"] = is_ood
+    res["enable_ood"] = bool(enable_ood)
+    res["min_group_prop"] = float(min_group_prop)
     res["frac_ood"] = float(is_ood.mean())
-    res["frac_ood_dist"] = float(pred_dict.get("frac_ood_dist", 0.0))
-    res["frac_ood_conf"] = float(pred_dict.get("frac_ood_conf", 0.0))
+    res["frac_ood_dist"] = float(pred_dict.get("frac_ood_dist", 0.0)) if enable_ood else 0.0
+    res["frac_ood_conf"] = float(pred_dict.get("frac_ood_conf", 0.0)) if enable_ood else 0.0
     res["platform_shift_delta"] = float(pred_dict.get("platform_shift_delta", 0.0))
     return res
 
@@ -166,6 +183,9 @@ def openkit_decompose_anndata(
     fdr_alpha: float = 0.05,
     inplace_obs: bool = True,
     seed: int = 42,
+    enable_ood: bool = True,
+    min_group_prop: float = 0.0,
+    donor_weights: np.ndarray | None = None,
 ) -> dict:
     """
     AnnData/Scanpy-native end-to-end entry point for OpenKit v2.0.
@@ -217,6 +237,9 @@ def openkit_decompose_anndata(
         pair_ids=pair_ids,
         n_ood_clusters=n_ood_clusters,
         seed=seed,
+        enable_ood=enable_ood,
+        min_group_prop=min_group_prop,
+        donor_weights=donor_weights,
     )
 
     open_names = list(state_names) + [f"OOD_{i+1}" for i in range(res["K_open"] - res["K_ref"])]
