@@ -323,7 +323,7 @@ def exact_3way_kitagawa_from_weights(
     min_group_prop: float = 0.0,
     _cached_stats: dict | None = None,
 ) -> dict:
-    """Theorem 1: Unadjusted exact 3-way identifiability-aware Kitagawa identity."""
+    """Unadjusted arm-midpoint exact 3-way identifiability-aware Kitagawa identity."""
     st = _cached_stats if _cached_stats is not None else _compute_donor_sufficient_stats(X_cp10k, donors, is_case, W)
     d_case = st["d_case"]
     d_ctrl = ~d_case
@@ -418,14 +418,14 @@ def covariate_adjusted_3way_eb(
     _cached_stats: dict | None = None,
 ) -> dict:
     """
-    Theorem 2: Group-Blind Donor-Level Exact 3-Way Decomposition + Covariate-Adjusted
-    Smyth Empirical Bayes Moderated-t + Berger Two-Sided IUT Mechanism Dominance Inference.
+    Theorems 1–2: Group-Blind Donor-Level Exact 3-Way Decomposition (Theorem 1) +
+    Covariate-Adjusted Shared OLS/WLS Projection (Theorem 2) + Smyth Empirical Bayes
+    Moderated-t + Berger Two-Sided 1x IUT Mechanism Dominance Inference.
 
-    Supports optional proportion-adaptive bilateral support (`min_group_prop`, default 0.0
-    for bitwise backward compatibility with v2.0.0; recommended 0.005 for large clinical
-    cohorts with >=20 donors/arm) and optional positive donor regression weights
-    (`donor_weights`, default None = equal-donor OLS; positive weights apply a shared
-    WLS projection preserving exact Theorem 2 additive conservation <= 1e-14).
+    Supports optional proportion-adaptive bilateral support (`min_group_prop`, default 0.0;
+    recommended 0.005 for large cohorts with n_arm >= 20) and optional positive donor
+    regression weights (`donor_weights`, default None = equal-donor OLS; positive weights
+    apply a shared WLS projection preserving exact Theorem 2 additive conservation <= 1e-14).
     """
     st = _cached_stats if _cached_stats is not None else _compute_donor_sufficient_stats(X_cp10k, donors, is_case, W, pair_ids=pair_ids)
     t1 = exact_3way_kitagawa_from_weights(
@@ -740,11 +740,11 @@ def evaluate_tie_safe_threshold(
     tau_hat: float,
 ) -> dict:
     if not np.isfinite(tau_hat):
-        return {"N_Called": 0, "Coverage": 0.0, "Empirical_FAR": 0.0, "Power": 0.0, "Abstain_All": True}
+        return {"N_Called": 0, "Coverage": 0.0, "Empirical_FAR": np.nan, "Power": 0.0, "Abstain_All": True}
     called = test_conf >= tau_hat
     n_called = int(called.sum())
     if n_called == 0:
-        return {"N_Called": 0, "Coverage": 0.0, "Empirical_FAR": 0.0, "Power": 0.0, "Abstain_All": False}
+        return {"N_Called": 0, "Coverage": 0.0, "Empirical_FAR": np.nan, "Power": 0.0, "Abstain_All": False}
     return {
         "N_Called": n_called,
         "Coverage": round(float(n_called / len(test_conf)), 4),
@@ -899,7 +899,7 @@ def evaluate_tie_safe_risk_coverage(
                 called = fdr_pred <= q_lvl
                 n_c = int(called.sum())
                 rec[f"N_Called_{q_tag}"] = n_c
-                rec[f"FAR_{q_tag}"] = round(float(is_err[called].mean()), 4) if n_c > 0 else 0.0
+                rec[f"FAR_{q_tag}"] = round(float(is_err[called].mean()), 4) if n_c > 0 else np.nan
                 rec[f"Power_{q_tag}"] = round(float(is_cor[called].sum() / max(pe["n_true_pos"], 1)), 4) if n_c > 0 else 0.0
         rows.append(rec)
     return pd.DataFrame(rows)

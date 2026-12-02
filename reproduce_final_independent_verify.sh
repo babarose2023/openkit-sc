@@ -8,7 +8,7 @@ export NUMEXPR_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1
 
 BUNDLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TMP_RUN="$(mktemp -d /tmp/openkit-v26-verify.XXXXXX)"
+TMP_RUN="$(mktemp -d /tmp/openkit-verify.XXXXXX)"
 trap 'rm -rf "$TMP_RUN"' EXIT
 
 if [[ -n "${OPENKIT_PYTHON:-}" ]]; then
@@ -24,7 +24,7 @@ echo "=== 1. Verifying Bundle SHA256 Manifest ==="
 (cd "$BUNDLE_DIR" && sha256sum -c MANIFEST_SHA256.txt --quiet)
 echo "  [OK] 100% SHA256 manifest verified."
 
-echo "=== 2. Verifying openkit_sc v2.1.0 Core Composite SHA256 (bitwise backward-compatible with v2.0.0) ==="
+echo "=== 2. Verifying openkit_sc Core Composite SHA256 ==="
 BUNDLE_DIR="$BUNDLE_DIR" "$PY" - <<'PY'
 import hashlib, os
 from pathlib import Path
@@ -32,9 +32,9 @@ pkg = Path(os.environ["BUNDLE_DIR"]) / "openkit_sc/openkit_sc"
 h = hashlib.sha256()
 for fn in sorted(["transfer.py", "inference.py", "pipeline.py", "baselines.py"]):
     h.update((pkg / fn).read_bytes())
-expected = "f060205885a884458e2e5fa6f16e140d729037f7736130b514e41a6a4613236b"
+expected = "72ee18e48da53d7c2732797e8fe6e027bc00af86036887831af8d693de601113"
 assert h.hexdigest() == expected, f"Core SHA256 mismatch: {h.hexdigest()} != {expected}"
-print(f"  [OK] openkit_sc v2.1.0 composite SHA256 verified ({h.hexdigest()}).")
+print(f"  [OK] openkit_sc composite SHA256 verified ({h.hexdigest()}).")
 PY
 
 echo "=== 3. Running Isolated /tmp Synthetic Theorem 1 & 2 Conservation ==="

@@ -104,7 +104,7 @@ def test_tie_safe_abstain_all_adversarial():
     assert not np.isfinite(tau)
     for sc in (5.0, 7.0):
         ev = evaluate_tie_safe_threshold(np.full(100, sc), np.ones(100), np.zeros(100), 10, tau)
-        assert ev["N_Called"] == 0 and ev["Abstain_All"] is True
+        assert ev["N_Called"] == 0 and ev["Abstain_All"] is True and np.isnan(ev["Empirical_FAR"])
 
 
 def test_anndata_native_api_end_to_end():

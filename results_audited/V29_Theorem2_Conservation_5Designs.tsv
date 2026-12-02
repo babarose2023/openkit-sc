@@ -1,0 +1,6 @@
+Design_Label	Cohort	Covariate_Formula	N_Donors	Max_Conservation_Err	Source_Table
+GSE155673 (~Cond+Age+Sex)	GSE155673_12d	~Cond+Age+Sex	12	3.89e-15	Verified_Direct_SingleThread
+GSE230809 (~Deg+Age)	GSE230809_11d	~Deg+Age	11	6.994405055138486e-15	Table_S28
+GSE153066 (~Deg+Age+Sex)	GSE153066_16d	~Deg+Age+Sex	16	1.2434497875801753e-14	Table_S28
+Vacc 5' (~Day2+Donor)	GSE164378_5P_8dPair	~Day2+Donor	8	1.8457457784393227e-15	Table_S45
+Liu 80k (~COVID+Age+Sex)	Liu_46d_80k	~COVID+Age+Sex	46	1.5543122344752192e-15	Table_S41

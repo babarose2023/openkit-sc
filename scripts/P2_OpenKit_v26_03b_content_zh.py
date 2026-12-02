@@ -2,7 +2,7 @@
 """
 P2_OpenKit_v26_03b_content_zh.py
 Complete, fluent academic Chinese full-text translation mirrored 1:1 to the
-upgraded *Genome Biology* Method English manuscript (Table 1->5, Fig 1->6, Refs 1->70, S1->S58).
+upgraded *Genome Biology* Method English manuscript (Table 1->5, Fig 1->6, synced Refs 1->86, S1->S58).
 """
 
 from __future__ import annotations
@@ -10,11 +10,14 @@ from __future__ import annotations
 from pathlib import Path
 import pandas as pd
 
+from openkit_refs_registry import resolve_legends, resolve_sections, resolve_tables
+from P2_OpenKit_v26_03a_content_en import CITATION_ORDER
+
 _V17 = Path("/home/zhangjiang/storage/项目1传统生信/paper2_spine_atlas/results/v17_sprint_audit")
 
 
 def _v25_sinsuff_paragraphs_zh() -> list[tuple[str | None, str]]:
-    """Dynamically builds TSV-verified Chinese S_insuff validation + v2.1.0 min_group_prop rescue paragraphs."""
+    """Dynamically builds TSV-verified Chinese S_insuff validation + proportion-adaptive min_group_prop rescue paragraphs."""
     dm = pd.read_csv(_V17 / "V26_Sinsuff_4Method_IndependentValidation.tsv", sep="\t")
     dma = dm[dm["GeneSet"] == "AllExpressed"].set_index(["Scenario", "Method"])
     dj = pd.read_csv(_V17 / "V26_Sinsuff_4Method_SymmetricJK_CIs.tsv", sep="\t").set_index(["Scenario", "Comparator"])
@@ -31,9 +34,16 @@ def _v25_sinsuff_paragraphs_zh() -> list[tuple[str | None, str]]:
         r = dj.loc[(sc, comp)]
         return f"{float(r[c_pt]):+.1f} pp [{float(r[c_lo]):+.1f}, {float(r[c_hi]):+.1f}]"
 
-    def s57_val(sc, gset, arch, mgp, col):
-        row = d57[(d57["Scenario"] == sc) & (d57["GeneSet"] == gset) & (d57["RNA_Architecture"] == arch) & (d57["min_group_prop"] == mgp)].iloc[0]
-        return float(row[col])
+    def s57_val(sc, gset, arch, mgp, col, cohort=None):
+        sub = d57[
+            (d57["Scenario"] == sc)
+            & (d57["GeneSet"] == gset)
+            & (d57["RNA_Architecture"] == arch)
+            & (d57["min_group_prop"] == mgp)
+        ]
+        if cohort is not None:
+            sub = sub[sub["Cohort"] == cohort]
+        return float(sub.iloc[0][col])
 
     s_isg = ds[ds["Scenario"] == "EMTAB_Pure192ADT_CD169hi"]
     isg_2w = int((s_isg["2W_Forced_Call"] == "Within_Called").sum())
@@ -41,8 +51,18 @@ def _v25_sinsuff_paragraphs_zh() -> list[tuple[str | None, str]]:
     bm_r = db.loc["OpenKit_RNA_EndToEnd"]
     bm_a = db.loc["Exact_134ADT_Labels"]
 
+    liu_fdr0 = s57_val("Natural_AgeSexAdj", "AllExpressed", "OpenKit_Open", 0.0, "FAR_FDR05", "Liu_46d_5P_COVID") * 100
+    liu_fdr5 = s57_val("Natural_AgeSexAdj", "AllExpressed", "OpenKit_Open", 0.005, "FAR_FDR05", "Liu_46d_5P_COVID") * 100
+    liu_rec5 = s57_val("Natural_AgeSexAdj", "AllExpressed", "OpenKit_Open", 0.005, "PureWithin_FDR05", "Liu_46d_5P_COVID") * 100
+    ra_far0 = s57_val("Natural_SexAgeBatchAdj", "AllExpressed", "OpenKit_Open", 0.0, "FAR10", "RA_36d_Autoimmune") * 100
+    ra_far5 = s57_val("Natural_SexAgeBatchAdj", "AllExpressed", "OpenKit_Open", 0.005, "FAR10", "RA_36d_Autoimmune") * 100
+    mm_aurc0 = s57_val("Matched_7Lineage_BMMC_Ref", "AllExpressed", "OpenKit_Open", 0.0, "AURC", "MARSseq_66d_Myeloma")
+    mm_aurc5 = s57_val("Matched_7Lineage_BMMC_Ref", "AllExpressed", "OpenKit_Open", 0.005, "AURC", "MARSseq_66d_Myeloma")
+    mm_rec5 = s57_val("Matched_7Lineage_BMMC_Ref", "AllExpressed", "OpenKit_Open", 0.005, "PureWithin_FDR05", "MARSseq_66d_Myeloma") * 100
+    mm_rec10 = s57_val("Matched_7Lineage_BMMC_Ref", "AllExpressed", "OpenKit_Open", 0.01, "PureWithin_FDR05", "MARSseq_66d_Myeloma") * 100
+
     p1 = (
-        "鉴于 12 态 E-MTAB-10026 面板不含单臂支持不足状态（S_insuff），我们专门实施了独立队列验证，将 OpenKit 三分解"
+        "鉴于 12 态 E-MTAB-10026 面板不含单臂支持不足状态（S_insuff），我们专门实施了独立验证，将 OpenKit 三分解"
         "与三类严格匹配的两分解基线并列比较——经典强制两分解（2W_Forced）、删除 S_insuff 细胞后重归一化共享比例的可弃权两分解"
         "（2W_DropReNorm），以及屏蔽 S_insuff 但不在 Berger IUT 中纳入 Y_d^unident 的双项 IUT 基线（2W_Shared2IUT）——全程"
         "保持细胞标签 W、协变量 X 及 Smyth EB-IUT 后端完全一致（研究方法；补充说明 S6；附图 S6；附表 S51–S55）。纯状态内召回率"
@@ -66,44 +86,51 @@ def _v25_sinsuff_paragraphs_zh() -> list[tuple[str | None, str]]:
         "附表 S51–S52）上，OpenKit 三分解在 21 块对称刀切法下相对 2W_DropReNorm 取得显著 PureWithin_WTop20 提升（Plasmablast "
         "+13.9 pp、RBC +21.4 pp、CD14_Mono +47.7 pp；21/21 块全胜），同时避免了 2W_DropReNorm 在名义 BH FDR ≤ 0.05 下的 "
         "190/716 例 CD14_Mono 不可辨识误报。在主要单臂 CD14_Mono（N_Unident = 716）上，OpenKit 三分解相对 2W_Shared2IUT 展现出独特优势："
-        f"将 Unident_FC@20% 由 23.3%（2W_Forced）、19.2%（2W_DropReNorm）及 14.3%（2W_Shared2IUT）彻底清零至 0.0%（相对 "
+        f"将 20% 覆盖不可辨识误报由 23.3%（2W_Forced）、19.2%（2W_DropReNorm）及 14.3%（2W_Shared2IUT）彻底清零至 0.0%（相对 "
         f"2W_Shared2IUT {jci('Ctrl_Asym_CD14_Mono_0Hlt','2W_Shared2IUT','Delta_UnidFC20_pp','CI95_UnidFC20_Lo','CI95_UnidFC20_Hi')}，"
         "21/21 胜）并恢复精确总量守恒（对照 2W_Shared2IUT 最大误差 0.84；Indep_WTop20 为 40.3% 对 30.7% DropReNorm 与 44.9% "
-        "Shared2IUT [−4.5 pp 无显著差异]）。正如单纯形稀释叠加 Y_d^unident 纳入 Berger IUT 所预期，高方差单臂区室以名义 BH FDR ≤ 0.05 "
-        "灵敏度收缩换取零不可辨识误报（Plasmablast 71.0%/74.5% → 56.7%；RBC 77.0%/72.4% → 11.9%；CD14_Mono 37.2%/81.4% → 0.0%；"
-        "临床 51 亚群 53.7%/51.9% → 35.6%；附图 S6C）。"
+        "Shared2IUT [−4.5 pp 无显著差异]）。正如单纯形稀释叠加 Y_d^unident 进入全组织 Berger IUT 所示，高方差单臂区室以全组织名义 BH "
+        "FDR ≤ 0.05 灵敏度收缩换取零不可辨识误报（Plasmablast 71.0%/74.5% → 56.7%；RBC 77.0%/72.4% → 11.9%；CD14_Mono 37.2%/81.4% → 0.0%；"
+        "临床 51 亚群 53.7%/51.9% → 35.6%；附图 S6C），而下游在 S_shared 上运行分层逐态 DE 仍保留完整谱系特异检出力。"
     )
 
     p3 = (
-        "尤为关键的是，我们在纯抗体 CD14_Mono 敲除上的初始 RNA 迁移检查（附表 S53）暴露了一项实际边界：在 O(1) 绝对支持门槛"
-        "（每臂 ≥ 10 细胞且 ≥ 2 供者；min_group_prop = 0.0）下，全部五种 RNA 架构均未触发 S_insuff（OpenKit Unident_FC@20% = 18.5%，"
-        "9 例 FDR ≤ 0.05 误报）。交叉核查揭示了两类截然不同的原因（附表 S57）：首先，在纯抗体敲除后健康臂仍被 RNA 预测为 CD14_Mono 的 "
-        "1,220 个细胞中，93.3%（1,138/1,220）在作者多模态聚类中本就是真实的 CD14 单核细胞（仅因表面抗体略低于严格阈值而未被移除，致 "
-        "q_ctrl = 3.00%）；其次，即便同时移除全部多模态 CD14 单核细胞使健康臂仅剩纯 RNA 跨谱系误分（82/40,378 细胞，0.203%），这 82 个"
-        f"细胞依然在全部六种 RNA 架构下击穿了 O(1) 10 细胞门槛（OpenKit Unident_FC@20% = "
+        "尤为关键的是，我们在纯抗体 CD14_Mono 敲除上的初始端到端 RNA 迁移检查（附表 S53）暴露了一项规模缩放规律：在 O(1) 绝对支持门槛"
+        "（每臂 ≥ 10 细胞且 ≥ 2 供者；min_group_prop = 0.0）下，不可避免的跨谱系 RNA 误分率 ε ≈ 0.2% 会产生 O(ε·N_arm) 例误分细胞，"
+        "当单臂细胞数达到 N_arm ≥ 5,000–10,000 时必然击穿 10 细胞门槛，致全部五种 RNA 架构均未触发 S_insuff（OpenKit 20% 不可辨识误报 "
+        "= 18.5%，9 例 FDR ≤ 0.05 误报）。交叉核查揭示了两类机制（附表 S57）：首先，在仅按抗体阈值敲除时，健康臂仍被 RNA 判为 CD14_Mono 的 "
+        "1,220 个细胞中 93.3%（1,138/1,220）系多模态真实 CD14 单核细胞（q_ctrl = 3.00%，因此 0.5% 门槛无法在此场景隔离 CD14_Mono，并使 "
+        "PureADT_0Hlt 不可辨识误报由 18.5% 略升至 23.7%、FDR 误报由 9 升至 13）；其次，在移除全部多模态 CD14 单核细胞使健康臂仅剩纯 RNA 误分"
+        f"（82/40,378 细胞，0.203%）后，这 82 个细胞仍在全部 6/6 架构下击穿 10 细胞门槛（OpenKit 不可辨识误报 = "
         f"{s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.0,'Unident_FC_Cov20')*100:.1f}%、"
         f"FAR@10% = {s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.0,'FAR10')*100:.1f}%、"
-        "3 例 FDR ≤ 0.05 误报；scAdam 1-Bin 达 28 例）。在 openkit-sc v2.1.0 中启用比例自适应支持参数 min_group_prop = 0.005（每臂均值"
-        "占比 ≥ 0.5%，默认保持 0.0 完全向后兼容）后，该大队列难题在全部 6/6 RNA 架构下迎刃而解：CD14_Mono 稳定触发 S_insuff，"
-        "将 6/6 架构的 Unident_FC@20% 全部清零至 0.0%（OpenKit 30.2% → 0.0%）、N_Unident_FDR05 全部清零至 0（scAdam 1-Bin 28 → 0），"
-        f"将 OpenKit FAR@10% 由 82.7% 压降至 {s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.005,'FAR10')*100:.1f}%"
+        "3 例 FDR 误报；scAdam 1-Bin 达 28 例）。启用比例自适应支持参数 min_group_prop = 0.005（每臂均值占比 ≥ 0.5%，默认保持 0.0）后，"
+        "该大队列串漏在全部 6/6 RNA 架构下迎刃而解：CD14_Mono 稳定触发 S_insuff，将 6/6 架构的 20% 不可辨识误报全部清零至 0.0%（OpenKit "
+        "30.2% → 0.0%）、FDR 不可辨识误报全部清零（scAdam 1-Bin 28 → 0），将 OpenKit FAR@10% 由 82.7% 压降至 "
+        f"{s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.005,'FAR10')*100:.1f}%"
         f"（AURC {s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.0,'AURC'):.4f} → "
         f"{s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.005,'AURC'):.4f}），并将 PureWithin_WTop20 由 "
         f"{s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.0,'PureWithin_WTop20')*100:.1f}% 跃升至 "
         f"{s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.005,'PureWithin_WTop20')*100:.1f}%（守恒误差 "
-        "9.58 × 10⁻¹⁶）。进一步在未删减的天然 96 供者 E-MTAB-10026 上开展事后敏感性分析（附表 S57）发现：健康供者天然仅含 0.14% 浆母细胞"
-        "（59 vs 3,376 COVID 细胞，14.9 倍扩增）及 0.18% OOD_4；设置 min_group_prop = 0.005 隔离上述极稀疏单臂区室后，全部 6/6 架构在两套 "
-        "192-ADT 真值下同步显著改善——OpenKit 开放集模式 FAR@10% 由 40.0% 降至 "
-        f"{s57_val('Natural_96d_CanGate','AllExpressed','OpenKit_Open',0.005,'FAR10')*100:.1f}%（CanonicalGate；FDR ≤ 0.05 FAR "
-        f"48.4% → {s57_val('Natural_96d_CanGate','AllExpressed','OpenKit_Open',0.005,'FAR_FDR05')*100:.1f}%；去标记基因集 46.5% → "
+        "9.58 × 10⁻¹⁶；全组织 PureWithin_FDR05 如预期由 36.1% 收缩至 0.0%）。在未删减天然 E-MTAB-10026 上开展的探索性事后敏感性分析（附表 S57）"
+        "进一步显示：健康供者仅含 0.14% RNA 分配的浆母细胞（59 vs 3,376 COVID 细胞，14.9×；对照 192-ADT 蛋白真值健康 0.374% / 6.13×，附表 S49）"
+        "及 0.18% OOD_4；设置 min_group_prop = 0.005 后全部 6/6 架构同步改善——OpenKit 开放集模式 FAR@10% 由 40.0% 降至 "
+        f"{s57_val('Natural_96d_CanGate','AllExpressed','OpenKit_Open',0.005,'FAR10')*100:.1f}%（CanonicalGate；FDR FAR 48.4% → "
+        f"{s57_val('Natural_96d_CanGate','AllExpressed','OpenKit_Open',0.005,'FAR_FDR05')*100:.1f}%；PureWithin_FDR05 49.6% → "
+        f"{s57_val('Natural_96d_CanGate','AllExpressed','OpenKit_Open',0.005,'PureWithin_FDR05')*100:.1f}%；去标记基因 46.5% → "
         f"{s57_val('Natural_96d_CanGate','MarkerExcluded','OpenKit_Open',0.005,'FAR10')*100:.1f}%）及由 43.0% 降至 "
         f"{s57_val('Natural_96d_CrossSite','AllExpressed','OpenKit_Open',0.005,'FAR10')*100:.1f}%（CrossSite；FDR FAR 51.5% → "
-        f"{s57_val('Natural_96d_CrossSite','AllExpressed','OpenKit_Open',0.005,'FAR_FDR05')*100:.1f}%），内置封闭模式达 "
+        f"{s57_val('Natural_96d_CrossSite','AllExpressed','OpenKit_Open',0.005,'FAR_FDR05')*100:.1f}%；PureWithin_FDR05 64.6% → "
+        f"{s57_val('Natural_96d_CrossSite','AllExpressed','OpenKit_Open',0.005,'PureWithin_FDR05')*100:.1f}%），内置封闭模式达 "
         f"{s57_val('Natural_96d_CanGate','AllExpressed','OpenKit_Closed',0.005,'FAR10')*100:.1f}% / "
-        f"{s57_val('Natural_96d_CrossSite','AllExpressed','OpenKit_Closed',0.005,'FAR10')*100:.1f}%，清除了 51 例非免疫球蛋白类的分泌/线粒体/"
-        "蛋白酶体假阳性并使 PureWithin_WTop20 提升 +7.2 至 +8.3 pp。跨队列特异性核查（附表 S57）证实 BMMC 在 0.005 下完全不变（Omit16 "
-        "0.31%，Emerg4 7.04%），而小样本 Wilk 13 供者（n_ctrl = 6）在 0.005 下会过度隔离共享浆母细胞（FAR@10% 3.3% → 18.7%；0.002 下不变），"
-        "确立了清晰规则：小队列（n_arm < 20）维持默认 min_group_prop = 0.0，大队列（n_arm ≥ 20）启用 0.005。"
+        f"{s57_val('Natural_96d_CrossSite','AllExpressed','OpenKit_Closed',0.005,'FAR10')*100:.1f}%（清除 51 例非免疫球蛋白假阳性，"
+        "PureWithin_WTop20 提升 +7.2 至 +8.3 pp）。尤为重要的是，在三项完全独立的回顾性大队列上开展的特异性验证（附表 S57）证实了 "
+        f"min_group_prop = 0.005 的安全性：Liu 46d FDR FAR 由 {liu_fdr0:.1f}% 降至 {liu_fdr5:.1f}% 且召回维持 {liu_rec5:.1f}% 不变，"
+        f"RA 36d FAR@10% 由 {ra_far0:.1f}% 改善至 {ra_far5:.1f}%，MARS-seq 66d 维持 0.0% FAR 与稳定 AURC（{mm_aurc0:.4f} → "
+        f"{mm_aurc5:.4f}，召回 {mm_rec5:.1f}%；而若过于激进设为 0.01 则误隔离 OOD_4 致召回跌至 {mm_rec10:.1f}%），且 BMMC 完全不变"
+        "（Omit16 0.31%，Emerg4 7.04%）。相反，小样本 Wilk 13 供者（n_ctrl = 6；单线程种子 42 基线 3.3%，对应表 3 多线程 2.3%）在 0.005 下"
+        "过度隔离共享浆母细胞（3.3% → 18.7%；0.002 下不变），从而确立了原则性规则：小队列（n_arm < 20）维持默认 0.0，大队列"
+        "（n_arm ≥ 20 / N_arm ≥ 20,000 细胞）启用 0.005。"
     )
 
     return [
@@ -138,14 +165,14 @@ META_ZH = {
 }
 
 ABSTRACT_ZH = (
-    "在多供者单细胞队列中，当患病组织存在参考图谱缺失状态、跨平台偏移或单臂支持不足区室时，分离细胞组成偏移与状态内固有转录调控常告失效。"
-    "OpenKit（openkit-sc）是一套面向不完整/跨平台临床队列的防御性开放集三分解核算框架，整合全转录组文库 CP10K 归一化、球面分布外（OOD）门控、"
-    "供者和谐化多簇 OOD 细分、带比例自适应支持（min_group_prop）的单臂隔离（S_insuff），以及任意协变量下的精确三分解守恒恒等式（≤1.24×10⁻¹⁴）。"
-    "跨 9 套人类体系（340 名供者、1,279,832 个细胞）评测中，OpenKit 取得参考锚定方法最低的九情景平均误差（12.48%），将骨髓缺失误差由 24.6% 降至 0.31%，"
-    "在 min_group_prop = 0.005 下将大队列端到端 RNA CD14 单核细胞串漏清零（30.2%→0.0%），并在 33 秒纯 CPU 内界定高覆盖适用边界。"
+    "在多供者单细胞队列中，当患病组织存在参考图谱缺失谱系、跨平台偏移或单臂支持不足状态时，分离细胞组成偏移与状态内固有转录调控常告失效。"
+    "OpenKit（openkit-sc）是一套面向不完整与跨平台临床队列的防御性开放集三分解核算框架，整合全转录组文库 CP10K 归一化、球面分布外（OOD）门控、"
+    "供者和谐化多簇 OOD 细分、比例自适应单臂隔离，以及任意协变量下的精确三分解守恒恒等式（≤1.24×10⁻¹⁴）。"
+    "跨 9 套人类体系（340 名供者、1,279,832 个细胞）评测中，OpenKit 取得参考锚定方法最低的九情景平均 FAR@10%（12.48%），将骨髓缺失误差在消融中由 24.6% 降至 0.31%"
+    "（总榜 0.9%），消除受控真实缺失 CD14 单核细胞的 RNA 串漏（30.2%→0.0%），并在 33 s 纯 CPU 内完成 21.4 万细胞归因并界定高覆盖边界。"
 )
 
-TABLES_ZH = {
+_RAW_TABLES_ZH = {
     "Table_1": {
         "title": "表 1. 经过完整审计的人类单细胞基准与临床验证队列清单（17 个公开数据集构成的 9 套人类基准体系 / 10 套测序队列，1,279,832 个质控细胞，340 名去重供者）。",
         "headers": ["人类单细胞系统 / 队列", "研究角色", "测序平台 / 模态", "质控细胞数", "供者数", "真值基准 / 临床审计目标", "协变量设计矩阵"],
@@ -156,13 +183,13 @@ TABLES_ZH = {
             ["Wilk COVID-19（GSE150728）", "开发/跨平台迁移", "Seq-Well 微孔", "44,721", "13", "AuthorCoarse13 与 Fine20", "~Condition"],
             ["MARS-seq 骨髓瘤（GSE117156）*", "回顾性外部验证 1（预锁定）", "板式 MARS-seq", "54,753", "66", "作者骨髓归因 + B谱系缺失测试", "~MM_Status"],
             ["Liu COVID-19 5'（GSE161918）*", "回顾性外部验证 2（预锁定）", "10x 5' v1", "125,117", "46", "作者 PBMC 归因 + 生物学纠偏", "~COVID+Age+Sex"],
-            ["RA 自免外周血（CELLxGENE）*", "回顾性外部验证 3（预锁定）", "10x 3' v3 多批次", "108,717", "36", "作者 PBMC 归因 + 单核/B缺失", "~RA+Sex+Stage+Batch"],
-            ["疫苗纵向 5' 54-ADT（GSE164378）§", "跨化学稀疏对照", "10x 5' + 54-ADT", "49,147", "8×2§", "纯54-ADT零RNA（85真阳性）", "~Day2 + Donor"],
-            ["Stephenson 192-ADT（E-MTAB-10026）†", "盲态外部验证（时间戳锁定）", "10x 5' + 192-ADT", "214,362", "96", "192-ADT CanGate 与 CrossSite + S_insuff", "~COVID+Site+Sex+Age"],
-            ["人类脊柱 IVDD 图谱（9队列）‖", "临床压力测试", "10x 3' scRNA / snRNA", "374,508", "54", "预锁定 GSE230809 + GSE153066", "~Deg+Age(+Sex)"],
-            ["全部审计数据总计", "9 套体系 / 10 套队列", "4 种测序平台（含 snRNA）", "1,279,832", "340§", "4纯ADT + 3回顾外部 + 脊柱临床", "定理2精确守恒"],
+            ["RA 自免外周血（CELLxGENE）*", "回顾性外部验证 3（预锁定）", "10x 3' v3 多批次", "108,717", "36", "作者 PBMC 归因 + 单核/B缺失", "~RA+Sex+Age+Batch"],
+            ["疫苗纵向 5' 54-ADT（GSE164378）§", "跨化学稀疏对照", "10x 5' + 54-ADT", "49,147", "8（×2时点）§", "纯54-ADT零RNA（85真阳性）", "~Day2 + Donor"],
+            ["Stephenson 192-ADT（E-MTAB-10026）†", "盲态外部验证（时间戳锁定）", "10x 5' + 192-ADT", "214,362", "96", "192-ADT CanGate 与 CrossSite + S_insuff", "~COVID+Site+Sex+Age_z"],
+            ["人类脊柱 IVDD 图谱（9队列）‖", "临床压力测试", "10x 3' scRNA-seq", "374,508", "54", "预锁定 GSE230809 + GSE153066", "~Deg+Age(+Sex)"],
+            ["全部审计数据总计", "9 套体系 / 10 套队列", "4 种 scRNA 平台", "1,279,832", "340§", "4纯ADT + 3回顾外部 + 脊柱临床", "定理2精确守恒"],
         ],
-        "footnote": "§供者去重说明：第 1 行与第 8 行均源自 Hao 等 GSE164378 [23] 的同一批 8 名志愿者（P1–P8），扣除重叠后精确为 340 名去重供者（跨越 17 个公开数据集构成的 9 套人类基准体系 / 10 套测序队列）。*标记为预锁定回顾性外部验证队列（第 7 行：Binvignat 等 [57]，CZ CELLxGENE Collection e1a9ca56-f2ee-435d-980a-4f49ab7a952b）。†标记为建模前时间戳锁定的盲态外部验证队列（协议 SHA256 = ffca4b46... 与 1a6f46ab...；GSE228597 因 100% 病例–批次共线性已于建模前排除）；并列报告 CrossSite 与 CanonicalGate 两套蛋白真值。‖脊柱 IVDD 含 7 个手术发现队列、外部手术 GSE153066 与外部尸体髓核 GSE230809。全部输入 SHA256 清单见附表 S45。"
+        "footnote": "§供者去重说明：第 1 行与第 8 行均源自 Hao 等 GSE164378 [@Hao2021] 的同一批 8 名志愿者（P1–P8，第 8 行为 2 时点配对采样），扣除重叠后精确为 340 名去重供者（跨越 17 个公开数据集构成的 9 套人类基准体系 / 10 套测序队列）。*标记为预锁定回顾性外部验证队列（第 7 行：Binvignat 等，CZ CELLxGENE Collection e1a9ca56-f2ee-435d-980a-4f49ab7a952b；Age 为 CELLxGENE development_stage 供者年龄）。†标记为建模前时间戳锁定的盲态外部验证队列（协议 SHA256 = ffca4b46... 与 1a6f46ab...；GSE228597 因 100% 病例–批次共线性已于建模前排除）；并列报告 CrossSite 与 CanonicalGate 两套零 RNA 蛋白真值（细胞一致率 68.55%，补充说明 S5）。‖脊柱 IVDD 包含 7 队列多解剖区室人类椎间盘发现图谱（253,686 细胞，27 供者：183,344 NP、33,366 AF、36,976 CEP，整合手术 NP 与尸体/器官供者 NP/AF/CEP 及 Modic CEP：GSE165722、GSE251686、GSE199866、GSE205535、GSE255768、GSE160756、GSE244889）、外部手术 NP（GSE153066）及外部尸体 NP（GSE230809）。全部输入 SHA256 清单见附表 S45。"
     },
     "Table_2": {
         "title": "表 2. 预设 10% 与 20% 覆盖率下配对供者 / 删组刀切法 95% 置信区间对比（负值表示 OpenKit 更优；除固定上游预测行§外均为每块对称重跑）。",
@@ -198,11 +225,11 @@ TABLES_ZH = {
             ["E-MTAB CrossSite‡（192-ADT）", "OpenKit（单箱模式）", "+4.33 [−3.68, +12.34]", "+1.34 [−5.01, +7.69]", "+0.0019 [−0.0087, +0.0125]", "0/21"],
             ["E-MTAB CrossSite‡（192-ADT）", "全队列伪体 PB", "+3.00 [−9.64, +15.64]", "−2.16 [−13.17, +8.85]", "−0.0196 [−0.0747, +0.0355]", "21/21"],
         ],
-        "footnote": "报告未截断的正态近似刀切法 95% 置信区间。*三项预锁定回顾性外部队列；†OpenKit、Harmony 与 CellTypist 均在每个块内从零重跑（附表 S37–S39）。‡盲态 E-MTAB-10026 在默认 min_group_prop = 0.0 下报告（附表 S46–S47；事后 min_group_prop = 0.005 敏感性见附表 S57），“OpenKit（单箱模式）”指同一 openkit-sc 包内置的 n_ood_clusters = 1 消融模式。§GPU scANVI/scPoli/scAdam 与 LOO-13 Scanpy 切分全队列上游预测后逐块重算定理 2。"
+        "footnote": "报告未截断的正态近似刀切法 95% 置信区间（对应附表 S10、S13、S27、S37–S39、S47）。*三项预锁定回顾性外部队列；†OpenKit、Harmony 与 CellTypist 均在每个块内从零重跑（附表 S37–S39）。‡盲态 E-MTAB-10026 在默认 min_group_prop = 0.0 下报告（附表 S46–S47；探索性事后 min_group_prop = 0.005 敏感性见附表 S57），“OpenKit（单箱模式）”指同一 openkit-sc 包内置的 n_ood_clusters = 1 消融模式。§GPU scANVI/scPoli/scAdam 与 LOO-13 Scanpy 切分全队列上游预测后逐块重算定理 2。"
     },
     "Table_3": {
         "title": "表 3. 16 种统一口径方法在九大高信号基准情景上的零缺失总榜（按九情景平均 FAR@10% 升序排列）。",
-        "headers": ["方法名称", "架构类型", "均 FAR@10%", "均 FAR@20%", "均 AURC", "BMMC 缺失16", "BMMC 完整10", "Wilk 微孔", "GSE155673", "Liu 46d AURC", "RA 自然 AURC"],
+        "headers": ["方法名称", "架构类型", "均 FAR@10%", "均 FAR@20%", "均 AURC", "BMMC 缺失16", "BMMC 匹配10", "Wilk 微孔", "GSE155673", "Liu 46d AURC", "RA 自然 AURC"],
         "rows": [
             ["OpenKit", "开放三分解 CPU", "12.48%", "21.18%", "0.3952", "0.9%", "7.5%", "2.3%", "15.0%", "0.2788", "0.5639"],
             ["kNN Nbhd DE", "无参考 kNN", "12.66%", "20.80%", "0.3920", "0.4%", "7.0%", "4.0%", "17.0%", "0.2879", "0.5920"],
@@ -221,7 +248,7 @@ TABLES_ZH = {
             ["RefPCA-Uncal", "未校准 Ref-PCA", "20.55%", "28.52%", "0.4358", "11.2%", "9.4%", "10.3%", "10.7%", "0.3041", "0.6317"],
             ["全队列伪体 PB", "总表达差异基线", "39.28%", "46.25%", "0.5630", "69.5%", "68.7%", "52.0%", "49.3%", "0.2876", "0.5790"],
         ],
-        "footnote": "全部 16 种方法共享同一全转录组文库 CP10K 输入、供者设计及（全部 14 种状态锚定方法的）精确一致定理 2 三分解 EB-IUT 后端。均值覆盖全部 9 项高信号情景（完整 16×10 矩阵见附表 S32–S34 及附图 S1A、S2）；稀疏信号 GSE164378 单独报告于图 6A 与附表 S24。"
+        "footnote": "全部 16 种方法共享同一全转录组文库 CP10K 输入、供者设计及（全部 14 种状态锚定方法的）精确一致定理 2 三分解 EB-IUT 后端。均值覆盖全部 9 项高信号情景（完整 16×10 矩阵及九情景均值列见附表 S32–S34 及附图 S1A、S2）；稀疏信号 GSE164378 单独报告于图 6A 与附表 S24。跨九情景与六独立队列的配对 Wilcoxon 检验见正文研究结果。"
     },
     "Table_4": {
         "title": "表 4. 纯 CPU 运行耗时拆分（一次性参考拟合 vs 拟合后查询扩展）、定理 2 守恒误差与工程部署指南。",
@@ -229,62 +256,71 @@ TABLES_ZH = {
         "rows": [
             ["一次性参考模型拟合", "10,000 Liu / 15,916 Hao PBMC", "9.36 s / 14.95 s（每参考一次）", "跨任意多套查询队列无限复用（附表 S42）"],
             ["拟合后查询扩展（5k → 80k）", "3k 基因，46d（~COVID+Age+Sex）", "0.352 s → 4.693 s（β 误差 ≤ 1.55×10⁻¹⁵）", "线性 O(N) 纯 CPU 扩展（0.59 s / 万细胞；附表 S41）"],
-            ["盲态 96 供者端到端", "214,362 PBMCs（~COVID+Site+Sex+Age）", "32.6 s 单线程 CPU（7.5 s 拟合）", "较 GPU scANVI 快 4.4×，较 scPoli 快 52.6×"],
+            ["盲态 96 供者端到端", "214,362 PBMCs（~COVID+Site+Sex+Age_z）", "32.6 s 开放 / 22.5 s 封闭（单线程 CPU）", "较 GPU scANVI 快 4.4×，较 scPoli 快 52.6×"],
             ["配对纵向守恒控制", "49.1k 细胞，8×2（~Day2+Donor）", "β 误差 1.85×10⁻¹⁵；0 例 FDR≤0.10", "稀疏信号（85 TP）：采用 FDR 弃权而非强取前 10%"],
             ["脊柱 IVDD 协变量守恒", "GSE230809（~Deg+Age）/ GSE153066（+Sex）", "β 误差 6.99×10⁻¹⁵ / 1.24×10⁻¹⁴", "核查协变量重叠度；n ≤ 16 时遵循 FDR 弃权"],
-            ["谱系缺失 / 跨平台迁移", "BMMC、Seq-Well、MARS-seq、RA", "enable_ood=True（默认）；距离 OOD ≤1.65%", "核心防御场景；谱系缺失误差较 SingleR 降 20 倍"],
-            ["大队列不对称支持（n_arm ≥ 20）", "E-MTAB-10026（96 供者）", "min_group_prop=0.005（误差 ≤ 1.33×10⁻¹⁵）", "彻底清零 RNA CD14 串漏（30.2%→0.0%；附表 S57）"],
-            ["高覆盖参考（>92%）/ 无图谱", "BMMC 完整、E-MTAB / 从头 Leiden", "enable_ood=False（35.0%→24.7%）/ 0.50% BMMC", "高覆盖切封闭模式；无参考时 Leiden 接入定理 2（附表 S58）"],
+            ["谱系缺失 / 跨平台迁移", "BMMC、Seq-Well、MARS-seq、RA", "enable_ood=True（默认）；距离 OOD ≤1.65%", "核心防御场景；骨髓缺失误差较 SingleR 降 17–20 倍"],
+            ["大队列不对称支持（n_arm ≥ 20）", "E-MTAB、Liu、RA、MARS-seq", "min_group_prop=0.005（误差 ≤ 1.33×10⁻¹⁵）", "彻底清零真实缺失 RNA CD14 串漏（30.2%→0.0%；附表 S57）"],
+            ["高覆盖参考（>92%）/ 无图谱", "BMMC 匹配、E-MTAB / 从头 Leiden", "enable_ood=False（35.0%；事后 mgp 24.7%/31.7%）/ 0.50% BMMC", "高覆盖切封闭模式；无参考时 Leiden 接入定理 2（附表 S58）"],
         ],
-        "footnote": "全部纯 CPU 耗时无 GPU 加速（附表 S41–S42、S45–S46）。核心基准运行于冻结 openkit-sc v2.0.0（Zenodo 10.5281/zenodo.24688734）；v2.1.0 增加完全向后兼容的 enable_ood、min_group_prop 与 donor_weights 接口（附表 S57–S58）。"
+        "footnote": "全部纯 CPU 耗时无 GPU 加速（附表 S41–S42、S45–S46）。全部基准基于统一 openkit-sc 软件包（核心 SHA256 = 72ee18e4...；归档于 https://github.com/babarose2023/openkit-sc 及 Zenodo 概念 DOI https://doi.org/10.5281/zenodo.24688733）。"
     },
     "Table_5": {
-        "title": "表 5. openkit-sc 冻结实现规范（v2.0.0 核心及向后兼容 v2.1.0 扩展）与评估规则明细。",
+        "title": "表 5. openkit-sc 实现规范与基准评估规则明细。",
         "headers": ["模块 / 协议层级", "代码位置", "精确参数与实现规范", "验证与边界说明"],
         "rows": [
-            ["五头校准集成（G1–G5）", "transfer.py:87–245", "G1 未中心化行 L2 余弦；G2 数据集内列 z-score（[−8,8]）行 L2 余弦；G3/G4 球面 PCA（≤40 PC）LogReg 与 MLP；G5 参考标准化 PCA LogReg（≤15k 均衡细胞）", "min(n_ref_d, 4) 供者折校准温度 T_g；w_ref = clip((agree−0.55)/0.30, 0, 1)×0.20"],
-            ["球面 OOD 门控", "transfer.py:235–364", "d_cos = 0.5(1−cos_PCA) + 0.5(1−cos_G2)；跨供者 98% 分位 q_ref；z_ref = max((q_ref−m_ref)/MAD_ref, 2.0)", "高置信锚点 A={max p_ens ≥ 0.70}，|A|≥200 重中心化 τ_query；联合 OOD：d_cos>τ_query 或 max p_ens<0.55"],
+            ["五头校准集成（G1–G5）", "transfer.py:87–245", "G1 未中心化行 L2 余弦；G2 数据集内列 z-score（[−8,8]）行 L2 余弦；G3/G4 球面 PCA（≤40 PC）LogReg（C=2.0）与 MLP（64,32）；G5 参考标准化 PCA LogReg（C=0.5，≤15k 均衡细胞）", "min(n_ref_d, 4) 供者折校准温度 T_g；w_ref = clip((agree−0.55)/0.30, 0, 1)×0.20"],
+            ["球面 OOD 门控", "transfer.py:235–364", "d_cos = 0.5(1−cos_PCA) + 0.5(1−cos_G2)；MAD_ref = max(1.4826·median|d_cos−m_ref|, 10⁻³)；跨供者 98% 分位 q_ref；z_ref = max((q_ref−m_ref)/MAD_ref, 2.0)", "高置信锚点 A={max p_ens ≥ 0.70}，|A|≥200 重中心化 τ_query = max(q_ref, m_anc + z_ref·max(MAD_anc, MAD_ref))；联合 OOD：d_cos>τ_query 或 max p_ens<0.55"],
             ["OOD 细分与运行模式", "pipeline.py:28–245", "enable_ood=True（默认）：N_ood ≥ 100 触发（≤800 基因，≤15 PC，供者 Harmony 8 轮，nc ≤ 4）；enable_ood=False 为封闭模式（K_open = K_ref）", "零细胞删除；高覆盖 >92% 参考切换 enable_ood=False（图 6D）"],
-            ["双臂支持与供者加权", "inference.py:320–515", "S_shared 要求双臂细胞权 ≥ 10.0、臂占比 ≥ min_group_prop（默认 0.0；大队列 n_arm ≥ 20 推荐 0.005）且 ≥ min(2, n_arm) 供者各 ≥ 2.0 细胞；可选正供者权重 donor_weights（WLS）", "OLS 守恒误差 ≤ 1.24×10⁻¹⁴，WLS 守恒误差 ≤ 3.84×10⁻¹⁵（附表 S58）"],
-            ["1× 主导 IUT 检验", "inference.py:515–555", "1× 严格幅值主导 |β_within| > max(|β_shift|, |β_unident|)（配对差值 Y_wi ± Y_sh 与 Y_wi ± Y_unid）", "活跃基因 Smyth EB 调节 t；p_dom,within = clip(2·min(p_w,pos, p_w,neg), 0, 1) 直接输入 BH-FDR"],
-            ["基准真值标注器", "inference.py:755–770", "评估边界（mag_thresh = 0.15）：1.5× 判定 Comp/Within，1.25× 判定 Unident，全 <0.075 为 Null", "辅以独立分层 OLS Indep_WTop20（附图 S6）与从头 Leiden+voom EB（附表 S58）交叉验证"],
-            ["并列安全风险–覆盖率", "inference.py:830–903", "稳定归并降序排序，并列块取确切块均值，40 网格梯形积分 AURC（5%–100%）", "名义 BH FDR 零调用（N_Called = 0）时经验 FAR 严格标 N/A"],
-            ["版本与可复现范围", "附表 S45；GitHub/Zenodo", "单线程 BLAS 1/1/1/1 逐比特复现（BMMC Fold A max|diff|=0.0）；v2.0.0 SHA256 = d385d5b1...；v2.1.0 SHA256 = f0602058...", "全部 8/8 单元测试与独立 /tmp 验证脚本通过（附表 S1–S58）"],
+            ["双臂支持与供者加权", "inference.py:320–515", "S_shared 要求双臂细胞权 ≥ 10.0、臂均值占比 ≥ min_group_prop（默认 0.0；大队列 n_arm ≥ 20 / N_arm ≥ 20k 推荐 0.005）且 ≥ min(2, n_arm) 供者各 ≥ 2.0 细胞；可选正供者权重 donor_weights（WLS）", "OLS 守恒误差 ≤ 1.24×10⁻¹⁴，WLS 守恒误差 ≤ 3.84×10⁻¹⁵（附表 S58）"],
+            ["1× 主导 IUT 检验", "inference.py:515–555", "1× 严格幅值主导 |β_within| > max(|β_shift|, |β_unident|)（配对差值 Y_wi ± Y_sh 与 Y_wi ± Y_unid）；Smyth 先验自由度 d_0 ∈ [0.1, 100]", "活跃基因 Smyth EB 调节 t；p_dom,within = clip(2·min(p_w,pos, p_w,neg), 0, 1) 直接输入 BH-FDR"],
+            ["基准真值标注器", "inference.py:757–772", "评估边界（mag_thresh = 0.15）：1.5× 判定 Comp/Within，1.25× 判定 Unident，全 <0.075 为 Null", "辅以独立分层 OLS Indep_WTop20（附图 S6）与从头 Leiden + StratLog2EB（附表 S58）交叉验证"],
+            ["并列安全风险–覆盖率", "inference.py:814–905", "稳定归并降序排序，并列块取确切块均值，40 网格梯形积分 AURC（5%–100%）", "名义 BH FDR 零调用（N_Called = 0）时返回 NaN 并标 N/A（绝不绘于 0%）"],
+            ["验证与归档范围", "附表 S45；GitHub/Zenodo", "单线程 BLAS 1/1/1/1 逐比特复现（BMMC Fold A max|diff|=0.0）；核心组合 SHA256 = 72ee18e4...", "全部 8/8 单元测试与 8 项独立验证脚本通过（附表 S1–S58）"],
         ],
-        "footnote": "v2.0.0 冻结核心永久归档于 Zenodo（https://doi.org/10.5281/zenodo.24688734）；向后兼容的 v2.1.0 归档于 GitHub（https://github.com/babarose2023/openkit-sc）。"
+        "footnote": "统一 openkit-sc 核心组合 SHA256 = 72ee18e48da53d7c2732797e8fe6e027bc00af86036887831af8d693de601113，公开归档于 GitHub（https://github.com/babarose2023/openkit-sc）及 Zenodo（概念 DOI：https://doi.org/10.5281/zenodo.24688733）。"
     },
 }
 
-SECTIONS_ZH = [
+_RAW_SECTIONS_ZH = [
     (
         "背景介绍",
         [
             (
                 None,
-                "多供者单细胞 RNA 测序（scRNA-seq）已在人类疾病队列中广泛用于病例–对照转录组分析 [1–4]，但几乎每项队列研究都面临一项根本性的归因难题："
-                "当某个基因在全组织水平呈现组间丰度变化时，它究竟源于细胞状态内部固有的转录调控、细胞类型比例漂移引发的组成混杂，还是来自仅在单一实验臂中具备充分供者支持的"
-                "不可辨识状态贡献？[5–8]。经典的供者水平伪体差异表达工具（DESeq2、edgeR、limma-voom、muscat）虽可抑制细胞级伪重复 [5, 9–13]，"
-                "但未分层的全队列伪体（Whole-cohort PB）对比仍会混杂细胞组成与状态内调控 [6, 14]；而差异丰度工具（scCODA、Milo、DAseq、MELD、sccomp）[15–19]"
-                "与邻域差异表达工具（miloDE）[20] 均无法在任意临床协变量下对具名生物学状态给出代数精确守恒的供者级总量分解恒等式。"
+                "多供者单细胞 RNA 测序（scRNA-seq）已在人类疾病队列中广泛用于病例–对照转录组分析 [@Stuart2019Rev, Lahnemann2020, Heumos2023, Rood2022]，"
+                "但几乎每项队列研究都面临一项根本性的归因难题：当某个基因在全组织水平呈现组间丰度变化时，它究竟源于细胞状态内部固有的转录调控、细胞类型比例漂移引发的组成混杂，"
+                "还是来自仅在单一实验臂中具备充分供者支持的不可辨识状态贡献 [@muscat2020, Squair2021, Zimmerman2021, Murphy2022]？供者水平伪体差异表达与矩方法框架"
+                "——包括 DESeq2、edgeR、limma-voom、muscat、dreamlet 与 Memento——虽可抑制细胞级伪重复 [@muscat2020, DESeq2_2014, edgeR2010, voom2014, limma2015, "
+                "dreamlet2026, Memento2024, Lun2017]，但未分层的全队列伪体（Whole-cohort PB）对比仍混杂组成与调控 [@Squair2021, Soneson2018]。相反，差异丰度与细胞扰动工具"
+                "（scCODA、Milo、CNA、DAseq、MELD、sccomp、DCATS 与 scDist）[@scCODA2021, Milo2022, CNA2022, DAseq2021, MELD2021, sccomp2023, DCATS2023, scDist2024]"
+                "及无聚类邻域/潜空间差异表达框架（miloDE、LEMUR 与 MrVI）[@miloDE2024, LEMUR2025, MrVI2025] 虽各具优势，却均无法在任意临床协变量下对具名生物学状态给出"
+                "代数精确守恒的供者级总量分解恒等式。"
             ),
             (
                 None,
-                "在常规参考锚定流程中，研究者借助 Seurat、Harmony、Scanpy ingest、SingleR、CellTypist、Symphony、Azimuth、scArches、scANVI、scPoli "
-                "或新兴开放集未知细胞分类器 scAdam（scParadise）[21–32] 将查询细胞映射至健康图谱后进行分层伪体分析。然而临床病变组织频繁打破封闭世界假设 [33–35]，"
-                "常浸润健康图谱缺失的粒细胞、血小板、红细胞、恶性浆细胞或病理新发状态 [36–40]。强制封闭映射会将这些细胞强行吸收进邻近建模状态，制造伪状态内差异表达；"
-                "而 scAdam 等分类器止步于细胞级注释，并未解决不对称供者支持下的基因归因问题。三项结构障碍长期制约开放集归因：（1）经典两分解 Kitagawa–Oaxaca–Blinder 恒等式"
-                "[41–43] 会将缺乏双臂支持的单臂状态泄露进组成或状态内项；（2）将拒识细胞合并进单一“Unknown”箱会重建箱内组成混杂；（3）跨测序平台偏移（10x 3' 迁移至 Seq-Well、"
-                "MARS-seq、10x 5' 或多批次临床外周血）会扭曲参考 PCA 欧氏距离并饱和距离门控 [44–46]。此外，年龄、性别、批次与配对混杂会破坏事后校正的守恒性 [39, 47–49]，"
-                "仅依赖 RNA 标签评估归因亦存在循环性风险 [50, 51]。"
+                "在常规参考锚定流程中，研究者借助 Seurat、Harmony、Scanpy ingest、SingleR、CellTypist、Symphony、Azimuth/Seurat v5、scArches、scANVI、scPoli、"
+                "CellHint、scTab、集成共识注释器 PopV，或开放集分布外（OOD）神经网络分类器 CellMemory 与 scAdam（scParadise）[@Seurat3_2019, Harmony2019, Hao2021, "
+                "Scanpy2018, SingleR2019, CellTypist2022, Symphony2021, Seurat5_2024, scArches2022, scANVI2021, scPoli2023, CellHint2023, scTab2024, PopV2024, "
+                "CellMemory2025, scAdam2026] 以及单细胞基础模型 Geneformer、scGPT 与 SCimilarity [@Geneformer2023, scGPT2024, SCimilarity2025] 迁移标签"
+                "（近期独立基准证实轻量级线性基线在零样本迁移上仍可匹敌甚至优于基础模型 [@Boiarsky2024, Kedzierska2025]）。然而临床病变组织频繁打破封闭世界假设 "
+                "[@Abdelaal2019, Michielsen2023, Lotfollahi2024]，常浸润健康图谱缺失的粒细胞、血小板、红细胞、恶性浆细胞或病理新发状态 [@Wilk2020, Arunachalam2020, "
+                "Ledergor2018, Gan2021, SchulteSchrepping2020]。强制封闭映射会将这些细胞强行吸收进邻近建模状态，制造伪状态内差异表达；而 PopV、CellMemory 与 scAdam 等"
+                "止步于细胞级注释，并未解决不对称供者支持下的基因归因问题。三项结构障碍长期制约开放集归因：（1）经典两分解 Kitagawa–Oaxaca–Blinder 恒等式 "
+                "[@Kitagawa1955, Oaxaca1973, Blinder1973] 会将缺乏双臂支持的单臂状态泄露进组成或状态内项；（2）将拒识细胞合并进单一“Unknown”箱会重建箱内组成混杂；"
+                "（3）跨测序平台偏移（10x 3' 迁移至 Seq-Well、MARS-seq、10x 5' 或多批次临床外周血）会扭曲参考 PCA 欧氏距离并饱和距离门控 [@Mereu2020, Luecken2022, Tran2020]。"
+                "此外，年龄、性别、批次与配对混杂会破坏事后校正的守恒性 [@Gan2021, Liu2021, Cherif2022, Stephenson2021]，仅依赖 RNA 标签评估归因亦存在双重使用循环性风险 "
+                "[@Neufeld2024, PseudotimeDE2021]。"
             ),
             (
                 None,
                 "本文提出 OpenKit（Python 包 openkit-sc），一套专为不完整参考图谱、跨平台迁移与不对称供者支持临床队列打造的防御性开放集三分解线性 CP10K 核算框架——"
-                "旨在避免灾难性误归因与不可辨识泄露，与基于计数的分层伪体差异表达流程形成互补，而非在完整同平台图谱上替代封闭映射器。OpenKit 融合全转录组文库 CP10K 归一化、"
-                "带比例自适应支持（min_group_prop）的单臂状态显式隔离（S_insuff）、数据集内标准化球面余弦 OOD 门控五头集成 [52, 53]、组盲供者和谐化多簇 OOD 细分"
-                "（零细胞删除），以及协变量校正后的精确三分解守恒恒等式（定理 1–2）和 Smyth 经验贝叶斯调节 t 检验 [54] 与 Berger 双侧 1× 交并主导检验（IUT）[55]。"
-                "我们在涵盖 17 个公开数据集（9 套人类基准体系 / 10 套测序队列、340 名去重供者、1,279,832 个质控细胞及 4 套正交 CITE-seq [56] 表面蛋白队列）上，将 OpenKit "
-                "与 15 种统一口径 CPU/GPU 方法、scAdam [32]、从头 Harmony + Leiden 分层伪体 DE、供者加权最小二乘（WLS）及匹配两分解基线全面对比"
+                "旨在避免灾难性误归因与不可辨识泄露，与基于计数的分层逐态伪体差异表达流程形成互补，而非在完整同平台图谱上替代封闭映射器。OpenKit 融合全转录组文库 CP10K 归一化、"
+                "带比例自适应支持（min_group_prop）的单臂状态显式隔离（S_insuff）、数据集内标准化球面余弦 OOD 门控五头集成 [@Hendrycks2017, Sun2022]、组盲供者和谐化多簇 OOD 细分"
+                "（零细胞删除），以及协变量校正后的精确三分解守恒恒等式（定理 1–2）和 Smyth 经验贝叶斯调节 t 检验 [@Smyth2004] 与 Berger 双侧 1× 交并主导检验（IUT）[@Berger1982]。"
+                "我们在涵盖 17 个公开数据集（包括 4 套正交 CITE-seq [@Stoeckius2017] 表面蛋白队列，组织为 9 套人类基准体系 / 10 套测序队列、340 名去重供者、1,279,832 个质控细胞）上，"
+                "将 OpenKit 与 15 种统一口径 CPU/GPU 方法（其中 14 种状态锚定基线共享 OpenKit 定理 2 后端以隔离上游迁移保真度，全队列伪体 PB 作为未分层全组织上界）、scAdam [@scAdam2026]、"
+                "无监督从头 Harmony + Leiden 配合细胞数加权逐簇 log2(CP10K+1) 经验贝叶斯（StratLog2EB）或定理 2、供者加权最小二乘（WLS）及匹配可弃权两分解基线全面对比"
                 "（表 1；附加文件 1：补充说明 S1–S7 与附图 S1–S6；附加文件 2：附表 S1–S58）。"
             ),
         ],
@@ -294,135 +330,161 @@ SECTIONS_ZH = [
         [
             (
                 "开放集三分解架构、S_insuff 隔离与同模型消融",
-                "OpenKit 以四阶段纯 CPU 流程接收无疾病标签的参考图谱与携带任意协变量设计矩阵 X = [1, cond, Z] 的多供者查询队列（图 1A；完整代码规范见研究方法）。"
-                "阶段 1 基于全转录组总 UMI 计算全库 CP10K 并筛选 1,200 个共享高变基因；阶段 2 通过供者交叉验证校准的五头集成（G1–G5）与高置信锚点重中心化球面余弦距离 "
-                "d_cos（联合门控 d_cos > τ_query 或 max p_ens < 0.55）识别分布外细胞；阶段 3 在 N_ood ≥ 100 时执行组盲供者和谐化多簇 OOD 细分（k_ood ≤ 4，零细胞删除；"
-                "高覆盖参考可通过 enable_ood=False 切入内置封闭模式），并将全部状态划分为双臂充分支持集 S_shared（满足细胞数、供者数及可选 min_group_prop 门槛）与 "
-                "S_insuff；阶段 4 通过共享线性投影实现供者级与系数级精确三分解守恒 β̂_total(g) ≡ β̂_shift(g) + β̂_within(g) + β̂_unident(g; S_insuff)"
-                "（误差 ≤ 1.24 × 10⁻¹⁴；附图 S1B），并配合 Smyth EB 调节 t [54] 与 Berger 1× IUT 主导检验 [55]。"
+                "OpenKit 以四阶段纯 CPU 流程接收无疾病标签的参考图谱与携带任意协变量设计矩阵 X = [1, cond, Z] 的多供者查询队列（图 1A；完整参数规范见研究方法与表 5）。"
+                "阶段 1 基于全转录组总 UMI 计算全库 CP10K 并筛选 1,200 个共享高变基因；阶段 2 通过五头供者交叉验证校准集成（G1–G5；数据集内标准化余弦与球面 PCA 头 G1–G4 保持跨平台角度几何，"
+                "一致性加权参考 PCA 头 G5 保留同平台幅度保真）与高置信锚点重中心化球面余弦距离 d_cos（默认 enable_anchor_recenter = True 以防范严重跨平台距离泛滥，可按需关闭；联合门控 "
+                "d_cos > τ_query 或 max p_ens < 0.55）识别分布外细胞；阶段 3 在 N_ood ≥ 100 时执行组盲供者和谐化多簇 OOD 细分（k_ood ≤ 4 以避免在小队列中过度切分供者支持，零细胞删除；"
+                "高覆盖参考可通过 enable_ood = False 切入内置封闭模式），并将全部状态划分为双臂充分支持集 S_shared（满足细胞数、供者数及可选 min_group_prop 门槛）与 S_insuff；"
+                "阶段 4 通过共享线性投影实现供者级与系数级精确三分解守恒 β̂_total(g) ≡ β̂_shift(g) + β̂_within(g) + β̂_unident(g; S_insuff)（误差 ≤ 1.24 × 10⁻¹⁴；附图 S1B），"
+                "并配合 Smyth EB 调节 t [@Smyth2004] 与 Berger 1× IUT 主导检验 [@Berger1982]。"
             ),
             (
                 None,
-                "图 1B 阐释了隔离 S_insuff 的必要性：当新发病理态 S3* 仅出现在病例组时，经典两分解会将其特异标志物泄露至组成或状态内项，而 OpenKit 将其隔离于 "
-                "β̂_unident 内并清晰弃权。在骨髓 BMMC CITE-seq（GSE194122；90,261 细胞，9 供者，134-ADT 真值）[58] 的 CaseOnly_EmergentState 情景上，将两分解升级为"
-                "匹配三分解降低了 5/7 种迁移架构的 20% 覆盖不可辨识误归因——使 OpenKit 减半（14.3% → 7.0%；单线程统一审计 13.6% → 6.8%；附表 S1、S55），而封闭 SingleR "
-                "与 Hard LogReg 因对照臂误分未触发 S_insuff 而无变化（图 1C）。"
+                "图 1B 阐释了隔离 S_insuff 的必要性：当新发病理态 S3* 仅出现在病例组时，经典两分解会将其特异标志物（+2.0）泄露至组成或状态内项，而 OpenKit 将其隔离于 "
+                "β̂_unident 内并清晰弃权。在骨髓 BMMC CITE-seq（GSE194122；90,261 细胞，9 供者，134-ADT 真值）[@LueckenBMMC2021] 的 CaseOnly_EmergentState（4 项缺失组合）上，"
+                "将两分解升级为匹配三分解降低了 5/7 种迁移架构的 20% 覆盖不可辨识误归因——使 OpenKit 减半（14.3% → 7.0%；单线程 4 方法审计 13.6% → 6.8%；附表 S1、S55），"
+                "而封闭 SingleR（15.8%）与 Hard LogReg（16.4%）因对照臂误分未触发 S_insuff 而无变化（图 1C）。"
             ),
             (
                 None,
-                "单线程锁定的同模型 2×2 消融（图 1D–E；附表 S43–S44）无跨模型混杂地拆解了核心模块：在 BMMC 16 项缺失情景（图 1D）中，封闭模式 FAR@10% 达 15.1%，单箱 "
-                "Unknown 恶化至 24.6%（混杂缺失髓系与 B 谱系），而供者和谐化多簇 OOD 将误差压降至 0.31%（多线程总榜 0.9%，附表 S4）。在跨平台 Wilk Seq-Well 五随机种子"
-                "轨迹（图 1E）中，锚点重中心化在 5/5 种子下将距离门控触发率压低 13.0 倍（23.1% → 1.8%）、联合 OOD 减半（27.3% → 12.2%）并显著改善单箱误差（7.5% → 4.9%），"
-                "但在多簇分支中使 Seq-Well 误差由 1.3% 略升至 2.9%（而在 GSE155673 上改善或持平：14.1% → 12.9%）。"
+                "为无跨模型混杂地拆解各组件（五阶段瀑布消融见附表 S2），我们在单个拟合 OpenKitTransferModel 内开展单线程 2×2 因子消融（含内置封闭模式；图 1D–E；附表 S43–S44）。"
+                "在 BMMC 16 项缺失情景（图 1D）中，封闭模式均值 FAR@10% 达 15.1%（Fold A 30.1% / Fold B 0.2%），单箱 Unknown 恶化至 24.6%（44.2% / 5.0%，混杂缺失髓系与 B 谱系），"
+                "而供者和谐化多簇 OOD 将误差压降至 0.31%（0.5% / 0.2%，AURC = 0.3164；多线程总榜两折均值 0.9%，附表 S4）。在跨平台 Wilk Seq-Well 五随机种子轨迹（图 1E）中，"
+                "锚点重中心化在 5/5 种子下将距离门控触发率压低 13.0 倍（23.1% → 1.8%）、联合 OOD 减半（27.3% → 12.2%）并显著改善单箱误差（7.5% → 4.9%），但在多簇分支中使 "
+                "Seq-Well 误差由 1.3% 略升至 2.9%（略高于封闭模式 2.5%；而在 GSE155673 上改善或持平：14.1% → 12.9%）。因此我们保留 enable_anchor_recenter = True 作为防范跨平台"
+                "距离饱和的保守默认值，同时支持用户按需关闭。"
             ),
             (
                 None,
-                "在 20 次均衡 4v4 BMMC 全局零假设置换（60,000 检验；附图 S1C；附表 S3）中，p_within < 0.05 贴合 5% 名义水平（4.91% ± 0.70%），Berger 1× IUT 保持保守"
-                "（0.65%），名义 BH FDR ≤ 0.05 零假发现（0.00%）。在真实 96 供者 E-MTAB-10026 比例与协变量上开展的 20 重复已知注入半合成压力测试（80% 未注入基因 δ_within ≡ 0，"
-                "20% 注入 1.45× 状态内变化；附表 S56）进一步验证：单臂浆母细胞下 OpenKit 名义 FDR ≤ 0.05 未注入经验 FDP 为 0.37%（检出率 83.7%，对比全队列 PB 6.46%）；"
-                "单臂 CD14_Mono 下 OpenKit 与 2W_Shared2IUT 跨 20 次重复均实现 0.0 例未注入误报（0.00% FDP 对比 PB 34.12%），以检出率（32.1% 对 47.7%）换取零泄露。"
+                "在 20 次均衡 4v4 BMMC 全局零假设置换（60,000 检验；附图 S1C；附表 S3）中，p_within < 0.05 贴合 5% 名义水平（4.91% ± 0.70% SEM），Berger 1× IUT 保持保守"
+                "（0.65% ± 0.22%），名义 BH FDR ≤ 0.05 零假发现（0.00%；对照 RefPCA-Uncal 未经多重校正的启发式 Score > 2.0 越界率 1.52% ± 0.30%）。在真实 96 供者 E-MTAB-10026 "
+                "比例与协变量上开展的 20 重复已知注入半合成压力测试（80% 未注入基因 δ_within ≡ 0，20% 注入 1.45× 状态内变化；附表 S56）进一步验证：单臂浆母细胞下 OpenKit 名义 "
+                "FDR ≤ 0.05 未注入经验 FDP 为 0.37%（检出率 83.7%，对比全队列 PB 6.46%）；单臂 CD14_Mono 下 OpenKit 与 2W_Shared2IUT 跨 20 次重复均实现 0.0 例未注入误报"
+                "（0.00% FDP 对比 PB 34.12%），以全组织检出率（32.1% 对 47.7%）换取零泄露。"
             ),
             (
-                "人类骨髓中的防御性谱系缺失保护与完整参考权衡",
-                "在 BMMC GSE194122 上，真值严格源自 134 种表面蛋白抗体（CLR），全部 16 种方法仅接收跨中心未见供者 RNA [58]。在 Fold A 同时缺失髓系与 B 谱系（n = 4,515；"
-                "图 2A–B）时，OpenKit 将 78.5% 缺失 B* 细胞路由至 OOD_3、66.7% 缺失 Myeloid* 路由至 OOD_1/OOD_4，同时保持 Erythroid/HSPC/NK 85.0%–92.7% 的对角保真度"
-                "（42%–43% RNA 模糊的初始 CD4/CD8 T 细胞良性分流至 OOD_2）。"
+                "人类骨髓中的防御性谱系缺失保护与匹配参考权衡",
+                "在 BMMC GSE194122 上，真值严格源自 134 种表面蛋白抗体（CLR），全部 16 种方法仅接收跨中心未见供者 RNA（Fold A：供者 6–9；Fold B：供者 2–5）[@LueckenBMMC2021]。"
+                "在 Fold A 同时缺失髓系与 B 谱系（n = 4,515；图 2A–B）时，OpenKit 将 78.5% 缺失 B* 细胞路由至 OOD_3、66.7% 缺失 Myeloid* 路由至 OOD_1/OOD_4（28.0% 溢出至邻近 HSPC），"
+                "同时保持 Erythroid/HSPC/NK 85.0%–92.7% 的对角保真度。受初始 T 细胞共享转录程序（CCR7⁺/TCF7⁺）及 CD4 mRNA 稀疏捕获影响，42.2%–43.2% 的建模 CD4/CD8 T 细胞共分流至 OOD_2——"
+                "在稀释具名 T 细胞计数的代价下保全了全组织状态内归因。"
             ),
             (
                 None,
-                "将谱系缺失（图 2C，16 组合）与完整参考（图 2E，10 组合）在同一 FAR@10% 尺度上下对齐清晰展现了 OpenKit 的防御定位（附表 S4–S5）：在跨中心 Fold A 缺失下，"
-                "OpenKit 误差仅 1.5%（两折均值 0.9%）——较 SingleR（29.6% Fold A，15.0% 均值）低近 20 倍，且远低于 CellTypist（27.8%）、scANVI Closed（28.3%）、Simple 1-Bin"
-                "（43.2%）、全队列 PB（68.3%）、Harmony（8.7%）与 GPU scANVI/scPoli OpenOOD（5.7%/7.2%）；反观零缺失完整同平台参考（图 2E），SingleR（4.4%）与 scANVI OpenOOD"
-                "（5.4%）略低于 OpenKit（7.5%），突显 SingleR 3.1 pp 的完整参考微弱优势一旦面对临床图谱缺失即会放大 20 倍崩溃。"
+                "将谱系缺失（图 2C–D，16 组合）与匹配 7 谱系参考（图 2E，10 组合，零谱系缺失）在同一 FAR@10% 尺度上下对齐清晰展现了 OpenKit 的防御定位（附表 S4–S5）。"
+                "BMMC 跨中心外折呈现显著不对称性：中心批次偏移主要在 Fold A 触发封闭映射崩溃（Fold B 封闭基线误差均 < 0.5%）。在 Fold A 缺失下（图 2C–D），OpenKit FAR@10% 仅 1.5%"
+                "（Fold A AURC = 0.3636；两折均值 FAR@10% = 0.9%，均值 AURC = 0.3242）——较 SingleR（Fold A 29.6% / 均值 15.0%）低 16.7–19.7 倍，且远低于 Fold A CellTypist（27.8% / 14.1% 均值）、"
+                "scANVI Closed（28.3% / 14.5%）、Simple 1-Bin（43.2% / 24.4%）、全队列 PB（68.3% / 69.5%）、Harmony（8.7% / 4.5%）、GPU scPoli OpenOOD（7.2% / 3.6%）与 scANVI OpenOOD（5.7% / 2.9%），"
+                "仅次于无参考 kNN Nbhd DE（Fold A 0.8% / 均值 0.4%）。反观零缺失的匹配 7 谱系同平台参考（图 2E），SingleR（4.4%）与 scANVI OpenOOD（5.4%）略低于 OpenKit（7.5%，持平 scPoli 7.5%、"
+                "略优于 Harmony 8.0%），突显 SingleR 3.1 pp 的微弱优势一旦面对临床图谱缺失即会放大 17–20 倍崩溃。"
             ),
             (
                 "球面 OOD 门控在五项跨平台迁移中抑制距离饱和",
-                "将 10x 3' 健康 PBMC 参考 [23] 迁移至 Wilk Seq-Well 微孔 COVID-19 队列（44,721 细胞，13 供者）[36]（图 3A）显示，未校准参考 PCA 基线（RefPCA-Uncal）"
+                "将 10x 3' 健康 PBMC 参考 [@Hao2021] 迁移至 Wilk Seq-Well 微孔 COVID-19 队列（44,721 细胞，13 供者）[@Wilk2020]（图 3A）显示，未校准参考 PCA 基线（RefPCA-Uncal）"
                 "距离门控泛滥至 73.5%，而 OpenKit 锚点重中心化球面门控将其压低 44 倍至 1.65%（联合 OOD 12.1%）。跨全部五项跨平台迁移（图 3B；附表 S6），距离门控均骤降"
                 "（Seq-Well 73.5%→1.65%，多批次 RA 52.0%→1.49%，10x 5' Liu 39.3%→0.21%，MARS-seq 20.5%→0.00%，5' 疫苗 3.3%→0.61%），MARS-seq 稀疏数据经置信门控将"
-                "恶性浆细胞分流至 OOD（71.6%）并将 AURC 由 0.0581 改善至 0.0395。在 Wilk 中全部 4 种未建模谱系（RBC*、Platelets*、Granulocytes*、γδ T*）位列 OOD 富集前四（图 3C）。"
+                "恶性浆细胞分流至 OOD（71.6%）并将 AURC 由 0.0581 改善至 0.0395。在 Wilk 中全部 4 种未建模谱系（RBC* 62.4%、Platelets* 38.3%、Granulocytes* 35.7%、γδ T* 21.2%）"
+                "位列 OOD 富集前四（图 3C；附表 S7），但绝对 OOD 召回跨度为 21.2%–62.4%，且建模细胞毒性 CD8 T 因与 NK/γδ T 共享毒性程序呈现 19.7% 联合 OOD。"
             ),
             (
                 None,
-                "留一供者刀切法森林图（图 3D；表 2；附表 S8–S13）证实跨平台方向性收益：Wilk（n = 13）上 OpenKit FAR@10% 仅 2.3%（AURC 0.371），胜过 Harmony（9.3%，12/13 胜）、"
-                "CellTypist（6.0%，13/13）、scPoli OpenOOD（5.3%，11/13）、Scanpy（11.0%）与全队列 PB（52.0%），并在 AuthorFine20 位列 #3/13（3.0%，附图 S4B）。同平台 10x 3' "
-                "GSE155673（n = 12）[37] 上，OpenKit（15.0%）显著优于 Harmony（30.3%）、CellTypist（28.7%）、scPoli OpenOOD（31.3%）与 PB（49.3%），而 GPU scANVI OpenOOD（8.3%）领先点估计。"
+                "留一供者刀切法森林图（图 3D；表 2；附表 S8–S13）显示跨平台方向性点估计收益，同时小样本 95% CI 均跨零：Wilk（n = 13）上 OpenKit FAR@10% 仅 2.3%（AURC = 0.375，附表 S6/S8/S32 精确值 0.3745），"
+                "优于 Harmony（9.3%，12/13 胜）、CellTypist（6.0%，13/13）、scPoli OpenOOD（5.3%，11/13）、Scanpy（11.0%）与全队列 PB（52.0%），而 GPU scPoli Closed（1.0%，AURC 0.3664，表 3）领先点估计；"
+                "在 AuthorFine20 上位列 #3/13（3.0%，附图 S4B）。同平台 10x 3' GSE155673（n = 12）[@Arunachalam2020] 上，OpenKit（15.0%，AURC 0.376）优于 Harmony（30.3%）、CellTypist（28.7%）、"
+                "scPoli OpenOOD（31.3%）与 PB（49.3%），而 GPU scANVI OpenOOD（8.3%）、单箱基线（8.3%–11.3%）及 RefPCA-Uncal（10.7%，AURC 0.370）领先同平台点估计。"
             ),
             (
                 "三项预锁定回顾性外部临床队列验证（148 名供者）",
-                "在三套未参与调参的回顾性外部队列（288,587 细胞，148 供者；图 4A、C–D；表 2；附表 S14–S23、S37–S39）中：MARS-seq 66 供者骨髓瘤 [38] 上 OpenKit 在 613 例"
-                "（B 谱系缺失 834 例；附图 S4A）名义 FDR ≤ 0.05 调用中取得 0.00% 经验 FAR（AURC 0.0395），优于 scPoli（0.0873）、CellTypist（0.0662，0 调用）与 scANVI OpenOOD"
-                "（0.0549，1 调用），简单封闭基线 AURC 略低（0.0327–0.0394）。"
+                "在三套未参与调参的回顾性外部队列（288,587 细胞，148 供者；图 4A、C–D；表 2；附表 S14–S23、S37–S39）中：在板式 MARS-seq 66 供者骨髓瘤（由不含专职 SDC1⁺/XBP1⁺ 浆细胞态的 "
+                "7 谱系 10x 3' BMMC 迁移）[@Ledergor2018] 上，由于该队列高度由状态内信号主导（77% 真阳性），10/11 种调用方法均在名义 FDR ≤ 0.05 下取得 0.00% 经验 FAR（OpenKit 613 调用，"
+                "B 缺失 834 调用，对照 PB 1,494 与 scANVI 1-Bin 1,277；附表 S14）。OpenKit（AURC 0.0395；B 缺失排名 #9/13，附图 S4A）避免了 CellTypist（0 调用，0.0662）与 scANVI OpenOOD"
+                "（1 调用，0.0549）的检出力崩溃，也优于 scPoli（0.0873），而封闭、单箱、kNN 及全队列 PB 基线 AURC 略低（0.0327–0.0394）。"
             ),
             (
                 None,
-                "在 10x 5' Liu 46 供者 COVID-19（~COVID+age+sex）[47] 中，OpenKit 将名义 FDR ≤ 0.05 经验 FAR 较全队列 PB 压低一半以上（24.8% → 11.5%；图 4C–D），拦阻 68.9%"
-                "（226/328）PB 假阳性并 100% 排除 8/8 例纯组成基因（NRGN、TPM4、LST1、CUX1、LYN、UNC119、MPP1、FAM110A），确认 785 例状态内 DE（召回 64.2% 对 PB 81.4%；"
-                "scANVI OpenOOD 以 11.0%/64.3% 略占帕累托优势）。在多批次 RA 36 供者外周血（~RA+sex+stage+batch）[57] 中，OpenKit 在自然（0.5639）与 Mono+B 缺失（0.5635）"
-                "情景均居 16 方法 AURC 第一。每块从零重跑 OpenKit、Harmony 与 CellTypist 的对称删组刀切法（图 4A；表 2）显示对 Harmony/CellTypist 占多数块胜率（15–19/18–23），"
-                "但单队列 95% CI 均跨零。"
+                "在 10x 5' Liu 46 供者 COVID-19（~COVID+age+sex）[@Liu2021] 中，OpenKit 将名义 FDR ≤ 0.05 经验 FAR 较全队列 PB 压低一半以上（24.8% → 11.5%；图 4C–D），拦阻 68.9%"
+                "（226/328）PB 假阳性并 100% 排除 8/8 例组成主导基因（|β_shift| > 1.5|β_within|：NRGN、TPM4、LST1、CUX1、LYN、UNC119、MPP1、FAM110A；附表 S20），确认 785 例状态内 DE"
+                "（召回 64.2% 对 PB 81.4%；GPU scANVI OpenOOD [11.0%/64.3%] 与 scPoli 1-Bin [11.1%/65.3%] 略占帕累托优势）。在多批次 RA 36 供者外周血（~RA+sex+age [CELLxGENE development_stage]+batch）"
+                "[@Binvignat2024] 中，OpenKit 在自然（0.5639）与 Mono+B 缺失（0.5635）情景均居 16 方法 AURC 第一。每块从零重跑 OpenKit、Harmony 与 CellTypist 的对称删组刀切法（图 4A；附图 S3A；表 2）"
+                "显示对 Harmony/CellTypist 占多数块胜率（15–19/18–23），单队列 95% CI 均跨零。"
             ),
             (
                 "正交表面蛋白审计与盲态 96 供者 192-ADT 高覆盖运行边界",
                 "在 GSE155673 纯 39-ADT 去标记基因集（图 4B；附表 S26–S27）上，多谱系缺失情景下 OpenKit 位列 #2/11（16.6%，仅次于同平台 GPU scANVI OpenOOD 13.0%，优于 Harmony "
-                "23.9%、CellTypist 24.7%、scPoli 21.8% 及 PB 28.2%）；而缺少 CD41/CD235a 抗体的粗粒度 8 门自然真值下，全部开放集与 kNN 方法因粒度失配误差均高于封闭 8 态分类器。"
+                "23.9%、CellTypist 24.6%、scPoli 21.8% 及 PB 28.2%）；而缺少 CD41/CD235a 抗体的粗粒度 8 门自然真值下，全部开放集与 kNN 方法因粒度失配误差均高于封闭 8 态分类器。"
             ),
             (
                 None,
                 "其次，我们在 Stephenson E-MTAB-10026（96 名基线 ADT+ 供者，214,362 PBMCs，~COVID+Site+Sex+Age_z；Hao 8 态覆盖率 92.7%、12 态下 0 个 S_insuff；候选队列 GSE228597 "
-                "[59] 因 100% 病例–批次共线性建模前排除；补充说明 S5）[49] 上实施时间戳锁定盲态验证，并列报告 CanonicalGate 与 CrossSite 两套蛋白真值（图 4A；附图 S5；表 2；"
-                "附表 S46–S50）。OpenKit 单线程纯 CPU 耗时 32.6 s，远快于 RTX 5090 GPU scAdam（52.3 s [32]）、scANVI（142.4 s）与 scPoli（1,715.4 s）。纯 192-ADT OOD 富集将未建模"
-                "Platelet_CD41*（42.4%）、MAIT_Va72*（23.8%）、HSPC_CD34*（23.2%）排名前三；所有开放集方法均干净排除 1.92× 扩增血小板标志物 TPM4（Harmony 与 PB 误报）并检出"
-                "单核细胞干扰素基因 IFI44L 与 EPSTI1（scPoli 漏检）。"
+                "[@Blum2024] 因 100% 病例–批次共线性建模前排除）[@Stephenson2021] 上实施时间戳锁定盲态验证，并列报告 CanonicalGate 与 CrossSite 两套预设零 RNA 192-ADT 蛋白真值"
+                "（一致率 68.55%，协议详情见补充说明 S5；附图 S5；表 2；附表 S46–S50）。OpenKit 单线程纯 CPU 耗时 32.6 s（内置封闭模式 22.5 s），远快于 RTX 5090 GPU scAdam（52.3 s [@scAdam2026]）、"
+                "scANVI（142.4 s）与 scPoli（1,715.4 s）。纯 192-ADT OOD 富集将未建模 Platelet_CD41*（42.4%）、MAIT_Va72*（23.8%）、HSPC_CD34*（23.2%）排名前三（RBC_CD235ab* 13.4%，"
+                "仍有 57.6%–86.6% 未建模细胞逃逸 OOD；建模谱系 1.1%–5.7%，细胞毒性 CD8_T 为 13.7%）。生物学决策审计（附表 S49–S50）显示：全部三分解方法在 92 个纯组成基因上均保持 0/92 误报"
+                "（全队列 PB 误报 26/92）；在血小板富集的细胞骨架基因 TPM4 上（血小板扩增 1.92×，协变量校正 p = 0.134；混合真值 GT_β_within = 0.21 对 GT_β_shift = 0.19），所有开放集方法均弃权"
+                "而 Harmony 与 PB 判为状态内；在 7 个蛋白证实的单核细胞干扰素基因中（附表 S50），OpenKit 检出 2/7（IFI44L、EPSTI1；scPoli 漏检），漏检 5/7（ISG15、MX1、IFIT3、OAS1、IFI6；"
+                "对照 scAdam 3/7、PB 6/7）。"
             ),
             (
                 None,
-                "然而，在该 >92% 高覆盖天然队列且默认 min_group_prop = 0.0 下，OpenKit 开放集多簇模式强制前 10% 覆盖排名 #9/10（CanonicalGate 40.0% / FDR FAR 48.4%；"
-                "CrossSite 43.0% / 51.5%），既未优于亦未在 ±2.0 pp 内等效于 scAdam 1-Bin（32.7%/37.7%；CanonicalGate ΔAURC = +0.0423 [+0.0045, +0.0801]）或 Harmony（34.7%/39.3%）。"
-                "关键在于，在同一 openkit-sc 包内切换至内置封闭模式（enable_ood=False：35.0%/39.3%，FDR FAR 46.5%）或单箱模式（n_ood_clusters=1：34.3%/38.7%）即可在纯 CPU 上"
-                "直接挽回 5.0–5.7 pp 误差，直接确立了图 6D 所示的 >92% 覆盖率切换边界。"
+                "然而，在该 >92% 高覆盖天然队列且默认 min_group_prop = 0.0 下，OpenKit 开放集多簇模式强制前 10% 覆盖排名 #9/10（CanonicalGate 40.0% / 名义 FDR ≤ 0.05 经验 FAR 48.4%；"
+                "CrossSite 43.0% / 51.5%），既未优于亦未在 ±2.0 pp 内等效于强基线——落后于全队列 PB（28.7% / 40.0%，CanonicalGate ΔFAR@10% = +11.33 pp，0/21 胜，源于重症 COVID 前 10% 由全局 ISG "
+                "主导且 PB 跳过 IUT 检验，尽管 PB 在 FDR ≤ 0.05 下误报 26/92 纯组成基因）、scAdam 1-Bin（32.7% / 37.7%；CanonicalGate ΔAURC = +0.0423 [+0.0045, +0.0801]）、scAdam OpenOOD"
+                "（38.0% / 41.0%；ΔAURC = +0.0080 [+0.0009, +0.0151]）、Harmony（34.7% / 39.3%）与 scANVI OpenOOD（38.7% / 42.0%；附图 S5B–C；表 2；附表 S46–S47）。名义 BH FDR ≤ 0.05 "
+                "出现 48.4%–51.5% 经验 FAR 的直接原因在于：OpenKit 检验 1× 主导零假设（|β_within| ≤ |β_shift|），而基准真值标注器要求严格 1.5× 边界（将 1.0–1.5× 混合基因计为误判），并叠加 8 态 RNA 对 "
+                "12 态 192-ADT 的粒度失配。关键在于，在同一 openkit-sc 包内切换至内置封闭模式（enable_ood = False：35.0% / 39.3%，22.5 s CPU，CanonicalGate FDR FAR 46.5%）或单箱模式"
+                "（n_ood_clusters = 1：34.3% / 38.7%）即可在 CanonicalGate 挽回 5.0–5.7 pp、在 CrossSite 挽回 3.7–4.3 pp（CrossSite FDR FAR 由 51.5% 略升至 52.9%–53.7%），直接确立了下文部署工作流"
+                "中的 >92% 高覆盖切换边界。"
             ),
             *_v25_sinsuff_paragraphs_zh(),
             (
                 "供者加权敏感性与从头 Harmony + Leiden 分层伪体差异表达对比",
-                "为直接回应统计加权与经典从头聚类流程对比，我们在 E-MTAB-10026（96 供者，3.9× 细胞数跨度）、Wilk Seq-Well（13 供者）及 BMMC 全部 30 组合上开展了系统审计"
-                "（附表 S58）。第一，通过 openkit-sc v2.1.0 可选 donor_weights 将默认等权供者 OLS 替换为按 √N_d 或 N_d 加权的共享 WLS 投影后，定理 2 守恒误差仍严格保持 "
-                "≤ 3.84 × 10⁻¹⁵，状态内效应高度一致（Pearson r = 0.995–1.000 [E-MTAB/BMMC]、0.979–0.995 [Wilk]），且默认等权 OLS 在全部三套队列上持平或优于按细胞数加权的 "
-                "WLS（E-MTAB CanGate 40.0% 对 44.3%；Wilk 3.3% 对 7.7%；BMMC Omit16 0.31% 对 0.29%），实证支持将每位供者作为等权独立生物重复 [5, 6]。第二，我们将严格组盲的"
-                "从头 PCA + 供者 Harmony + Leiden 聚类（res = 0.5/0.8，零参考图谱）分别接入（a）经典精确度加权逐簇 log2 伪体 Smyth EB（limma-voom/muscat 范式，比例加权 Stouffer "
-                "meta-t 与 Cauchy omnibus）及（b）OpenKit 定理 2 引擎（DeNovo_HarmonyLeiden_OpenKit3Way；附表 S58）。经典分层伪体在状态内主导的 E-MTAB-10026 上前 10% 排序极强"
-                "（17.7% CanGate / 28.7% CrossSite），但因缺乏守恒组成对比而在名义 FDR ≤ 0.05 下触发 2,168–2,350 次调用（经验 FAR 高达 75.9%–83.7%，对照 OpenKit 48.4%–51.5% "
-                "及 mgp=0.005 下 30.4%–36.7%），并在缺失/组成情景下大幅失效（BMMC Omit16 45.4%–54.3%、Emerg4 69.3%–69.5%、Wilk 27.7%–34.7%）。将同一套从头 Leiden 聚类直接接入 "
-                "OpenKit 定理 2 引擎后，立刻恢复精确守恒（≤ 3.58 × 10⁻¹⁵）及 0.50% BMMC Omit16、29.0% Emerg4、6.7% Wilk 误差与 48.5%–49.2% E-MTAB FDR FAR——证明 OpenKit "
-                "与无参考从头聚类完全兼容，而参考锚定模式进一步提供更快运行速度（19 s 对 30–56 s）与跨队列具名状态对齐。"
+                "为直接回应统计加权与经典从头聚类流程对比，我们在 E-MTAB-10026（96 供者，3.9× 细胞数跨度）、Wilk Seq-Well（13 供者）及 BMMC 全部 30 组合上开展了系统审计（附表 S58）。"
+                "第一，通过可选 donor_weights 将默认等权供者 OLS 替换为按 √N_d 或 N_d 加权的共享 WLS 投影后，定理 2 守恒误差仍严格保持 ≤ 3.84 × 10⁻¹⁵，状态内效应高度一致（Pearson r = "
+                "0.995–1.000 [E-MTAB/BMMC]、0.979–0.995 [Wilk]；Spearman ρ = 0.986–1.000 [E-MTAB/BMMC]、0.937–0.983 [Wilk]），且默认等权 OLS 在全部三套队列上持平或优于按细胞数加权的 WLS"
+                "（E-MTAB CanGate 40.0% 对 44.3%；Wilk 3.3% 对 7.7%；BMMC Omit16 0.31% 对 0.29%），实证支持将每位供者作为等权独立生物重复 [@muscat2020, Squair2021]。第二，我们将严格组盲的"
+                "从头 PCA + 供者 Harmony + Leiden 聚类（res = 0.5/0.8，零参考图谱）分别接入（a）细胞数加权逐簇 log2(CP10K+1) 伪体 Smyth EB（比例加权 Stouffer meta-t 与 Cauchy ACAT omnibus："
+                "StratLog2EB_Meta / StratLog2EB_Omnibus）及（b）OpenKit 定理 2 引擎（DeNovo_HarmonyLeiden_OpenKit3Way；附表 S58）。由于 StratLog2EB 检验的是逐簇存在性零假设（H0: β_k = 0）而非 "
+                ">1.5× 全组织主导性，其在状态内主导的 E-MTAB-10026 前 10% 排序表现突出（17.7% CanGate / 28.7% CrossSite），但在名义 FDR ≤ 0.05 下触发 2,168–2,350 次调用（对照全组织主导真值表观 FAR "
+                "75.9%–83.7%，反映对混合/双向基因的合理检出及同供者跨簇 Stouffer Z 相关性，并在 BMMC Omit16 与 Wilk 呈现 45.4%–54.3% / 27.7%–34.7% 表观 FAR）。将同一套从头 Leiden 聚类直接接入 "
+                "OpenKit 定理 2 引擎后，立刻恢复精确守恒（≤ 3.58 × 10⁻¹⁵）及 0.50% BMMC Omit16、29.0% BMMC 新发态、6.7% Wilk 误差与 48.5%–49.2% CanGate / 52.9%–53.2% CrossSite E-MTAB FDR FAR——"
+                "证明无图谱时的无缝兼容性，而参考锚定 OpenKit 进一步提供跨队列具名状态对齐（端到端 32.6 s [迁移+OOD 18.7 s] 对从头 Leiden 30.0–55.8 s）。"
             ),
             (
                 "人类椎间盘退变九队列临床压力测试：内皮审计与年龄混杂边界",
-                "在由 9 个公开队列构成的人类椎间盘退变（IVDD）髓核图谱（374,508 细胞，54 名独立供者；7 个手术发现队列、外部尸体 GSE230809 与外部手术 GSE153066；图 5A–E；"
-                "附表 S28–S31、S35–S36）[39, 48, 60–64] 上，原始 PECAM1⁺ UMI 检出在尸体 GSE230809 中极低（18/59,943 = 0.030%），而手术发现与 GSE153066 分别为 4.23% 与 5.23%。"
-                "未中心化封闭迁移将 88.1% 的 GSE230809 细胞误判为内皮细胞，OpenKit 封闭模式压降至 8.23%、开放模式降至 1.15%（80.68% 联合 OOD 路由至 ≤ 4 亚簇）；而在手术 GSE153066 "
-                "中仅分配 0.43%，提示极端组织差异下可能存在 OOD 过度拒识。"
+                "我们在由 9 个公开队列构成的人类椎间盘退变（IVDD）临床压力测试图谱（374,508 细胞，54 名独立供者）上开展了真实临床失效审计：7 队列多解剖区室发现图谱（253,686 细胞，27 供者："
+                "183,344 髓核 NP [72.3%]、33,366 纤维环 AF [13.2%]、36,976 软骨终板 CEP [14.6%]，整合手术 NP 与尸体/器官供者 NP/AF/CEP 及 Modic CEP）、外部尸体 NP GSE230809（59,943 细胞，11 供者）"
+                "与外部手术 NP GSE153066（60,879 细胞，16 供者；图 5A–E；附表 S28–S31、S35–S36）[@Gan2021, Cherif2022, Tu2022, Han2022, Ling2022, Swahn2024, ZhangY2021]。健康成人髓核生理上无血管，"
+                "而手术突出标本可能混入血管化边缘及浸润白细胞；关键的是 PECAM1（CD31）除内皮外亦共表达于髓系/白细胞。联合审计原始 PECAM1⁺ 与内皮特异基因（CDH5⁺、VWF⁺、CLDN5⁺）及白细胞标志"
+                "（PTPRC⁺、CD68⁺；图 5B；附表 S35）证实：尸体 GSE230809 内皮几近缺失（PECAM1⁺ 0.030% [18/59,943]、CDH5⁺ 0.012%、VWF⁺ 0.140%、CLDN5⁺ 0.137%，纯内皮 PECAM1⁺ & [CDH5|VWF|CLDN5]⁺ & PTPRC⁻ "
+                "= 0.000% [0/59,943]），多区室发现图谱 PECAM1⁺ 为 4.23%（NP 5.70% / AF 0.58% / CEP 0.24%，CDH5⁺ 1.34%、VWF⁺ 1.48%、CLDN5⁺ 2.11%）；且彻底澄清了手术 GSE153066——尽管 5.23%（3,184/60,879）"
+                "细胞表达 PECAM1，其中 60.3%（1,920/3,184，占队列 3.15%）为 PTPRC⁺ 浸润白细胞，真正内皮特异标志仅为 0.24%（CDH5⁺）、0.21%（VWF⁺）、0.28%（CLDN5⁺）及 0.22%（纯内皮）。未中心化封闭迁移在 "
+                "GSE230809 中将 11 名供者等权均值 88.1%（健康 84.4% / 退变 89.5%）误判为内皮，OpenKit 封闭模式压降至 8.23%、开放模式降至 1.15%（80.68% 联合 OOD 路由至 ≤ 4 亚簇）；而在手术 GSE153066 "
+                "中 OpenKit 封闭（0.52%）与开放（0.43%，23.29% 联合 OOD）准确贴合真实内皮丰度（0.22%–0.28%）。"
             ),
             (
                 None,
                 "遵循预锁定外部复制协议（图 5C；附表 S31），GSE230809 两项主终点均落于负值区间且低于 +0.10 门槛（ΔR = −0.0885 与 −0.1367），触发阴性复制边界报告。"
                 "供者精确年龄（图 5D；附表 S36）暴露健康对照（21–27 岁）与退变组（37–68 岁）存在 10 年零重叠断层，~Deg + Age 校正（守恒误差 6.99 × 10⁻¹⁵）致名义 p_dom < 0.05 基因"
-                "由 804 锐减至 449（0 例 FDR ≤ 0.05），证实年龄与退变无法分离。在年龄部分重叠的 GSE153066（~Deg + Age + Sex，守恒误差 1.24 × 10⁻¹⁴）中，前 6 个蛋白编码基因"
-                "（NAB1、AKIRIN1、DNAJB6、GSDMD、RRM2B、AFF4；p_dom = 0.015–0.020；图 5E）均属探索性候选（全基因组 BH FDR = 1.00）。"
+                "由 804 锐减至 449（0 例 FDR ≤ 0.05），证实年龄与退变无法分离。在年龄部分重叠的手术 GSE153066（仅 1/8 对照 ≥ 38 岁：32–40 岁 对 38–47 岁）中，~Deg + Age + Sex 校正"
+                "（守恒误差 1.24 × 10⁻¹⁴）仅检出 50/19,339（0.26%）个名义 p_dom < 0.05 基因——低于 0.65% 全局零假设水平（全基因组 BH FDR = 1.00；图 5E 仅作定理 2 协变量守恒示意）。"
             ),
             (
                 "稀疏配对对照、九情景帕累托前沿、CPU 扩展性与部署工作流",
-                "在跨化学配对纵向疫苗对照（GSE164378 10x 5' + 54-ADT，同一批 8 名志愿者 P1–P8，49,147 细胞，~Day2 + Donor；图 6A；附表 S24–S25、S40）[23] 中，仅 85/3,000（2.8%）"
+                "在跨化学配对纵向疫苗对照（GSE164378 10x 5' + 54-ADT，同一批 8 名志愿者 P1–P8，49,147 细胞，~Day2 + Donor；图 6A；附图 S3B；附表 S24–S25、S40）[@Hao2021] 中，仅 85/3,000（2.8%）"
                 "基因为真实状态内信号，强取前 10% 存在 71.7% 理论误报下界；而在名义 BH FDR ≤ 0.10 下，OpenKit、Harmony、scANVI 与 scPoli 均稳健弃权（0 次调用，经验 FAR N/A，"
                 "守恒误差 1.85 × 10⁻¹⁵），而全队列 PB 触发 44 次调用（经验 FAR 63.6%）。"
             ),
             (
                 None,
-                "综合九大高信号基准与 16 种方法（表 3；图 6B；附图 S1A、S2；附表 S32–S34），OpenKit 取得全部 16 方法最低的九情景平均 FAR@10%（12.48%），并在 14 种参考锚定"
-                "方法中全面位居平均 FAR@10%（12.48%）、FAR@20%（21.18%）与 AURC（0.3952）第一（无参考 kNN Nbhd DE 均值 20.80%/0.3920 略优但多批次外周血 RA 退化至 0.5920 且"
-                "缺乏具名三分解守恒）。OpenKit 一次性参考拟合耗时 9.36 s（10k Liu）或 14.95 s（15.9k Hao），拟合后查询呈线性 O(N) 纯 CPU 扩展（80,000 细胞仅 4.69 s；图 6C；表 4）。"
-                "图 6D 总结了 openkit_decompose_anndata() 实用流程：高覆盖 >92% 参考切换 enable_ood=False，缺失/跨平台保持默认 enable_ood=True，大队列（n_arm ≥ 20）启用 "
-                "min_group_prop = 0.005。"
+                "综合九大高信号基准与 16 种方法（表 3；图 6B；附图 S1A、S2；附表 S32–S34），OpenKit 展现了超越单队列刀切法波动的跨情景统计优势：取得全部 16 方法最低的九情景平均 FAR@10%（12.48%），"
+                "并在 14 种参考锚定方法中全面位居平均 FAR@10%（12.48%）、FAR@20%（21.18%）与 AURC（0.3952）第一。跨九情景双侧配对 Wilcoxon 检验证实 OpenKit 显著优于 Harmony（FAR@10% p = 0.0312，"
+                "FAR@20% p = 0.0078，AURC p = 0.0039）、CellTypist（p = 0.0469、0.0078、0.0039）、scPoli OpenOOD（p = 0.0312、0.0156、0.0039）、Scanpy（p = 0.0156、0.0156、0.0195）、scANVI Closed"
+                "（p = 0.0234、0.0391、0.0742）、全队列 PB（三项均 p = 0.0078）、RefPCA-Uncal（FAR@20% p = 0.0391，AURC p = 0.0078）及 SingleR（FAR@20% p = 0.0391；九情景最坏遗憾 6.67 对 30.34 pp），"
+                "而与 GPU scANVI OpenOOD（p = 0.30–0.58）及无参考 kNN Nbhd DE（p = 0.55–0.91）无统计学差异；按独立队列折叠均值（n = 6）后，OpenKit 在 AURC 上对 Harmony、CellTypist 与 scPoli OpenOOD 均取得 6/6 全胜"
+                "（p = 0.0312）。无参考 kNN Nbhd DE 均值 20.80%/0.3920 略优但多批次外周血 RA 退化至 0.5920 且缺乏具名三分解守恒；OpenKit 在表 3 九情景中参考锚定最坏 FAR@10% 遗憾为 6.67 pp"
+                "（盲态 E-MTAB-10026 默认 min_group_prop = 0.0 下相对 scAdam 1-Bin 为 +7.33 pp）。OpenKit 一次性参考拟合耗时 9.36 s（10k Liu）或 14.95 s（15.9k Hao），拟合后查询呈线性 O(N) 纯 CPU 扩展"
+                "（80,000 细胞仅 4.69 s；图 6C；表 4）。图 6D 总结了 openkit_decompose_anndata() 实用流程：高覆盖 >92% 参考切换 enable_ood = False，缺失/跨平台保持默认 enable_ood = True，大队列"
+                "（n_arm ≥ 20 / N_arm ≥ 20,000 细胞）启用 min_group_prop = 0.005。"
             ),
         ],
     ),
@@ -431,25 +493,32 @@ SECTIONS_ZH = [
         [
             (
                 "防御性开放集核算、比例自适应 S_insuff 救济与核心机制",
-                "同模型 2×2 消融（图 1D–E）、四方法 S_insuff 验证（附图 S6；附表 S51–S56）与比例自适应 RNA 扫描（附表 S57）厘清了三项核心机制：第一，谱系缺失下供者和谐化"
-                "多簇 OOD 细分（而非单箱 Unknown）将骨髓误差由 24.6% 压至 0.31%；第二，锚点重中心化将跨平台距离门控饱和压低 13 倍（对 RefPCA-Uncal 44 倍），下游效应呈队列依赖；"
-                "第三，显式隔离 S_insuff 消除单臂泄露并在 openkit-sc v2.1.0 中借助 min_group_prop = 0.005 彻底破解大队列端到端 RNA 串漏悖论（6/6 架构真实缺失 CD14_Mono 不可辨识误归因"
-                "全部清零至 0.0%，同时天然 E-MTAB-10026 FAR@10% 由 40.0% 降至 26.0%、内置封闭模式由 35.0% 降至 24.7%），且按队列规模区分小队列默认 0.0 与大队列（n_arm ≥ 20）0.005。"
+                "同模型 2×2 消融（图 1D–E）、四方法 S_insuff 验证（附图 S6；附表 S51–S56）与多队列比例自适应扫描（附表 S57）厘清了三项核心机制：第一，谱系缺失下供者和谐化多簇 OOD 细分"
+                "（而非单箱 Unknown）将骨髓误差由 24.6% 压至 0.31%；第二，锚点重中心化将跨平台距离门控饱和压低 13 倍（对 RefPCA-Uncal 44 倍），下游效应呈队列依赖；第三，显式隔离 S_insuff 消除单臂泄露，"
+                "且比例自适应支持（min_group_prop = 0.005）基于 O(ε·N_arm) 误分缩放规律彻底破解大队列端到端 RNA 串漏（6/6 架构真实缺失 CD14_Mono 不可辨识误报全部清零至 0.0%，在 Liu/RA/MARS-seq 三套独立大队列上"
+                "安全无害，并在探索性事后敏感性中将天然 E-MTAB-10026 FAR@10% 由 40.0% 降至 26.0%、内置封闭模式由 35.0% 降至 24.7%），按队列规模区分小队列默认 0.0 与大队列（n_arm ≥ 20 / N_arm ≥ 20,000 细胞）0.005。"
             ),
             (
-                "与封闭映射器、深度变分迁移及从头分层伪体的互补定位",
-                "十套队列评测界定了清晰的生态位而非泛化通吃。在 >92% 高覆盖完整同平台参考下，封闭或单箱模型可持平或优于多簇开放集（BMMC 完整参考 SingleR 4.4% 对 OpenKit 7.5%，但缺失下 "
-                "SingleR 崩溃至 29.6%；盲态 E-MTAB-10026 mgp=0.0 下 scAdam 1-Bin 32.7%、内置封闭/单箱模式 35.0%/34.3% 优于多簇 40.0%）。附表 S58 的从头 Harmony + Leiden 对比进一步证实"
-                "方法互补性：经典分层伪体在状态内主导大队列前 10% 排序占优（17.7%），却因缺少组成对比在 FDR ≤ 0.05 下误报 75.9%–83.7% 并在缺失情景失效（45.4% BMMC Omit16）；将相同 "
-                "Leiden 聚类接入 OpenKit 定理 2 引擎即刻恢复精确守恒与 0.50% BMMC Omit16 误差。OpenKit 因此定位于面向不完整、跨平台或单臂临床队列的快速纯 CPU 防御性核算层。"
+                "在 2023–2026 单细胞推断与开放集方法版图中的定位",
+                "十套队列评测界定了清晰的互补生态位而非泛化通吃。近期共识与开放集注释器（PopV [@PopV2024]、CellHint [@CellHint2023]、scTab [@scTab2024]、CellMemory [@CellMemory2025]、scAdam [@scAdam2026]）"
+                "及单细胞基础模型（Geneformer、scGPT、SCimilarity [@Geneformer2023, scGPT2024, SCimilarity2025]）聚焦细胞级表征或未知态识别，未将 OOD 亚簇与供者级协变量三分解守恒相耦合；与零样本独立基准证明轻量线性模型"
+                "可匹敌基础模型 [@Boiarsky2024, Kedzierska2025] 一致，OpenKit 五头纯 CPU 集成仅需 32.6 s（封闭模式 22.5 s）处理 21.4 万细胞，并在表 3 九情景配对 Wilcoxon 检验中显著优于主流映射器。"
+                "相反，在 >92% 高覆盖同平台参考下，封闭或单箱模型可持平或优于多簇开放集（BMMC 匹配参考 SingleR 4.4% 对 OpenKit 7.5%，但缺失下 SingleR 崩溃 17–20 倍；盲态 E-MTAB mgp=0.0 下 scAdam 1-Bin 32.7%、"
+                "内置封闭/单箱模式 35.0%/34.3% 优于多簇 40.0%）。附表 S58 的从头 Harmony + Leiden StratLog2EB 对比清晰阐明了与现代逐态 DE 工具（muscat、dreamlet、Memento [@muscat2020, dreamlet2026, Memento2024]）、"
+                "误分校正差异丰度模型（DCATS [@DCATS2023]）及无聚类潜空间 DE（miloDE、LEMUR、MrVI [@miloDE2024, LEMUR2025, MrVI2025]）的估计量互补性：逐态模型回答“基因 g 在哪些共享细胞类型中变化”"
+                "（并在主要单臂状态迫使全组织归因弃权时保留 S_shared 谱系特异检出力），而 OpenKit 回答“全组织变化主要由状态内调控、组成偏移还是单臂不可辨识贡献驱动”，可无缝运行于 dreamlet/muscat 上游或无参考 Leiden 聚类之上。"
             ),
             (
-                "统计学假设、尚存边界与未来方向",
-                "五项边界需坦诚说明：（1）线性细胞均值 CP10K 核算系精确加性守恒所必需，旨在补充而非替代负二项计数逐态 DE（DESeq2/edgeR/muscat），存在等细胞加权、极高表达细胞胞内单纯形闭合、"
-                "跨态抵消及交互项归并特征；虽定理 2 严格推广至任意供者 WLS（附表 S58，守恒 ≤ 3.84 × 10⁻¹⁵，r = 0.979–1.000），但等权供者 OLS 防止高细胞数供者主导方差 [5, 6]；"
-                "（2）高方差单臂状态隔离以名义 BH FDR ≤ 0.05 灵敏度换取零不可辨识误报（附图 S6C；附表 S56）；（3）极端组织差异下（如尸体髓核 GSE230809）列标准化与 k_ood ≤ 4 可能过度拒识或压缩；"
-                "（4）单队列删组刀切法 95% CI 普遍跨零（表 2），须结合跨队列一致性与生物学决策审计评估；（5）小队列（n = 11–16）仅适于探索性筛查，n = 36–96 支持 FDR 发现。未来将扩展稳健协方差、"
-                "分批次支持检测、自适应 k_ood 及与计数 GLM 工具的无缝衔接。"
+                "OOD 可辨识边界、统计学假设与未来方向",
+                "六项边界需坦诚说明：（1）球面 OOD 门控无法在数学上区分真正缺失的细胞谱系与建模谱系的极端激活亚态（如 BMMC 初始 T 细胞 42%–43%、E-MTAB CD8 T 13.7% 或 GSE230809 80.7% 联合 OOD）；若极端激活导致细胞跨入病例富集 "
+                "OOD_k 亚簇，真实状态内变化可能被重划为 β̂_shift 或 β̂_unident，因此解读前应对各 OOD_k 亚簇进行标志基因核查。（2）线性细胞均值 CP10K 核算（e_d(g) = Σ_k π_{d,k} μ_{d,k}(g)）旨在补充而非替代负二项计数逐态 DE，"
+                "存在等细胞加权、极高表达细胞胞内单纯形闭合及跨态抵消特征；精确展开 π_{d,k} = q_pool[k] + (π_{d,k} − q_pool[k]) 表明：相对合并锚点 (q_pool, μ_pool)，逐供者交互项 (π_{d,k} − q_pool[k])(μ_{d,k}(g) − μ_pool[k,g]) "
+                "完全位于 Y_d^within（而非 Y_d^shift）内；相对对照锚定经典 KOB 基线 (q_0, μ_0)，组均值交互项 (Δπ)(Δμ) 按臂权重 w_1 = N_1 q_1 / (N_1 q_1 + N_0 q_0) 与 w_0 = 1 − w_1 分别分配至 β̂_shift 与 β̂_within，"
+                "在极端不对称扩增与臂不平衡下引发 β̂_within 的调和衰减（补充说明 S1）。定理 2 严格推广至任意供者 WLS（附表 S58，守恒 ≤ 3.84 × 10⁻¹⁵），但等权供者 OLS 防止高细胞数供者主导方差 [@muscat2020, Squair2021]。"
+                "（3）高方差单臂隔离以全组织名义 BH FDR ≤ 0.05 灵敏度换取零不可辨识误报（附图 S6C；附表 S56），且 S_insuff 支持划分在严格组盲迁移与 OOD 细分之后检查臂标签（4v4 置换验证零假设校准良好，附图 S1C）。"
+                "（4）基准真值基于正交蛋白/作者状态的线性 CP10K 1.5× 边界，通过去标记基因、独立分层 OLS Indep_WTop20 及已知注入测试缓解。（5）极端组织差异下（尸体髓核 GSE230809，阴性复制 ΔR = −0.0885/−0.1367 及 10 年年龄断层），"
+                "列标准化与 k_ood ≤ 4 可能过度压缩，而内皮特异标志审计（CDH5/VWF/CLDN5 + PTPRC/CD68）证实 OpenKit 在手术 GSE153066 上准确追踪真实内皮。（6）单队列删组刀切法 95% CI 普遍跨零（表 2），且 n = 11–16 仅适于探索筛查。"
+                "未来将扩展稳健协方差、分批次支持检测、自适应 k_ood 及与 dreamlet/muscat 的直接接口。"
             ),
         ],
     ),
@@ -460,7 +529,7 @@ SECTIONS_ZH = [
                 None,
                 "OpenKit（openkit-sc）提供了一套快速、纯 CPU 原生的防御性开放集三分解归因框架，在多供者单细胞差异表达中建立了显式可辨识边界——以比例自适应支持隔离单臂状态（S_insuff），"
                 "并在图谱缺失与跨平台偏移下分离细胞组成偏移与协变量校正后的状态内转录调控。凭借多簇 OOD 细分、球面 OOD 门控、定理 1–2 精确守恒（兼容供者 WLS 与从头聚类）、Smyth EB 1× IUT "
-                "及可切换封闭运行模式，OpenKit 为临床单细胞基因组学提供了可复现的核算层以互补分层伪体差异表达分析。"
+                "及可切换封闭运行模式，OpenKit 为临床单细胞基因组学提供了可复现的核算层以互补分层逐态差异表达分析。"
             ),
         ],
     ),
@@ -469,32 +538,37 @@ SECTIONS_ZH = [
         [
             (
                 "人类队列整理、参考体系与全转录组文库 CP10K 归一化",
-                "全部 17 个公开人类单细胞数据集（9 套基准体系 / 10 套测序队列、1,279,832 质控细胞、340 名去重供者；表 1；40 行输入 SHA256 清单见附表 S45）均保留原始整数 UMI 矩阵"
-                "[23, 36–39, 47–49, 57–64]，按全转录组总文库 L_i = Σ_{all g'} C_{i,g'} 计算全库 CP10K 与 ln(1 + CP10K) [65] 后筛选共享前 3,000 表达基因。"
+                "全部 17 个公开人类单细胞数据集（9 套基准体系 / 10 套测序队列、1,279,832 质控细胞、340 名去重供者；表 1；输入 SHA256 清单见附表 S45）均保留原始整数 UMI 矩阵 "
+                "[@Hao2021, LueckenBMMC2021, Arunachalam2020, Wilk2020, Ledergor2018, Liu2021, Binvignat2024, Blum2024, Stephenson2021, Gan2021, Cherif2022, Tu2022, Han2022, Ling2022, Swahn2024, ZhangY2021]："
+                "含 7 队列多区室脊柱 IVDD 发现图谱（253,686 细胞：183,344 NP、33,366 AF、36,976 CEP）、外部尸体 NP GSE230809 与手术 NP GSE153066。按全转录组总文库 L_i = Σ_{all g'} C_{i,g'} "
+                "计算全库 CP10K 与 ln(1 + CP10K) [@AhlmannEltze2023] 后筛选共享前 3,000 表达基因。"
             ),
             (
                 "正交零 RNA 表面蛋白（ADT）参考真值定义",
-                "在四套 CITE-seq 基准中（BMMC 134-ADT、GSE155673 纯 39-ADT、GSE164378 纯 54-ADT 与盲态 E-MTAB-10026 纯 192-ADT），推理阶段零 RNA 特征参与，严格区分纯抗体确定性门控"
-                "（如 CanonicalGate）与基于多模态作者标签训练的跨中心抗体分类器（如 CrossSite，二者一致率 68.55%；补充说明 S5–S6）。"
+                "在四套 CITE-seq 基准中（BMMC 134-ADT、GSE155673 纯 39-ADT [去标记基因排除 158 个；Liu 46d 排除 150 个]、GSE164378 纯 54-ADT 与盲态 E-MTAB-10026 纯 192-ADT），"
+                "推理阶段零 RNA 特征参与，严格区分纯抗体确定性门控（如 CanonicalGate）与基于多模态作者标签训练的跨中心抗体分类器（如 CrossSite，二者一致率 68.55%；补充说明 S5–S6）。"
             ),
             (
                 "五头校准集成、球面 OOD 门控与多簇细分模式（transfer.py & pipeline.py）",
-                "严格对应 openkit_sc 代码（表 5）：筛选 1,200 共享高变基因拟合 G1–G5 五头组盲集成与跨供者温度校准，采用列标准化球面余弦距离 d_cos 与锚点重中心化阈值 τ_query 执行联合 OOD 判定。"
-                "默认 enable_ood=True 在 N_ood ≥ 100 时执行供者和谐化 [22] 多簇细分（≤ 15 PC、k_ood ≤ 4，零细胞删除）；openkit-sc v2.1.0 支持 enable_ood=False 封闭模式与 n_ood_clusters=1 单箱消融。"
+                "严格对应 openkit_sc/transfer.py:87–364 与 pipeline.py（表 5）：筛选 1,200 共享高变基因拟合 G1–G5 五头组盲集成与跨供者温度校准，采用列标准化球面余弦距离 d_cos、稳健尺度 "
+                "MAD_ref = max(1.4826 · median|d_cos − m_ref|, 10⁻³) 与锚点重中心化阈值 τ_query = max(q_ref, m_anc + z_ref · max(MAD_anc, MAD_ref)) 执行联合 OOD 判定。默认 enable_ood = True "
+                "在 N_ood ≥ 100 时执行供者和谐化 [@Harmony2019] 多簇细分（≤ 15 PC、k_ood ≤ 4，零细胞删除）；支持 enable_ood = False 封闭模式与 n_ood_clusters = 1 单箱消融。"
             ),
             (
                 "定理 1–2 精确三分解守恒、比例自适应支持、供者 WLS 与统计推断（inference.py）",
-                "状态 k 进入 S_shared 当且仅当双臂均满足细胞权 ≥ 10.0、臂均值占比 ≥ min_group_prop（默认 0.0；大队列 n_arm ≥ 20 推荐 0.005）且 ≥ min(2, n_arm) 供者各贡献 ≥ 2.0 细胞。"
-                "基于组盲锚点与公共分母 s_pool(g) = mean_d(e_d(g)) + 0.1 构建逐供者守恒矩阵，对任意满秩设计矩阵 X 与正对角供者权阵 W_don（默认 OLS W_don = I；可选 donor_weights WLS）"
-                "施加共享投影 P_{X,W} = (X^T W_don X)^+ X^T W_don，确保 β̂_total ≡ β̂_shift + β̂_within + β̂_unident 达 IEEE-754 机器精度（OLS ≤ 1.24×10⁻¹⁴，WLS ≤ 3.84×10⁻¹⁵）。"
-                "配对差值经 Smyth EB 调节 t [54] 与 Berger 双侧 1× IUT [55] 计算 p_dom 并直接输入 BH-FDR [66]，以并列安全风险–覆盖率（AURC）[67] 与零调用 FAR=N/A 规则评估。"
+                "状态 k 进入 S_shared 当且仅当双臂均满足细胞权 ≥ 10.0、臂均值占比 ≥ min_group_prop（默认 0.0；大队列 n_arm ≥ 20 / N_arm ≥ 20,000 细胞推荐 0.005）且 ≥ min(2, n_arm) 供者各贡献 ≥ 2.0 细胞。"
+                "基于组盲锚点与公共分母 s_pool(g) = mean_d(e_d(g)) + 0.1 构建逐供者守恒矩阵（定理 1），对任意满秩设计矩阵 X 与正对角供者权阵 W_don（默认 OLS W_don = I；可选 donor_weights WLS）"
+                "施加共享投影 P_{X,W} = (X^T W_don X)^+ X^T W_don（定理 2），确保 β̂_total ≡ β̂_shift + β̂_within + β̂_unident 达 IEEE-754 机器精度（OLS ≤ 1.24×10⁻¹⁴，WLS ≤ 3.84×10⁻¹⁵）。"
+                "配对差值经 Smyth EB 调节 t（先验自由度 d_0 ∈ [0.1, 100]）[@Smyth2004] 与 Berger 双侧 1× IUT [@Berger1982] 计算 p_dom 并直接输入 BH-FDR [@BH1995]，以并列安全风险–覆盖率（AURC；"
+                "inference.py:814–905）[@Geifman2017] 与零调用返回 NaN（标 N/A）规则评估，基准真值标注器位于 inference.py:757–772。"
             ),
             (
                 "已知注入压力测试、min_group_prop 扫描、从头 Leiden + WLS 审计与可复现归档",
                 "20 重复已知注入测试（附表 S56）在真实 E-MTAB-10026 协变量与比例下保留 80% 未注入基因并注入 20% 1.45× 状态内变化。附表 S57 扫描 6 种 RNA 架构跨 min_group_prop ∈ "
-                "{0.0, 0.002, 0.005, 0.01, 0.02} 在 E-MTAB-10026、Wilk 与 BMMC 的表现。附表 S58 对比供者 WLS（w_d ∈ {1, √N_d, N_d}）及组盲从头 PCA + Harmony + Leiden（res = 0.5/0.8）"
-                "配合精确度加权逐簇 log2 伪体 Smyth EB（Stouffer meta-t / Cauchy omnibus）与 OpenKit 定理 2 引擎。全部 16 方法及 RTX 5090 GPU scPoli/scANVI/scAdam [29–32, 68, 69] 采用统一输入与"
-                "刀切法 [70] 评估；代码与全部 58 张附表归档于 GitHub（https://github.com/babarose2023/openkit-sc）及 Zenodo（https://doi.org/10.5281/zenodo.24688734）。"
+                "{0.0, 0.002, 0.005, 0.01, 0.02} 在 E-MTAB-10026、三套独立回顾性大队列（Liu 46d、RA 36d、MARS-seq 66d）、Wilk 与 BMMC 的表现。附表 S58 对比供者 WLS（w_d ∈ {1, √N_d, N_d}）及组盲从头 "
+                "PCA + Harmony + Leiden（res = 0.5/0.8）配合细胞数加权逐簇 log2(CP10K+1) 伪体 Smyth EB（StratLog2EB_Meta / StratLog2EB_Omnibus）与 OpenKit 定理 2 引擎。全部 16 方法及 RTX 5090 GPU "
+                "scPoli/scANVI/scAdam [@scArches2022, scPoli2023, scANVI2021, scviTools2022, scAdam2026, SciPy2020] 采用统一输入、刀切法 [@EfronStein1981] 及跨情景双侧配对 Wilcoxon 检验评估；统一代码包与全部 58 张附表"
+                "归档于 GitHub（https://github.com/babarose2023/openkit-sc）及 Zenodo（概念 DOI：https://doi.org/10.5281/zenodo.24688733）。"
             ),
         ],
     ),
@@ -503,13 +577,13 @@ SECTIONS_ZH = [
         [
             (
                 None,
-                "附加文件 1（Additional_file_1_Supplementary_Information.pdf）：补充说明 S1–S7（含定理 1–2 及 WLS 守恒证明、五头集成与五随机种子消融、正交 ADT 门控、脊柱 IVDD 阴性边界、"
-                "盲态 E-MTAB-10026 协议披露、S_insuff 四方法与 min_group_prop 救济及从头 Leiden/WLS 审计、附表 S1–S58 指南）及附图 S1–S6。"
+                "附加文件 1（Additional_file_1_Supplementary_Information.pdf）：补充说明 S1–S7（含定理 1–2 及 WLS 守恒证明与合并锚点交互项代数、五头集成与五随机种子消融、正交 ADT 门控、"
+                "脊柱 IVDD 阴性边界及多区室/内皮特异标志审计、盲态 E-MTAB-10026 协议披露、S_insuff 四方法与 min_group_prop 救济及从头 Leiden/WLS 审计、附表 S1–S58 指南）及附图 S1–S6。"
             ),
             (
                 None,
                 "附加文件 2（Additional_file_2_Supplementary_Tables_S1_to_S58.xlsx）：无截断完整 Excel 工作簿，含 README_Index 与全部 58 张完整审计附表（S1–S58，含附表 S57 min_group_prop "
-                "端到端 RNA 救济与附表 S58 供者 WLS 及从头 Harmony + Leiden 分层伪体对比）。"
+                "端到端 RNA 救济与独立大队列特异性验证，及附表 S58 供者 WLS 与从头 Harmony + Leiden StratLog2EB 对比）。"
             ),
         ],
     ),
@@ -520,9 +594,9 @@ SECTIONS_ZH = [
             ("发表同意", "不适用。本稿件不包含任何可识别个人身份的信息。"),
             (
                 "数据与代码可用性",
-                "全部 17 个公开人类单细胞数据集均可通过 GEO、ArrayExpress/BioStudies 及 CZ CELLxGENE 公开获取（完整登录号与 SHA256 清单见附表 S45）。openkit-sc 软件包"
-                "（MIT 协议；v2.0.0 冻结核心永久归档于 Zenodo，向后兼容 v2.1.0 托管于 GitHub）、全部 58 张审计附表、实测 BMMC 与充分统计量数据包、预锁定协议及独立 /tmp 验证脚本"
-                "均公开归档于 https://github.com/babarose2023/openkit-sc 与 https://doi.org/10.5281/zenodo.24688734（概念 DOI：https://doi.org/10.5281/zenodo.24688733）。"
+                "全部 17 个公开人类单细胞数据集均可通过 GEO、ArrayExpress/BioStudies 及 CZ CELLxGENE 公开获取（完整登录号与 SHA256 清单见附表 S45）。统一 openkit-sc 软件包"
+                "（MIT 协议，核心组合 SHA256 = 72ee18e4...）、全部 58 张审计附表、实测 BMMC 与充分统计量数据包、预锁定协议及独立验证脚本均公开归档于 "
+                "https://github.com/babarose2023/openkit-sc 及 Zenodo（概念 DOI：https://doi.org/10.5281/zenodo.24688733）。"
             ),
             ("利益冲突", "作者声明不存在任何利益冲突。"),
             ("经费资助", "本研究无外部科研经费资助。"),
@@ -532,50 +606,54 @@ SECTIONS_ZH = [
     ),
 ]
 
-FIGURE_LEGENDS_ZH = [
+_RAW_FIGURE_LEGENDS_ZH = [
     (
         "图 1. OpenKit 架构、S_insuff 隔离机制、三分解实证收益与同模型 2×2 消融。",
         "（A）四阶段 openkit-sc 流程（完整参数见表 5）：参考与查询输入、五头球面 OOD 门控、组盲供者和谐化多簇 OOD 细分与双臂支持划分（S_shared 对 S_insuff），以及协变量校正定理 2 三分解守恒（≤ 1.24×10⁻¹⁴）与 1× IUT 主导检验。"
         "（B）病例独有新发态 S3* 概念示意：强制两分解造成信号泄露，OpenKit 将其隔离于 β̂_unident 并干净弃权。"
-        "（C）BMMC CaseOnly_EmergentState 配对两分解对三分解不可辨识误归因（5/7 架构下降，OpenKit 减半；附表 S1、S55）。"
+        "（C）BMMC CaseOnly_EmergentState（4 项缺失组合）配对两分解对三分解不可辨识误归因（5/7 架构下降，OpenKit 减半；附表 S1、S55）。"
         "（D）单线程锁定 BMMC 16 缺失同模型 2×2 消融（单箱 24.6% → 多簇 0.31%；附表 S43）。"
         "（E）Wilk Seq-Well 五随机种子锚点重中心化轨迹（距离 OOD 23.1%→1.8%，单箱 7.5%→4.9%，多簇 1.3%→2.9%；附表 S44）。"
     ),
     (
-        "图 2. 人类骨髓（BMMC）跨外折谱系缺失、开放集路由与完整参考对比。",
+        "图 2. 人类骨髓（BMMC）跨外折谱系缺失、开放集路由与匹配参考对比。",
         "（A）Fold A 未见供者（n = 4,515）在髓系与 B 谱系缺失下的 UMAP 与实时 OpenKit OOD 标注。"
-        "（B）行归一化混淆矩阵：缺失 B*（79%）与 Myeloid*（67%）路由至 OOD 亚簇，Erythroid/HSPC/NK 保持 85%–93% 对角保真度。"
+        "（B）行归一化混淆矩阵（< 4% 单元省略）：缺失 B*（79%）与 Myeloid*（67%，28% HSPC 溢出）路由至 OOD 亚簇，Erythroid/HSPC/NK 保持 85%–93% 对角保真度，转录趋同的初始 CD4/CD8 T（42%–43%）分流至 OOD_2。"
         "（C）跨外折 16 缺失情景 10 种参考锚定方法 FAR@10% 对比（OpenKit Fold A 1.5% 对比 SingleR 29.6%；附表 S4–S5）。"
         "（D）10%–50% 覆盖风险–覆盖率曲线。"
-        "（E）完整参考（10 组合，零缺失）同尺度对比（SingleR 4.4%、scANVI OpenOOD 5.4% 略低于 OpenKit 7.5%，与面板 C 形成鲜明对照）。"
+        "（E）匹配 7 谱系参考（10 组合，零缺失）同尺度对比（SingleR 4.4%、scANVI OpenOOD 5.4% 略低于 OpenKit 7.5%，与面板 C 形成鲜明对照）。"
     ),
     (
         "图 3. 跨平台 OOD 门控对比、五项跨平台迁移审计、特异性富集与配对刀切法森林图。",
         "（A）Wilk Seq-Well 共享 UMAP 2×2 对比（RefPCA-Uncal 距离门控 73.5% 对 OpenKit 1.65%）。"
         "（B）五项跨平台迁移双指标（距离门控与联合 OOD）审计（附表 S6）。"
-        "（C）Wilk 各谱系 OpenKit OOD 富集（全部 4 种未建模谱系居前四；附表 S7）。"
+        "（C）Wilk 各谱系 OpenKit OOD 富集（全部 4 种未建模谱系居前四，召回 21.2%–62.4%；附表 S7）。"
         "（D）Wilk（n = 13）与 GSE155673（n = 12）留一供者 ΔFAR 10%/20% 覆盖森林图（完整区间见表 2）。"
     ),
     (
         "图 4. 外部队列刀切法审计、正交 39-ADT 基准与 Liu 46 供者 COVID-19 归因。",
-        "（A）三项回顾性外部队列（对称每块重跑）、纯 39-ADT 缺失及盲态 E-MTAB-10026（CanonicalGate 与 CrossSite；附图 S5–S6、附表 S57）配对 ΔAURC 95% CI 森林图。"
+        "（A）三项回顾性外部队列（对称每块重跑）、纯 39-ADT 缺失及盲态 E-MTAB-10026（CanonicalGate 与 CrossSite，含 scAdam OpenOOD 与 scAdam 1-Bin；附图 S5–S6、附表 S57）配对 ΔAURC 95% CI 森林图。"
         "（B）GSE155673 纯 39-ADT 去标记基因基准（缺失情景 OpenKit 16.6% 对比无 CD41/CD235a 粗 8 门自然真值）。"
-        "（C）Liu 46d 名义 BH FDR ≤ 0.05 经验 FAR 对召回帕累托前沿。"
-        "（D）Liu 46d 归因象限图：确认 785 状态内基因，拦阻 226/328 PB 假阳性并 100% 排除 8/8 纯组成基因。"
+        "（C）Liu 46d 名义 BH FDR ≤ 0.05 经验 FAR 对召回帕累托前沿（全部 15 方法含 GPU scPoli）。"
+        "（D）Liu 46d 归因象限图：确认 785 状态内基因，拦阻 226/328 PB 假阳性并 100% 排除 8/8 组成主导基因。"
     ),
     (
         "图 5. 九队列人类椎间盘退变临床压力测试（374,508 细胞，54 名供者）。",
-        "（A）七手术发现队列髓核 UMAP（253,686 细胞，8 态）。"
-        "（B）原始 PECAM1⁺ UMI 检出（尸体 GSE230809 0.03% 对手术 4.23%/5.23%）与封闭/开放内皮比例对比（88.1% → 8.2% → 1.15%；附表 S35）。"
+        "（A）七队列多区室人类椎间盘发现图谱 UMAP（253,686 细胞：183,344 NP、33,366 AF、36,976 CEP，8 态）。"
+        "（B）两段式内皮审计（附表 S35）：上，原始 PECAM1⁺ 检出（尸体 GSE230809 0.03% 对多区室发现 4.23% 与手术 GSE153066 5.23%；附表 S35 证实 GSE153066 中 60.3% PECAM1⁺ 为 PTPRC⁺ 白细胞，真实内皮特异标志仅 0.22%–0.28%）；下，虚线分隔 GSE230809 11 供者等权均值未中心化封闭迁移（88.1%）与细胞级 OpenKit 封闭（8.2% / 0.52%）及开放模式（1.15% / 0.43%）。"
         "（C）预锁定 GSE230809 阴性复制边界（ΔR 95% CI 跨零低于 +0.10；附表 S31）。"
         "（D）GSE230809 供者 10 年零重叠年龄断层与 ~Deg + Age 混杂不稳定性（804 → 449，0 FDR ≤ 0.05；附表 S36）。"
-        "（E）GSE153066（~Deg + Age + Sex）前 6 个探索性蛋白编码候选基因（名义 p_dom = 0.015–0.020，全基因组 BH FDR = 1.00）。"
+        "（E）GSE153066（~Deg + Age + Sex）顶部名义基因的定理 2 协变量守恒示意（全基因组 BH FDR = 1.00，均不显著）。"
     ),
     (
         "图 6. 稀疏配对对照、九情景帕累托前沿、纯 CPU 扩展性与部署工作流。",
         "（A）跨化学配对疫苗对照（GSE164378 5' 54-ADT，85 真阳性）：顶部状态栏区隔零调用弃权方法（0 调用，FAR N/A）与下方 0% 基线，虚线示 71.7% 强取下界，PB 触发 44 调用（63.6% FAR；附表 S24）。"
         "（B）九情景平均 FAR@10% 对平均 AURC 帕累托前沿（表 3；附图 S1A、S2）。"
         "（C）拟合后纯 CPU 线性 O(N) 扩展（80k 细胞 4.69 s）与一次性参考拟合插图（表 4；附表 S41–S42）。"
-        "（D）openkit_decompose_anndata 实用流程：高覆盖 >92% 选封闭模式（enable_ood=False），缺失/跨平台用开放模式（enable_ood=True），大队列（n_arm ≥ 20）启用 min_group_prop = 0.005。"
+        "（D）openkit_decompose_anndata 实用流程：高覆盖 >92% 选封闭模式（enable_ood = False），缺失/跨平台用开放模式（enable_ood = True），大队列（n_arm ≥ 20）启用 min_group_prop = 0.005。"
     ),
 ]
+
+SECTIONS_ZH = resolve_sections(_RAW_SECTIONS_ZH, CITATION_ORDER)
+TABLES_ZH = resolve_tables(_RAW_TABLES_ZH, CITATION_ORDER)
+FIGURE_LEGENDS_ZH = resolve_legends(_RAW_FIGURE_LEGENDS_ZH, CITATION_ORDER)
