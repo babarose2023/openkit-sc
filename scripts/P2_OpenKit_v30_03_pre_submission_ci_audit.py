@@ -57,17 +57,20 @@ def audit_all() -> int:
     fail_collect(errors, "disable-anchor-recenter" in cli_txt, "cli.py missing --disable-anchor-recenter")
     fail_collect(errors, "v2.0" not in cli_txt, "cli.py still contains stale v2.0 string")
 
-    # 2. English Markdown Abstract & Hygiene (P1-07, P1-09, P1-10, P1-17)
+    # 2. English Markdown Abstract (STRICT Genome Biology Method rule: unstructured single paragraph <= 100 words!)
     md_en = (SUB / "Manuscript_OpenKit_v26_English.md").read_text(encoding="utf-8")
     abs_m = re.search(r"## Abstract\s+(.*?)\s+\*\*Keywords:", md_en, flags=re.S)
     fail_collect(errors, abs_m is not None, "Could not locate Abstract in EN markdown")
     if abs_m:
-        abs_body = abs_m.group(1)
-        abs_words = len(re.findall(r"\S+", abs_body))
-        for sec in ("Background", "Results", "Conclusions"):
-            fail_collect(errors, sec in abs_body, f"Structured Abstract missing '{sec}' heading (Genome Biology requirement)")
-        fail_collect(errors, 120 <= abs_words <= 350, f"Abstract word count {abs_words} outside [120, 350] GB Method range")
-        print(f"  [OK] Structured Abstract verified: {abs_words} words (Background / Results / Conclusions)")
+        abs_body = abs_m.group(1).strip()
+        abs_ws = len(abs_body.split())
+        abs_hy = len(re.findall(r"[A-Za-z0-9]+(?:[.,%'][A-Za-z0-9]+)*", abs_body))
+        fail_collect(errors, "\n" not in abs_body, "Genome Biology Method Abstract must be a SINGLE unstructured paragraph")
+        for forbidden_h in ("Background:", "Results:", "Conclusions:"):
+            fail_collect(errors, forbidden_h not in abs_body, f"Genome Biology Method Abstract must be unstructured (found '{forbidden_h}')")
+        fail_collect(errors, not re.search(r"\[\d+\]", abs_body), "Genome Biology Method Abstract must not cite references")
+        fail_collect(errors, 50 <= abs_ws <= 100 and abs_hy <= 100, f"Method Abstract word count ws={abs_ws}/hy={abs_hy} exceeds 100-word limit")
+        print(f"  [OK] Official Genome Biology Method Unstructured Abstract verified: {abs_ws} words (hyphen-split {abs_hy} <= 100)")
 
     low_en = md_en.lower()
     for bad, note in [
@@ -83,8 +86,17 @@ def audit_all() -> int:
     ]:
         fail_collect(errors, bad not in low_en, f"EN MD violation: {note}")
 
-    # 3. DOCX Table 3 strict column-optimum-only bolding & zero raw Unicode superscript minus (P1-06, P1-16)
+    # 3. Official GB Submission DOCX checks (0 embedded images, 2.0 double spacing, 25.4mm margins, Page-1 superscripts, strict Table 3 bolding)
+    import docx as _docx
     docx_en = PORTAL / "Manuscript_OpenKit.docx"
+    d_sub = _docx.Document(str(docx_en))
+    fail_collect(errors, len(d_sub.inline_shapes) == 0, f"Official submission DOCX must have 0 embedded figures (found {len(d_sub.inline_shapes)}); upload Figure_1..6.pdf separately")
+    sec0 = d_sub.sections[0]
+    fail_collect(errors, abs(sec0.left_margin.mm - 25.4) < 0.5 and abs(sec0.right_margin.mm - 25.4) < 0.5, f"Official submission DOCX margins ({sec0.left_margin.mm:.1f}mm) != 25.4mm (1 inch)")
+    dbl_cnt = sum(1 for p in d_sub.paragraphs if isinstance(p.paragraph_format.line_spacing, (int, float)) and abs(p.paragraph_format.line_spacing - 2.0) < 0.05)
+    fail_collect(errors, dbl_cnt >= 30, f"Official submission DOCX missing 2.0 double-spaced body paragraphs (found {dbl_cnt})")
+    print(f"  [OK] Official GB Submission DOCX layout verified: 0 embedded images, 25.4mm margins, {dbl_cnt} double-spaced (2.0) paragraphs")
+
     with zipfile.ZipFile(docx_en) as z:
         xml_bytes = z.read("word/document.xml")
     xml_str = xml_bytes.decode("utf-8", errors="replace")

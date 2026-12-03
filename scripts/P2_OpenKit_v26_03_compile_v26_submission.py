@@ -448,12 +448,16 @@ def _audit_manuscript_integrity(blob: str, label: str, n_sheets: int):
 
 
 def build_english_markdown(n_sheets: int) -> tuple[Path, int]:
-    abs_words = re.findall(r"\S+", ABSTRACT_EN)
-    abs_hyphen_words = re.findall(r"[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)?", ABSTRACT_EN)
-    assert len(abs_words) <= 350, f"Genome Biology Method Structured Abstract has {len(abs_words)} words (> 350 limit)!"
-    for req_h in ("Background:", "Results:", "Conclusions:"):
-        assert req_h in ABSTRACT_EN, f"Genome Biology Method Abstract missing required heading '{req_h}'!"
-    print(f"  [ABSTRACT AUDIT OK] Genome Biology Method Structured Abstract = {len(abs_words)} words (<= 350; Background/Results/Conclusions present)")
+    abs_words = ABSTRACT_EN.split()
+    abs_hyphen_words = re.findall(r"[A-Za-z0-9]+(?:[.,%'][A-Za-z0-9]+)*", ABSTRACT_EN)
+    assert "\n" not in ABSTRACT_EN.strip(), "Genome Biology Method Abstract must be a SINGLE unstructured paragraph!"
+    for bad_h in ("Background:", "Results:", "Conclusions:"):
+        assert bad_h not in ABSTRACT_EN, f"Genome Biology Method Abstract must be unstructured (remove '{bad_h}')!"
+    assert not re.search(r"\[\d+\]", ABSTRACT_EN), "Genome Biology Method Abstract must not contain citations!"
+    assert len(abs_words) <= 100 and len(abs_hyphen_words) <= 100, (
+        f"Genome Biology Method Abstract exceeds 100-word limit: ws={len(abs_words)}, hyphen={len(abs_hyphen_words)}!"
+    )
+    print(f"  [ABSTRACT AUDIT OK] Genome Biology Method Unstructured Abstract = {len(abs_words)} words (hyphen-split {len(abs_hyphen_words)} <= 100)")
 
     lines = [
         f"# {META_EN['title']}",
@@ -622,7 +626,7 @@ def build_styled_docx_and_pdf(lang: str) -> tuple[Path, Path, int]:
     sections = SECTIONS_ZH if is_zh else SECTIONS_EN
     tables = TABLES_ZH if is_zh else TABLES_EN
     fig_legends = FIGURE_LEGENDS_ZH if is_zh else FIGURE_LEGENDS_EN
-    stem = "Manuscript_OpenKit_v26_Chinese_Translation" if is_zh else "Manuscript_OpenKit_v26_English"
+    stem = "Manuscript_OpenKit_v26_Chinese_Translation" if is_zh else "Manuscript_OpenKit_v26_English_Preview"
     out_docx = OUT / f"{stem}.docx"
     out_pdf = OUT / f"{stem}.pdf"
 
@@ -978,8 +982,371 @@ def build_styled_docx_and_pdf(lang: str) -> tuple[Path, Path, int]:
     doc_pdf.close()
 
     assert fig_counter == 6, f"[{lang}] Expected 6 embedded main figures, found {fig_counter}!"
-    print(f"  [{lang.upper()} DOCX+PDF] {out_pdf.name} ({n_pages} pages, NATIVE continuous line nums, 0 raw braces)")
+    print(f"  [{'ZH' if is_zh else 'EN PREVIEW'} DOCX+PDF] {out_pdf.name} ({n_pages} pages, NATIVE continuous line nums, 0 raw braces)")
     print(f"    1:1 Figures & <=225mm Print-Box Audit: {' | '.join(fig_audit)}")
+    return out_docx, out_pdf, n_pages
+
+
+def build_official_gb_submission_docx() -> tuple[Path, Path, int]:
+    """
+    Build the STRICT official *Genome Biology* (BMC / Springer Nature) Method submission DOCX + PDF:
+      - Plain white Title Page (Page 1; NO colored masthead banner, NO shaded boxes, NO Page-1 running header)
+      - Author names with superscript affiliation indices + full institutional affiliations + all author emails + *Correspondence
+      - Page 2: Unstructured single-paragraph Abstract (<= 100 words, double-spaced) + Keywords (8)
+      - Page 3+: Double-spaced (2.0), 12 pt Liberation Serif, 25.4 mm (1-inch) A4 margins, continuous line numbers, page numbers
+      - Exact BMC Method section order: Background -> Results -> Discussion -> Conclusions -> Methods ->
+        Declarations -> References -> Figure legends (NO embedded images; Figure_1..6.pdf uploaded separately) ->
+        Tables (clean black academic booktabs, strict column-min-only bolding on Table 3) -> Additional files
+    """
+    meta = META_EN
+    out_docx = OUT / "Manuscript_OpenKit_Official_Submission.docx"
+    out_pdf = OUT / "Manuscript_OpenKit_Official_Submission.pdf"
+    body_latin, body_cjk = "Liberation Serif", "Noto Serif CJK SC"
+    blk = (0, 0, 0)
+
+    d = docx.Document()
+    cp = d.core_properties
+    cp.title = meta["title"]
+    cp.author = "Jiang Zhang, Zihan Dong, Ming Li"
+    cp.subject = "Genome Biology Method Submission — OpenKit (openkit-sc)"
+    cp.comments = ""
+    cp.created = datetime(2026, 12, 3, 9, 0, 0)
+    cp.modified = datetime(2026, 12, 3, 9, 0, 0)
+    normal = d.styles["Normal"]
+    normal.font.name = body_latin
+    normal.font.size = Pt(12.0)
+
+    sec = d.sections[0]
+    sec.page_width = Mm(210)
+    sec.page_height = Mm(297)
+    sec.left_margin = Mm(25.4)
+    sec.right_margin = Mm(25.4)
+    sec.top_margin = Mm(25.4)
+    sec.bottom_margin = Mm(25.4)
+    sec.header_distance = Mm(12.7)
+    sec.footer_distance = Mm(12.7)
+    sec.different_first_page_header_footer = True
+    sec._sectPr.append(parse_xml(f'<w:lnNumType {nsdecls("w")} w:countBy="1" w:distance="240" w:restart="continuous"/>'))
+
+    hp = sec.header.paragraphs[0]
+    hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    _suppress_line_numbers(hp)
+    _set_run_font(hp.add_run(meta["running_title"]), body_latin, body_cjk, 9.5, italic=True, color_rgb=(80, 80, 80))
+
+    for ftr in [sec.first_page_footer, sec.footer]:
+        fp = ftr.paragraphs[0]
+        fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        _suppress_line_numbers(fp)
+        _set_run_font(fp.add_run("Page "), body_latin, body_cjk, 10.0, color_rgb=(60, 60, 60))
+        r_pg = fp.add_run()
+        _set_run_font(r_pg, body_latin, body_cjk, 10.0, color_rgb=(60, 60, 60))
+        _add_page_number_field(r_pg)
+
+    # ---- PAGE 1: OFFICIAL PLAIN WHITE TITLE PAGE ----
+    p_at = d.add_paragraph()
+    p_at.paragraph_format.space_before = Pt(0)
+    p_at.paragraph_format.space_after = Pt(12)
+    _suppress_line_numbers(p_at)
+    _set_run_font(p_at.add_run("Article Type: Method"), body_latin, body_cjk, 11.0, bold=True, color_rgb=blk)
+
+    p_ti = d.add_paragraph()
+    p_ti.paragraph_format.space_before = Pt(6)
+    p_ti.paragraph_format.space_after = Pt(14)
+    p_ti.paragraph_format.line_spacing = 1.5
+    _suppress_line_numbers(p_ti)
+    _set_run_font(p_ti.add_run(meta["title"]), body_latin, body_cjk, 14.0, bold=True, color_rgb=blk)
+
+    p_au = d.add_paragraph()
+    p_au.paragraph_format.space_before = Pt(4)
+    p_au.paragraph_format.space_after = Pt(12)
+    p_au.paragraph_format.line_spacing = 1.5
+    _suppress_line_numbers(p_au)
+    pat_au = re.compile(r"(?<=[A-Za-z])([0-9]+(?:,[0-9]+)*\*?)")
+    pos = 0
+    for m in pat_au.finditer(meta["authors"]):
+        if m.start() > pos:
+            _set_run_font(p_au.add_run(meta["authors"][pos:m.start()]), body_latin, body_cjk, 12.0, color_rgb=blk)
+        _set_run_font(p_au.add_run(m.group(1)), body_latin, body_cjk, 12.0, color_rgb=blk, sup=True)
+        pos = m.end()
+    if pos < len(meta["authors"]):
+        _set_run_font(p_au.add_run(meta["authors"][pos:]), body_latin, body_cjk, 12.0, color_rgb=blk)
+
+    aff_lines = [
+        ("1", " Department of Orthopedics, Huashan Hospital, Fudan University, Shanghai, China"),
+        ("2", " Shenzhen University Medical School, Shenzhen, China"),
+    ]
+    for sup_tok, aff_txt in aff_lines:
+        pa = d.add_paragraph()
+        pa.paragraph_format.space_before = Pt(0)
+        pa.paragraph_format.space_after = Pt(4)
+        pa.paragraph_format.line_spacing = 1.5
+        _suppress_line_numbers(pa)
+        _set_run_font(pa.add_run(sup_tok), body_latin, body_cjk, 11.0, color_rgb=blk, sup=True)
+        _set_run_font(pa.add_run(aff_txt), body_latin, body_cjk, 11.0, color_rgb=blk)
+
+    p_cor = d.add_paragraph()
+    p_cor.paragraph_format.space_before = Pt(10)
+    p_cor.paragraph_format.space_after = Pt(6)
+    p_cor.paragraph_format.line_spacing = 1.5
+    _suppress_line_numbers(p_cor)
+    _set_run_font(p_cor.add_run("*"), body_latin, body_cjk, 11.0, bold=True, color_rgb=blk, sup=True)
+    _set_run_font(p_cor.add_run("Correspondence: "), body_latin, body_cjk, 11.0, bold=True, color_rgb=blk)
+    _set_run_font(p_cor.add_run("Jiang Zhang (2022221216@email.szu.edu.cn)"), body_latin, body_cjk, 11.0, color_rgb=blk)
+
+    p_em = d.add_paragraph()
+    p_em.paragraph_format.space_before = Pt(0)
+    p_em.paragraph_format.space_after = Pt(10)
+    p_em.paragraph_format.line_spacing = 1.5
+    _suppress_line_numbers(p_em)
+    _set_run_font(p_em.add_run("Author email addresses: "), body_latin, body_cjk, 11.0, bold=True, color_rgb=blk)
+    _set_run_font(
+        p_em.add_run("Jiang Zhang: 2022221216@email.szu.edu.cn; Zihan Dong: 18594277504@163.com; Ming Li: lingmingwry@163.com"),
+        body_latin, body_cjk, 11.0, color_rgb=blk,
+    )
+
+    p_rt = d.add_paragraph()
+    p_rt.paragraph_format.space_before = Pt(4)
+    p_rt.paragraph_format.space_after = Pt(0)
+    p_rt.paragraph_format.line_spacing = 1.5
+    _suppress_line_numbers(p_rt)
+    _set_run_font(p_rt.add_run("Running title: "), body_latin, body_cjk, 11.0, bold=True, color_rgb=blk)
+    _set_run_font(p_rt.add_run(meta["running_title"]), body_latin, body_cjk, 11.0, color_rgb=blk)
+
+    # ---- PAGE 2: PLAIN UNSTRUCTURED ABSTRACT (<= 100 WORDS) + KEYWORDS ----
+    p_ah = d.add_paragraph()
+    p_ah.paragraph_format.page_break_before = True
+    p_ah.paragraph_format.space_before = Pt(0)
+    p_ah.paragraph_format.space_after = Pt(6)
+    p_ah.paragraph_format.keep_with_next = True
+    _set_run_font(p_ah.add_run("Abstract"), body_latin, body_cjk, 13.0, bold=True, color_rgb=blk)
+
+    p_ab = d.add_paragraph()
+    p_ab.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p_ab.paragraph_format.space_before = Pt(0)
+    p_ab.paragraph_format.space_after = Pt(12)
+    p_ab.paragraph_format.line_spacing = 2.0
+    _add_math_text(p_ab, ABSTRACT_EN, body_latin, body_cjk, 12.0, color_rgb=blk)
+
+    p_kw = d.add_paragraph()
+    p_kw.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p_kw.paragraph_format.space_before = Pt(4)
+    p_kw.paragraph_format.space_after = Pt(0)
+    p_kw.paragraph_format.line_spacing = 2.0
+    _set_run_font(p_kw.add_run("Keywords: "), body_latin, body_cjk, 12.0, bold=True, color_rgb=blk)
+    _set_run_font(p_kw.add_run("; ".join(meta["keywords"]) + "."), body_latin, body_cjk, 12.0, color_rgb=blk)
+
+    # ---- PAGE 3+: DOUBLE-SPACED MAIN TEXT (BMC SECTION ORDER; ZERO EMBEDDED FIGURES) ----
+    add_files_blocks = None
+    first_main_sec = True
+    for sec_title, blocks in SECTIONS_EN:
+        if sec_title == "Additional files":
+            add_files_blocks = blocks
+            continue
+        p1 = d.add_paragraph()
+        if first_main_sec:
+            p1.paragraph_format.page_break_before = True
+            first_main_sec = False
+        p1.paragraph_format.space_before = Pt(14)
+        p1.paragraph_format.space_after = Pt(6)
+        p1.paragraph_format.line_spacing = 1.5
+        p1.paragraph_format.keep_with_next = True
+        _set_run_font(p1.add_run(sec_title), body_latin, body_cjk, 13.0, bold=True, color_rgb=blk)
+        for sub_t, para in blocks:
+            if sub_t:
+                p2 = d.add_paragraph()
+                p2.paragraph_format.space_before = Pt(10)
+                p2.paragraph_format.space_after = Pt(4)
+                p2.paragraph_format.line_spacing = 1.5
+                p2.paragraph_format.keep_with_next = True
+                _add_math_text(p2, sub_t, body_latin, body_cjk, 12.0, bold=True, color_rgb=blk)
+            pb = d.add_paragraph()
+            pb.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            pb.paragraph_format.space_before = Pt(0)
+            pb.paragraph_format.space_after = Pt(6)
+            pb.paragraph_format.line_spacing = 2.0
+            _add_math_text(pb, para, body_latin, body_cjk, 12.0, color_rgb=blk)
+
+    # ---- REFERENCES ----
+    prh = d.add_paragraph()
+    prh.paragraph_format.page_break_before = True
+    prh.paragraph_format.space_before = Pt(0)
+    prh.paragraph_format.space_after = Pt(8)
+    prh.paragraph_format.keep_with_next = True
+    _set_run_font(prh.add_run("References"), body_latin, body_cjk, 13.0, bold=True, color_rgb=blk)
+    for ref in REFERENCES_EN:
+        pr = d.add_paragraph()
+        pr.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        pr.paragraph_format.left_indent = Mm(7.0)
+        pr.paragraph_format.first_line_indent = Mm(-7.0)
+        pr.paragraph_format.space_before = Pt(0)
+        pr.paragraph_format.space_after = Pt(4)
+        pr.paragraph_format.line_spacing = 1.5
+        _set_run_font(pr.add_run(ref), body_latin, body_cjk, 10.5, color_rgb=blk)
+
+    # ---- FIGURE LEGENDS (FIGURES SUPPLIED SEPARATELY AS Figure_1.pdf .. Figure_6.pdf) ----
+    pfl = d.add_paragraph()
+    pfl.paragraph_format.page_break_before = True
+    pfl.paragraph_format.space_before = Pt(0)
+    pfl.paragraph_format.space_after = Pt(8)
+    pfl.paragraph_format.keep_with_next = True
+    _set_run_font(pfl.add_run("Figure legends"), body_latin, body_cjk, 13.0, bold=True, color_rgb=blk)
+    for ft, fb in FIGURE_LEGENDS_EN:
+        pl = d.add_paragraph()
+        pl.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        pl.paragraph_format.space_before = Pt(4)
+        pl.paragraph_format.space_after = Pt(10)
+        pl.paragraph_format.line_spacing = 2.0
+        _add_math_text(pl, ft + " ", body_latin, body_cjk, 11.5, bold=True, color_rgb=blk)
+        _add_math_text(pl, fb, body_latin, body_cjk, 11.5, color_rgb=blk)
+
+    # ---- TABLES (PLAIN BLACK BOOKTABS, STRICT COLUMN-OPTIMUM BOLDING ON TABLE 3) ----
+    pth = d.add_paragraph()
+    pth.paragraph_format.page_break_before = True
+    pth.paragraph_format.space_before = Pt(0)
+    pth.paragraph_format.space_after = Pt(8)
+    pth.paragraph_format.keep_with_next = True
+    _set_run_font(pth.add_run("Tables"), body_latin, body_cjk, 13.0, bold=True, color_rgb=blk)
+
+    def _set_plain_booktabs(tbl):
+        tbl._tbl.tblPr.append(parse_xml(
+            f'<w:tblBorders {nsdecls("w")}>'
+            '<w:top w:val="single" w:sz="10" w:space="0" w:color="000000"/>'
+            '<w:bottom w:val="single" w:sz="10" w:space="0" w:color="000000"/>'
+            '<w:left w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>'
+            '</w:tblBorders>'
+        ))
+        for ri, row in enumerate(tbl.rows):
+            trPr = row._tr.get_or_add_trPr()
+            trPr.append(OxmlElement("w:cantSplit"))
+            if ri == 0:
+                trPr.append(OxmlElement("w:tblHeader"))
+                for cell in row.cells:
+                    cell._tc.get_or_add_tcPr().append(
+                        parse_xml(f'<w:tcBorders {nsdecls("w")}><w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/></w:tcBorders>')
+                    )
+
+    sub_t_widths = {
+        "Table_1": [29, 22, 19, 14, 11, 36, 28],
+        "Table_2": [33, 21, 28, 28, 34, 15],
+        "Table_3": [22, 18, 13, 13, 12, 13, 13, 13, 15, 13, 14],
+        "Table_4": [34, 34, 39, 52],
+        "Table_5": [26, 22, 59, 52],
+    }
+    sub_fsz = {"Table_1": 8.0, "Table_2": 7.6, "Table_3": 7.0, "Table_4": 8.5, "Table_5": 8.5}
+    for t_idx, tkey in enumerate(["Table_1", "Table_2", "Table_3", "Table_4", "Table_5"]):
+        td = TABLES_EN[tkey]
+        pc = d.add_paragraph()
+        if t_idx > 0:
+            pc.paragraph_format.page_break_before = True
+        pc.paragraph_format.space_before = Pt(4)
+        pc.paragraph_format.space_after = Pt(6)
+        pc.paragraph_format.line_spacing = 1.5
+        pc.paragraph_format.keep_with_next = True
+        _add_math_text(pc, td["title"], body_latin, body_cjk, 10.5, bold=True, color_rgb=blk)
+
+        t = d.add_table(rows=1 + len(td["rows"]), cols=len(td["headers"]))
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
+        widths_mm = sub_t_widths[tkey]
+        fsz = sub_fsz[tkey]
+        for ci, h in enumerate(td["headers"]):
+            cell = t.cell(0, ci)
+            cell.width = Mm(widths_mm[ci])
+            _set_cell_margins(cell, top=40, bottom=40, left=36, right=36)
+            p = cell.paragraphs[0]
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.line_spacing = 1.15
+            _suppress_line_numbers(p)
+            _add_math_text(p, h, body_latin, body_cjk, fsz, bold=True, color_rgb=blk)
+
+        col_mins: dict[int, float] = {}
+        if tkey == "Table_3":
+            for ci in range(2, len(td["headers"])):
+                vals_num = []
+                for row in td["rows"]:
+                    s_clean = str(row[ci]).replace("%", "").replace("−", "-").strip()
+                    try:
+                        vals_num.append(float(s_clean))
+                    except ValueError:
+                        pass
+                if vals_num:
+                    col_mins[ci] = min(vals_num)
+
+        for ri, row in enumerate(td["rows"], start=1):
+            is_tot = ("Total" in row[0])
+            is_ok_row = (row[0] == "OpenKit")
+            for ci, val in enumerate(row):
+                cell = t.cell(ri, ci)
+                cell.width = Mm(widths_mm[ci])
+                _set_cell_margins(cell, top=34, bottom=34, left=36, right=36)
+                p = cell.paragraphs[0]
+                p.paragraph_format.space_before = Pt(0)
+                p.paragraph_format.space_after = Pt(0)
+                p.paragraph_format.line_spacing = 1.15
+                _suppress_line_numbers(p)
+                if tkey == "Table_3":
+                    is_best_cell = False
+                    if ci in col_mins:
+                        s_clean = str(val).replace("%", "").replace("−", "-").strip()
+                        try:
+                            is_best_cell = abs(float(s_clean) - col_mins[ci]) <= 1e-9
+                        except ValueError:
+                            is_best_cell = False
+                    cell_bold = is_best_cell or (ci == 0 and is_ok_row)
+                else:
+                    cell_bold = is_tot
+                _add_math_text(p, val, body_latin, body_cjk, fsz, bold=cell_bold, color_rgb=blk)
+        _set_plain_booktabs(t)
+
+        pfn = d.add_paragraph()
+        pfn.paragraph_format.space_before = Pt(5)
+        pfn.paragraph_format.space_after = Pt(8)
+        pfn.paragraph_format.line_spacing = 1.35
+        _add_math_text(pfn, td["footnote"], body_latin, body_cjk, 9.0, italic=True, color_rgb=blk)
+
+    # ---- ADDITIONAL FILES ----
+    if add_files_blocks:
+        paf = d.add_paragraph()
+        paf.paragraph_format.page_break_before = True
+        paf.paragraph_format.space_before = Pt(0)
+        paf.paragraph_format.space_after = Pt(8)
+        paf.paragraph_format.keep_with_next = True
+        _set_run_font(paf.add_run("Additional files"), body_latin, body_cjk, 13.0, bold=True, color_rgb=blk)
+        for sub_t, para in add_files_blocks:
+            if sub_t:
+                p2 = d.add_paragraph()
+                p2.paragraph_format.space_before = Pt(6)
+                p2.paragraph_format.space_after = Pt(3)
+                _add_math_text(p2, sub_t, body_latin, body_cjk, 12.0, bold=True, color_rgb=blk)
+            pb = d.add_paragraph()
+            pb.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            pb.paragraph_format.space_before = Pt(0)
+            pb.paragraph_format.space_after = Pt(8)
+            pb.paragraph_format.line_spacing = 2.0
+            _add_math_text(pb, para, body_latin, body_cjk, 12.0, color_rgb=blk)
+
+    d.save(str(out_docx))
+    res = subprocess.run(
+        ["libreoffice", "--headless", "--convert-to", "pdf", "--outdir", str(OUT), str(out_docx)],
+        capture_output=True, text=True, timeout=120, check=True,
+    )
+    assert out_pdf.exists(), f"LibreOffice failed to export {out_pdf}: {res.stderr}"
+
+    import pymupdf
+    doc_pdf = pymupdf.open(str(out_pdf))
+    n_pages = len(doc_pdf)
+    full_txt = "\n".join(pg.get_text() for pg in doc_pdf)
+    bad = [tok for tok in ["Σ_{", "X_{", "C_{", "W_{", "π_{", "μ_{", "p_{", "ℝ^{", "P_{", "W^{"] if tok in full_txt]
+    assert not bad, f"[Official Submission PDF] Raw LaTeX braces leaked: {bad}"
+    assert "\x00" not in full_txt, "[Official Submission PDF] Dropped \\x00 glyph!"
+    assert "¬" not in full_txt, "[Official Submission PDF] Broken LibreOffice superscript minus '¬'!"
+    assert "⁻" not in full_txt and "⁺" not in full_txt, "[Official Submission PDF] Raw Unicode superscript '⁻'/'⁺'!"
+    doc_pdf.close()
+
+    d_chk = docx.Document(str(out_docx))
+    assert len(d_chk.inline_shapes) == 0, f"Official submission DOCX must have 0 embedded images, found {len(d_chk.inline_shapes)}!"
+    print(f"  [OFFICIAL GB METHOD SUBMISSION DOCX+PDF] {out_pdf.name} ({n_pages} pages, 2.0 double-spaced, 25.4mm margins, 0 embedded figs, 0 broken glyphs)")
     return out_docx, out_pdf, n_pages
 
 
@@ -1654,6 +2021,7 @@ def main():
             old_xl.unlink()
     n_sheets = len(sheet_specs)
     build_english_markdown(n_sheets)
+    build_official_gb_submission_docx()
     build_styled_docx_and_pdf("en")
     build_chinese_markdown(n_sheets)
     build_styled_docx_and_pdf("zh")

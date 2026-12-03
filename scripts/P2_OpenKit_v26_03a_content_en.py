@@ -193,31 +193,15 @@ META_EN = {
     ],
 }
 
-# Genome Biology mandatory 3-part structured Abstract (Background / Results / Conclusions; <= 350 words)!
+# Genome Biology official Method Abstract rule: unstructured single paragraph, <= 100 words, zero citations!
 ABSTRACT_EN = (
-    "Background: Separating cell-type composition shifts from intrinsic within-state transcriptional regulation in "
-    "multi-donor single-cell RNA-seq fails when diseased cohorts harbor unmodeled lineages, cross sequencing "
-    "platforms, or contain single-arm cell states lacking bilateral donor support. Existing reference mappers "
-    "force unknown cells into modeled compartments, whereas count-based pseudobulk differential expression (DE) "
-    "tools neither conserve whole-tissue contrasts nor isolate unidentifiable single-arm states.\n"
-    "Results: We introduce OpenKit (openkit-sc), a defensive open-set three-way linear CP10K accounting framework "
-    "uniting full-library normalization, dataset-standardized spherical cosine out-of-distribution (OOD) gating, "
-    "group-blind donor-harmonized OOD subclustering (zero cells deleted), proportion-adaptive single-arm isolation "
-    "(S_insuff), and exact covariate-adjusted three-way conservation (≤ 1.24×10⁻¹⁴) with empirical Bayes 1× "
-    "intersection-union dominance testing. On a non-circular negative-binomial count benchmark against official "
-    "PyDESeq2, edgeR, limma, SingleR, and CellTypist, OpenKit holds empirical false discovery proportion to "
-    "0.00%–0.13% (0.00% trap-marker false positives) versus 34.8%–64.5% across closed-world pipelines under "
-    "omitted or single-arm lineages. Auditing 1,279,832 quality-controlled cells (340 unique donors, nine human "
-    "systems), OpenKit achieves the lowest unified single-thread nine-regime mean FAR@10% (12.48% across six "
-    "cohorts totaling 480,051 cells; mean AURC = 0.3934, #1 of 14 reference-anchored methods), ranking #1 on bone "
-    "marrow omission (0.31% vs SingleR 1.56% and CellTypist 17.23%), matched marrow reference (5.07% vs 11.00% "
-    "and 11.50%), and fine-resolution Seq-Well (2.00% vs 10.00% and 19.67%). Proportion-adaptive support (0.5%) "
-    "maintains 0.00% null FDR across 360,000 permutation tests and eliminates true-absent CD14-monocyte RNA "
-    "leakage (30.2% → 0.0%). On the >92%-covered blinded 96-donor 192-ADT cohort (214,362 cells; 32.6 s CPU), "
-    "default open-set mode ranks #9/10 at top-10% coverage (40.0%), while toggleable closed mode (35.0%; 22.5 s) "
-    "and two-stage OpenKit-to-edgeR recover 6/6 expressed monocyte interferon genes.\n"
-    "Conclusions: OpenKit provides a fast, reproducible defensive accounting layer for incomplete, cross-platform "
-    "clinical cohorts that complements stratified count-based per-cell-type DE pipelines."
+    "Separating cell composition shifts from intrinsic transcriptional regulation in multi-donor single-cell RNA "
+    "sequencing fails under unmodeled lineages, platform shifts, or single-arm states. We present OpenKit, an "
+    "open-set three-way accounting framework uniting spherical out-of-distribution subclustering, proportion-adaptive "
+    "single-arm isolation, exact covariate conservation, and empirical Bayes testing. Across negative-binomial "
+    "benchmarks and 1,279,832 human cells (340 donors), OpenKit cuts false discovery to 0.00%–0.13% versus "
+    "34.8%–64.5% for closed pipelines, ranks first across nine regimes (12.48% false attribution; 480,051 cells), "
+    "keeps 0.00% null error, and pairs closed mode with edgeR for high-coverage cohorts."
 )
 
 _RAW_TABLES_EN = {
