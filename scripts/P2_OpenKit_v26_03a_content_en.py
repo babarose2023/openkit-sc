@@ -2,7 +2,7 @@
 """
 P2_OpenKit_v26_03a_content_en.py
 Complete, publication-ready *Genome Biology* Method English manuscript content
-for OpenKit (openkit-sc; Table 1->5, Fig 1->6, auto-numbered verified Refs 1->86, Tables S1->S58).
+for OpenKit (openkit-sc; Table 1->5, Fig 1->6, auto-numbered verified Refs 1->86, Tables S1->S61).
 """
 
 from __future__ import annotations
@@ -97,7 +97,7 @@ def _v25_sinsuff_paragraphs_en() -> list[tuple[str | None, str]]:
         "Three-Way delivered significant paired-jackknife PureWithin_WTop20 gains over 2W_DropReNorm (+13.9 pp "
         "Plasmablast, +21.4 pp RBC_CD235ab, +47.7 pp CD14_Mono; 21/21 block wins) while avoiding 2W_DropReNorm's "
         "190/716 false CD14_Mono calls at nominal BH FDR ≤ 0.05. On major single-arm CD14_Mono (N_Unident = 716; "
-        "fixed 192-ADT consistency boundary), OpenKit Three-Way uniquely outperformed 2W_Shared2IUT by eliminating "
+        "fixed 192-ADT consistency boundary), OpenKit Three-Way outperformed 2W_Shared2IUT on endpoint 1 by eliminating "
         "unidentifiable false calls @20% from 23.3% (2W_Forced), 19.2% (2W_DropReNorm), and 14.3% (2W_Shared2IUT) to 0.0% "
         f"(Δ vs 2W_Shared2IUT = {jci('Ctrl_Asym_CD14_Mono_0Hlt','2W_Shared2IUT','Delta_UnidFC20_pp','CI95_UnidFC20_Lo','CI95_UnidFC20_Hi')}, "
         "21/21 wins) while restoring exact total conservation (vs 0.84 error in 2W_Shared2IUT; Indep_WTop20 40.3% vs "
@@ -127,7 +127,7 @@ def _v25_sinsuff_paragraphs_en() -> list[tuple[str | None, str]]:
         "(min_group_prop = 0.005, requiring ≥ 0.5% mean arm proportion; default 0.0) resolved this large-cohort "
         "bleed-through cleanly across all 6/6 RNA architectures: CD14_Mono triggered S_insuff in every model, driving "
         "unidentifiable false calls @20% to 0.0% in 6/6 (OpenKit 30.2% → 0.0%), eliminating FDR ≤ 0.05 unidentifiable "
-        "calls to 0 in 6/6 (scAdam 1-Bin 28 → 0), slashing OpenKit FAR@10% from 82.7% to "
+        "calls to 0 in 6/6 (OpenKit 3 → 0 while retaining 257 total FDR calls; scAdam 1-Bin 28 → 0 as total calls dropped 336 → 9), slashing OpenKit FAR@10% from 82.7% to "
         f"{s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.005,'FAR10')*100:.1f}% "
         f"(AURC {s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.0,'AURC'):.4f} → "
         f"{s57_val('Ctrl_Asym_CD14_Mono_TrueAbsent_0Hlt','AllExpressed','OpenKit_Open',0.005,'AURC'):.4f}), and "
@@ -153,8 +153,8 @@ def _v25_sinsuff_paragraphs_en() -> list[tuple[str | None, str]]:
         f"unchanged {liu_rec5:.1f}% recall, modestly improving RA 36d FAR@10% ({ra_far0:.1f}% → {ra_far5:.1f}%), and "
         f"preserving MARS-seq 66d (0.0% FAR, AURC {mm_aurc0:.4f} → {mm_aurc5:.4f}, recall {mm_rec5:.1f}%, whereas pushing "
         f"to 0.01 over-isolated OOD_4 and dropped recall to {mm_rec10:.1f}%)—and kept BMMC invariant (0.31% Omit16, "
-        "7.04% emergent). Conversely, small 13-donor Wilk (n_ctrl = 6; single-thread seed-42 baseline 3.3% vs 2.3% "
-        "multithreaded in Table 3) over-excluded shared Plasmablasts at 0.005 (3.3% → 18.7%; invariant at 0.002), "
+        "7.04% emergent). Conversely, small 13-donor Wilk (n_ctrl = 6; single-thread baseline 3.3%) "
+        "over-excluded shared Plasmablasts at 0.005 (3.3% → 18.7%; invariant at 0.002), "
         "establishing a principled deployment rule: default min_group_prop = 0.0 for small cohorts (n_arm < 20) and "
         "0.005 for large cohorts (n_arm ≥ 20 / N_arm ≥ 20,000 cells)."
     )
@@ -193,16 +193,31 @@ META_EN = {
     ],
 }
 
-# Strictly <= 95 whitespace words unstructured Abstract per Genome Biology Method Guidelines (zero code parameter jargon)!
+# Genome Biology mandatory 3-part structured Abstract (Background / Results / Conclusions; <= 350 words)!
 ABSTRACT_EN = (
-    "Separating composition shifts from within-state transcriptional regulation fails when diseased tissues harbor "
-    "unmodeled lineages, platform shifts, or single-arm states. OpenKit (openkit-sc) is a defensive open-set "
-    "three-way accounting framework uniting full-library CP10K normalization, spherical out-of-distribution (OOD) "
-    "gating, donor-harmonized OOD subclustering, proportion-adaptive single-arm isolation, and exact "
-    "covariate-adjusted conservation (≤1.24×10⁻¹⁴). Across 1,279,832 cells (340 donors, nine human systems), "
-    "OpenKit achieves the lowest reference-anchored nine-regime mean FAR@10% (12.48%), cuts marrow omission "
-    "FAR@10% from 24.6% to 0.31% (0.9% master benchmark), eliminates controlled true-absent CD14-monocyte RNA "
-    "leakage (30.2%→0.0%), and profiles 214k cells in 33 s CPU."
+    "Background: Separating cell-type composition shifts from intrinsic within-state transcriptional regulation in "
+    "multi-donor single-cell RNA-seq fails when diseased cohorts harbor unmodeled lineages, cross sequencing "
+    "platforms, or contain single-arm cell states lacking bilateral donor support. Existing reference mappers "
+    "force unknown cells into modeled compartments, whereas count-based pseudobulk differential expression (DE) "
+    "tools neither conserve whole-tissue contrasts nor isolate unidentifiable single-arm states.\n"
+    "Results: We introduce OpenKit (openkit-sc), a defensive open-set three-way linear CP10K accounting framework "
+    "uniting full-library normalization, dataset-standardized spherical cosine out-of-distribution (OOD) gating, "
+    "group-blind donor-harmonized OOD subclustering (zero cells deleted), proportion-adaptive single-arm isolation "
+    "(S_insuff), and exact covariate-adjusted three-way conservation (≤ 1.24×10⁻¹⁴) with empirical Bayes 1× "
+    "intersection-union dominance testing. On a non-circular negative-binomial count benchmark against official "
+    "PyDESeq2, edgeR, limma, SingleR, and CellTypist, OpenKit holds empirical false discovery proportion to "
+    "0.00%–0.13% (0.00% trap-marker false positives) versus 34.8%–64.5% across closed-world pipelines under "
+    "omitted or single-arm lineages. Auditing 1,279,832 quality-controlled cells (340 unique donors, nine human "
+    "systems), OpenKit achieves the lowest unified single-thread nine-regime mean FAR@10% (12.48% across six "
+    "cohorts totaling 480,051 cells; mean AURC = 0.3934, #1 of 14 reference-anchored methods), ranking #1 on bone "
+    "marrow omission (0.31% vs SingleR 1.56% and CellTypist 17.23%), matched marrow reference (5.07% vs 11.00% "
+    "and 11.50%), and fine-resolution Seq-Well (2.00% vs 10.00% and 19.67%). Proportion-adaptive support (0.5%) "
+    "maintains 0.00% null FDR across 360,000 permutation tests and eliminates true-absent CD14-monocyte RNA "
+    "leakage (30.2% → 0.0%). On the >92%-covered blinded 96-donor 192-ADT cohort (214,362 cells; 32.6 s CPU), "
+    "default open-set mode ranks #9/10 at top-10% coverage (40.0%), while toggleable closed mode (35.0%; 22.5 s) "
+    "and two-stage OpenKit-to-edgeR recover 6/6 expressed monocyte interferon genes.\n"
+    "Conclusions: OpenKit provides a fast, reproducible defensive accounting layer for incomplete, cross-platform "
+    "clinical cohorts that complements stratified count-based per-cell-type DE pipelines."
 )
 
 _RAW_TABLES_EN = {
@@ -220,29 +235,31 @@ _RAW_TABLES_EN = {
             ["Vaccination 5' 54-ADT (GSE164378)§", "Cross-Chem Sparse Ctrl", "10x 5' + 54-ADT", "49,147", "8 (×2 tp)§", "Pure 54-ADT zero-RNA (85 TP)", "~Day2 + Donor"],
             ["Stephenson 192-ADT (E-MTAB-10026)†", "Blinded External (Locked)", "10x 5' + 192-ADT", "214,362", "96", "192-ADT CanGate & CrossSite + S_insuff", "~COVID+Site+Sex+Age_z"],
             ["Human Spine IVDD (9 cohorts)‖", "Clinical Stress Test", "10x 3' scRNA-seq", "374,508", "54", "Locked GSE230809 + GSE153066", "~Deg+Age(+Sex)"],
-            ["Total Audited Inventory", "9 systems / 10 assay cohorts", "4 scRNA platforms", "1,279,832", "340§", "4 Pure-ADT + 3 Retro + Spine", "Exact Theorem 2"],
+            ["Total Audited Inventory", "9 systems / 10 assay cohorts", "4 scRNA platforms", "1,279,832", "340§", "4 Pure-ADT + 3 Retro + Spine", "Exact Proposition 2"],
         ],
-        "footnote": "§Donor deduplication: Row 1 (10x 3' reference) and Row 8 (10x 5' Day 0/Day 2 vaccination, 8 volunteers × 2 timepoints) derive from Hao et al. GSE164378 [@Hao2021] profiling the identical eight volunteers (P1–P8); summing ten cohort rows gives 348 donor-cohort entries minus 8 overlapping volunteers = 340 unique human donors across 17 public datasets organized into nine human benchmark systems (ten assay cohorts; Spine = 7 discovery + 2 external studies, 54 distinct donors). *Pre-locked retrospective external validation cohorts untouched during OpenKit hyperparameter design (Row 7: Binvignat et al., CZ CELLxGENE Collection e1a9ca56-f2ee-435d-980a-4f49ab7a952b; Age = CELLxGENE development_stage). †Timestamp-locked blinded external validation cohort (blinded protocol SHA256 = ffca4b46..., independent S_insuff addendum SHA256 = 1a6f46ab...; Cambridge + Newcastle 96 ADT+ baseline donors, ≤ 2,500 cells/donor; GSE228597 excluded prior to modeling due to 100% case–batch collinearity); both pre-specified zero-RNA 192-ADT truths (CanonicalGate and CrossSite; 68.55% cell concordance) are reported side-by-side (Note S5). ‖Spine IVDD comprises a 7-cohort multi-compartment human IVD discovery atlas (253,686 cells, 27 donors: 183,344 NP, 33,366 AF, 36,976 CEP across surgical NP plus cadaveric/organ-donor NP/AF/CEP and Modic CEP: GSE165722, GSE251686, GSE199866, GSE205535, GSE255768, GSE160756, GSE244889), external surgical NP (GSE153066), and external cadaveric NP (GSE230809; 10x 3' single-cell dissociation). Input SHA256 hashes are archived in Supplementary Table S45 (Additional file 2)."
+        "footnote": "§Donor deduplication: Row 1 (10x 3' reference) and Row 8 (10x 5' Day 0/Day 2 vaccination, 8 volunteers × 2 timepoints) derive from Hao et al. GSE164378 [@Hao2021] profiling the identical eight volunteers (P1–P8); summing ten cohort rows gives 348 donor-cohort entries minus 8 overlapping volunteers = 340 unique human donors across 17 public datasets organized into nine human benchmark systems (ten assay cohorts; Spine = 7 discovery + 2 external studies, 54 distinct donors). *Pre-locked retrospective external validation cohorts untouched during OpenKit hyperparameter design (Row 7: Binvignat et al., CZ CELLxGENE Collection e1a9ca56-f2ee-435d-980a-4f49ab7a952b; Age = CELLxGENE development_stage). †Timestamp-locked blinded external validation cohort (blinded protocol SHA256 = ffca4b46..., executed four-method S_insuff protocol SHA256 = cda42293...; Cambridge + Newcastle 96 ADT+ baseline donors, ≤ 2,500 cells/donor; GSE228597 excluded prior to modeling due to 100% case–batch collinearity); both pre-specified zero-RNA 192-ADT truths (CanonicalGate and CrossSite; 68.55% cell concordance) are reported side-by-side (Note S5). ‖Spine IVDD comprises a 7-cohort multi-compartment human IVD discovery atlas (253,686 cells, 27 donors: 183,344 NP, 33,366 AF, 36,976 CEP across surgical NP plus cadaveric/organ-donor NP/AF/CEP and Modic CEP: GSE165722, GSE251686, GSE199866, GSE205535, GSE255768, GSE160756, GSE244889), external surgical NP (GSE153066), and external cadaveric NP (GSE230809; 10x 3' single-cell dissociation). Input SHA256 hashes are archived in Supplementary Table S45 (Additional file 2)."
     },
     "Table_2": {
         "title": "Table 2. Paired-donor and delete-group jackknife contrasts at 10% and 20% coverage (negative values favor OpenKit; symmetric per-block re-runs except fixed-upstream rows§).",
         "headers": ["Cohort / Regime (Resampling)", "Comparator", "ΔFAR@10% (95% CI, pp)", "ΔFAR@20% (95% CI, pp)", "ΔAURC (95% CI)", "Win Subsets (AURC)"],
         "rows": [
-            ["Wilk Seq-Well 13d (LOO-13)", "Harmony 3-Way", "−7.00 [−36.25, +22.25]", "−9.00 [−57.59, +39.59]", "−0.0495 [−0.3074, +0.2084]", "12/13"],
-            ["Wilk Seq-Well 13d (LOO-13)", "Scanpy 3-Way§", "−8.67 [−31.22, +13.88]", "−9.50 [−54.71, +35.71]", "−0.0583 [−0.2830, +0.1664]", "12/13"],
-            ["Wilk Seq-Well 13d (LOO-13)", "CellTypist 3-Way", "−3.67 [−17.61, +10.27]", "−4.66 [−23.71, +14.39]", "−0.0253 [−0.1085, +0.0579]", "13/13"],
-            ["Wilk Seq-Well 13d (LOO-13)", "scPoli OpenOOD§", "−3.00 [−23.22, +17.22]", "−5.83 [−41.39, +29.73]", "−0.0240 [−0.1970, +0.1490]", "11/13"],
-            ["Wilk Seq-Well 13d (LOO-13)", "Whole-cohort PB", "−49.67 [−127.52, +28.18]", "−40.83 [−119.01, +37.35]", "−0.2599 [−0.7720, +0.2522]", "13/13"],
-            ["GSE155673 12d (LOO-12)", "Harmony 3-Way", "−15.33 [−112.22, +81.56]", "−14.33 [−100.01, +71.35]", "−0.1134 [−0.6369, +0.4101]", "9/12"],
-            ["GSE155673 12d (LOO-12)", "CellTypist 3-Way", "−13.67 [−79.89, +52.55]", "−14.67 [−69.09, +39.75]", "−0.1156 [−0.4221, +0.1909]", "12/12"],
-            ["GSE155673 12d (LOO-12)", "scPoli OpenOOD§", "−16.33 [−54.90, +22.24]", "−18.17 [−46.88, +10.54]", "−0.1072 [−0.2454, +0.0310]", "12/12"],
-            ["GSE155673 12d (LOO-12)", "scANVI OpenOOD§", "+6.67 [−8.45, +21.79]", "+5.17 [−5.14, +15.48]", "+0.0220 [−0.0238, +0.0678]", "1/12"],
-            ["MARS-seq 66d* (22×3d blk)", "Harmony 3-Way", "0.00 [0.00, 0.00]", "0.00 [0.00, 0.00]", "−0.0017 [−0.0385, +0.0351]", "15/22"],
-            ["MARS-seq 66d* (22×3d blk)", "CellTypist 3-Way†", "0.00 [−12.21, +12.21]", "0.00 [−12.47, +12.47]", "−0.0267 [−0.2234, +0.1700]", "19/22"],
-            ["Liu COVID 46d* (23×2d blk)", "Harmony 3-Way", "0.00 [−3.12, +3.12]", "−1.16 [−6.91, +4.59]", "−0.0056 [−0.0231, +0.0119]", "19/23"],
-            ["Liu COVID 46d* (23×2d blk)", "CellTypist 3-Way†", "−1.00 [−8.09, +6.09]", "−2.16 [−16.87, +12.55]", "−0.0197 [−0.1119, +0.0725]", "17/23"],
-            ["RA Blood 36d* (18×2d blk)", "Harmony 3-Way", "−0.33 [−21.18, +20.52]", "−3.83 [−15.85, +8.19]", "−0.0092 [−0.0453, +0.0269]", "17/18"],
-            ["RA Blood 36d* (18×2d blk)", "CellTypist 3-Way†", "+1.67 [−15.26, +18.60]", "−3.00 [−16.69, +10.69]", "−0.0028 [−0.0336, +0.0280]", "15/18"],
+            ["Wilk Seq-Well 13d (LOO-13)", "Harmony 3-Way", "−6.00 [−35.67, +23.67]", "−8.00 [−59.50, +43.50]", "−0.0464 [−0.3060, +0.2132]", "12/13"],
+            ["Wilk Seq-Well 13d (LOO-13)", "Scanpy 3-Way§", "−7.67 [−30.16, +14.82]", "−8.16 [−54.94, +38.62]", "−0.0548 [−0.2793, +0.1697]", "12/13"],
+            ["Wilk Seq-Well 13d (LOO-13)", "SingleR 3-Way§", "+2.66 [−4.95, +10.27]", "+3.67 [−13.55, +20.89]", "+0.0112 [−0.0760, +0.0984]", "5/13"],
+            ["Wilk Seq-Well 13d (LOO-13)", "CellTypist 3-Way", "+3.00 [−9.06, +15.06]", "+6.00 [−34.31, +46.31]", "+0.0123 [−0.1878, +0.2124]", "6/13"],
+            ["Wilk Seq-Well 13d (LOO-13)", "Whole-cohort PB", "−48.67 [−127.01, +29.67]", "−39.83 [−119.75, +40.09]", "−0.2568 [−0.7688, +0.2552]", "13/13"],
+            ["GSE155673 12d (LOO-12)", "Harmony 3-Way", "−16.33 [−111.54, +78.88]", "−15.16 [−98.15, +67.83]", "−0.1165 [−0.6258, +0.3928]", "9/12"],
+            ["GSE155673 12d (LOO-12)", "SingleR 3-Way§", "−11.00 [−77.63, +55.63]", "−15.00 [−80.28, +50.28]", "−0.1153 [−0.5064, +0.2758]", "12/12"],
+            ["GSE155673 12d (LOO-12)", "CellTypist 3-Way", "−15.33 [−90.25, +59.59]", "−17.66 [−80.14, +44.82]", "−0.1234 [−0.4880, +0.2412]", "12/12"],
+            ["MARS-seq 66d* (22×3d blk)", "Harmony 3-Way", "0.00 [0.00, 0.00]", "0.00 [0.00, 0.00]", "−0.0022 [−0.0604, +0.0560]", "13/22"],
+            ["MARS-seq 66d* (22×3d blk)", "SingleR 3-Way§", "0.00 [0.00, 0.00]", "0.00 [0.00, 0.00]", "−0.0029 [−0.0529, +0.0471]", "15/22"],
+            ["MARS-seq 66d* (22×3d blk)", "CellTypist 3-Way†", "0.00 [0.00, 0.00]", "0.00 [0.00, 0.00]", "+0.0027 [−0.0439, +0.0493]", "0/22"],
+            ["Liu COVID 46d* (23×2d blk)", "Harmony 3-Way", "+0.33 [−3.08, +3.74]", "−0.66 [−6.39, +5.07]", "−0.0008 [−0.0216, +0.0200]", "18/23"],
+            ["Liu COVID 46d* (23×2d blk)", "SingleR 3-Way§", "+1.00 [−3.73, +5.73]", "+0.34 [−6.07, +6.75]", "+0.0053 [−0.0117, +0.0223]", "0/23"],
+            ["Liu COVID 46d* (23×2d blk)", "CellTypist 3-Way†", "+0.33 [−3.66, +4.32]", "+1.34 [−5.32, +8.00]", "+0.0103 [−0.0076, +0.0282]", "0/23"],
+            ["RA Blood 36d* (18×2d blk)", "Harmony 3-Way", "−0.33 [−20.87, +20.21]", "−3.50 [−15.65, +8.65]", "−0.0087 [−0.0443, +0.0269]", "17/18"],
+            ["RA Blood 36d* (18×2d blk)", "SingleR 3-Way§", "+0.67 [−10.50, +11.84]", "−2.83 [−13.06, +7.40]", "−0.0034 [−0.0253, +0.0185]", "17/18"],
+            ["RA Blood 36d* (18×2d blk)", "CellTypist 3-Way†", "0.00 [−19.71, +19.71]", "−3.83 [−14.70, +7.04]", "−0.0074 [−0.0388, +0.0240]", "17/18"],
             ["Pure 39-ADT Omit (LOO-12)", "Harmony 3-Way", "−7.39 [−46.35, +31.57]", "+0.18 [−28.53, +28.89]", "−0.0066 [−0.1495, +0.1363]", "10/12"],
             ["Pure 39-ADT Omit (LOO-12)", "scPoli OpenOOD§", "−5.28 [−43.55, +32.99]", "−2.82 [−18.61, +12.97]", "−0.0111 [−0.0918, +0.0696]", "10/12"],
             ["Pure 39-ADT Omit (LOO-12)", "scANVI OpenOOD§", "+3.52 [−47.99, +55.03]", "+10.39 [−30.58, +51.36]", "+0.0466 [−0.1498, +0.2430]", "1/12"],
@@ -258,60 +275,60 @@ _RAW_TABLES_EN = {
             ["E-MTAB CrossSite‡ (192-ADT)", "OpenKit (1-bin mode)", "+4.33 [−3.68, +12.34]", "+1.34 [−5.01, +7.69]", "+0.0019 [−0.0087, +0.0125]", "0/21"],
             ["E-MTAB CrossSite‡ (192-ADT)", "Whole-cohort PB", "+3.00 [−9.64, +15.64]", "−2.16 [−13.17, +8.85]", "−0.0196 [−0.0747, +0.0355]", "21/21"],
         ],
-        "footnote": "Unbounded normal-approximation jackknife 95% CIs (point ± 1.96 × SE_jack) are reported verbatim from Tables S10, S13, S27, S37–S39, and S47; on small n = 12–13 cohorts (Wilk, GSE155673), non-smooth top-k rank fluctuations can produce wide intervals past ±100 pp. *Pre-locked retrospective external cohorts evaluated via stratified delete-group jackknife (22×3d MARS-seq 66d, 23×2d Liu 46d, 18×2d RA 36d). †In all three retrospective external cohorts, OpenKit, Harmony, and CellTypist (majority_voting=True) were re-run from scratch inside every block (Tables S37–S39). ‡Blinded E-MTAB-10026 (96 donors, 21 Site×Status blocks; evaluated at default min_group_prop = 0.0 in Tables S46–S47; exploratory post-hoc min_group_prop = 0.005 sensitivity in Table S57): 'OpenKit (1-bin mode)' denotes built-in n_ood_clusters = 1 ablation inside the same openkit-sc package. §Fixed-upstream comparators (GPU scANVI, scPoli, scAdam across all cohorts, plus cell-wise Scanpy in LOO-13) sliced full-cohort cell predictions with Theorem 2 recomputed per block, whereas OpenKit modes, Harmony, and CellTypist (where shown) re-ran query transfer and clustering per block."
+        "footnote": "Unbounded normal-approximation jackknife 95% CIs (point ± 1.96 × SE_jack) are reported verbatim from unified single-thread Tables S10, S13, S27, S37–S39, and S47; on small n = 12–13 cohorts (Wilk, GSE155673), non-smooth top-k rank fluctuations can produce wide intervals past ±100 pp. *Pre-locked retrospective external cohorts evaluated via stratified delete-group jackknife (22×3d MARS-seq 66d, 23×2d Liu 46d, 18×2d RA 36d). †In all five CPU jackknife cohorts, OpenKit, Harmony, and official CellTypist 1.7.1 (majority_voting=True) were re-run from scratch inside every block (Tables S10, S13, S37–S39). ‡Blinded E-MTAB-10026 (96 donors, 21 Site×Status blocks; evaluated at default min_group_prop = 0.0 in Tables S46–S47; exploratory post-hoc min_group_prop = 0.005 sensitivity in Table S57): 'OpenKit (1-bin mode)' denotes built-in n_ood_clusters = 1 ablation inside the same openkit-sc package. §Cell-wise reference mappers (official BiocPy SingleR 0.5.0 and Scanpy ingest, whose per-cell labels are invariant to deleting other donors) and fixed-upstream GPU comparators (scANVI, scPoli, scAdam) sliced full-cohort cell predictions with Proposition 2 recomputed per block."
     },
     "Table_3": {
-        "title": "Table 3. Unified nine-regime zero-NaN master benchmark across all 16 harmonized methods (ranked by nine-regime mean FAR@10%).",
+        "title": "Table 3. Unified single-thread nine-regime zero-NaN master benchmark across all 16 harmonized methods including official BiocPy SingleR 0.5.0 and CellTypist 1.7.1 (ranked by nine-regime mean FAR@10%).",
         "headers": ["Method", "Arch.", "Mean FAR@10%", "Mean FAR@20%", "Mean AURC", "BMMC Omit16 (FAR@10%)", "BMMC Comp10 (FAR@10%)", "Wilk SeqWell (FAR@10%)", "GSE155673 12d (FAR@10%)", "Liu 46d (AURC)", "RA Nat (AURC)"],
         "rows": [
-            ["OpenKit", "Open 3-Way CPU", "12.48%", "21.18%", "0.3952", "0.9%", "7.5%", "2.3%", "15.0%", "0.2788", "0.5639"],
-            ["kNN Nbhd DE", "Ref-free kNN", "12.66%", "20.80%", "0.3920", "0.4%", "7.0%", "4.0%", "17.0%", "0.2879", "0.5920"],
-            ["scANVI OpenOOD", "GPU Deep Open", "13.06%", "22.46%", "0.4016", "2.9%", "5.4%", "3.0%", "8.3%", "0.2775", "0.5756"],
-            ["scANVI 1-Bin", "GPU Deep 1-Bin", "14.09%", "23.33%", "0.4076", "7.5%", "5.4%", "3.7%", "11.3%", "0.2787", "0.5760"],
-            ["scPoli Closed", "GPU Deep Closed", "14.59%", "24.28%", "0.4157", "5.3%", "7.6%", "1.0%", "20.0%", "0.2763", "0.5712"],
-            ["scPoli 1-Bin", "GPU Deep 1-Bin", "15.14%", "24.37%", "0.4209", "6.6%", "8.1%", "19.7%", "8.3%", "0.2769", "0.5709"],
-            ["scPoli OpenOOD", "GPU Deep Open", "15.79%", "25.38%", "0.4234", "3.6%", "7.5%", "5.3%", "31.3%", "0.2844", "0.5724"],
-            ["Simple 1-Bin", "1-Bin Unknown", "15.87%", "25.24%", "0.4237", "24.4%", "8.3%", "4.3%", "11.0%", "0.2743", "0.5715"],
-            ["Harmony 3-Way", "Closed 3-Way", "16.26%", "25.81%", "0.4241", "4.5%", "8.0%", "9.3%", "30.3%", "0.2844", "0.5731"],
-            ["CellTypist 3-Way", "Closed 3-Way", "16.68%", "26.80%", "0.4348", "14.1%", "10.2%", "6.0%", "28.7%", "0.2985", "0.5667"],
-            ["Hard LogReg", "Closed 3-Way", "17.71%", "27.42%", "0.4346", "15.1%", "8.8%", "2.7%", "31.0%", "0.2731", "0.5729"],
-            ["SingleR 3-Way", "Closed 3-Way", "18.61%", "28.35%", "0.4420", "15.0%", "4.4%", "6.7%", "38.7%", "0.2775", "0.5671"],
-            ["scANVI Closed", "GPU Deep Closed", "18.91%", "28.24%", "0.4370", "14.5%", "8.8%", "3.0%", "37.3%", "0.2749", "0.5746"],
-            ["Scanpy 3-Way", "Closed 3-Way", "19.26%", "28.56%", "0.4394", "13.4%", "11.4%", "11.0%", "30.0%", "0.2734", "0.5765"],
-            ["RefPCA-Uncal", "Uncal Ref-PCA", "20.55%", "28.52%", "0.4358", "11.2%", "9.4%", "10.3%", "10.7%", "0.3041", "0.6317"],
-            ["Whole-cohort PB", "Total Contrast", "39.28%", "46.25%", "0.5630", "69.5%", "68.7%", "52.0%", "49.3%", "0.2876", "0.5790"],
+            ["OpenKit", "Open 3-Way CPU", "12.48%", "21.16%", "0.3934", "0.31%", "5.07%", "3.33%", "14.00%", "0.2836", "0.5644"],
+            ["Soft-kMeans-Nbhd", "Ref-free Soft-kM", "13.02%", "21.10%", "0.3919", "0.33%", "7.53%", "4.00%", "17.00%", "0.2879", "0.5924"],
+            ["scANVI OpenOOD", "GPU Deep Open", "13.06%", "22.46%", "0.4016", "2.90%", "5.43%", "3.00%", "8.33%", "0.2775", "0.5756"],
+            ["scANVI 1-Bin", "GPU Deep 1-Bin", "14.09%", "23.33%", "0.4076", "7.46%", "5.43%", "3.67%", "11.33%", "0.2787", "0.5760"],
+            ["scPoli Closed", "GPU Deep Closed", "14.59%", "24.28%", "0.4157", "5.29%", "7.60%", "1.00%", "20.00%", "0.2763", "0.5712"],
+            ["scPoli 1-Bin", "GPU Deep 1-Bin", "15.14%", "24.37%", "0.4209", "6.62%", "8.13%", "19.67%", "8.33%", "0.2769", "0.5709"],
+            ["scPoli OpenOOD", "GPU Deep Open", "15.79%", "25.38%", "0.4235", "3.63%", "7.47%", "5.33%", "31.33%", "0.2844", "0.5724"],
+            ["Simple 1-Bin", "1-Bin Unknown", "15.87%", "25.13%", "0.4228", "24.60%", "5.43%", "4.33%", "11.33%", "0.2746", "0.5714"],
+            ["SingleR 3-Way", "Official BiocPy", "15.95%", "25.92%", "0.4251", "1.56%", "11.00%", "0.67%", "25.00%", "0.2783", "0.5678"],
+            ["Harmony 3-Way", "Closed 3-Way", "17.10%", "26.71%", "0.4283", "2.21%", "8.20%", "9.33%", "30.33%", "0.2844", "0.5731"],
+            ["Hard LogReg", "Closed 3-Way", "17.90%", "27.72%", "0.4355", "13.35%", "9.00%", "2.67%", "31.00%", "0.2731", "0.5729"],
+            ["CellTypist 3-Way", "Official MV", "18.15%", "27.37%", "0.4344", "17.23%", "11.50%", "0.33%", "29.33%", "0.2733", "0.5718"],
+            ["scANVI Closed", "GPU Deep Closed", "18.91%", "28.24%", "0.4370", "14.46%", "8.77%", "3.00%", "37.33%", "0.2749", "0.5746"],
+            ["Scanpy 3-Way", "Closed 3-Way", "19.19%", "28.43%", "0.4381", "9.83%", "12.03%", "11.00%", "30.00%", "0.2735", "0.5765"],
+            ["RefPCA-Uncal", "Uncal Ref-PCA", "20.62%", "28.38%", "0.4321", "11.54%", "9.60%", "8.33%", "9.67%", "0.3027", "0.6335"],
+            ["Whole-cohort PB", "Total Contrast", "39.47%", "46.41%", "0.5637", "68.62%", "68.57%", "52.00%", "49.33%", "0.2876", "0.5790"],
         ],
-        "footnote": "All 16 methods share identical full-library CP10K inputs, identical donor matrices, and (for all 14 state-anchored methods) the exact Theorem 2 three-way EB-IUT backend. 'Whole-cohort PB' denotes unstratified whole-cohort pseudobulk DE as a bulk-level reference bound; 'RefPCA-Uncal' denotes the uncalibrated reference-PCA ablation baseline (Methods). Means average across all nine high-signal regimes: (1) BMMC_Omit16, (2) BMMC_Comp10 (matched 7-lineage), (3) BMMC_Emerg4, (4) GSE155673_12d, (5) Wilk_SeqWell_13d, (6) MARSseq_66d, (7) Liu_5P_46d, (8) RA_Natural_36d, and (9) RA_Omit_36d (complete 16×10 matrices with 9-regime means in Supplementary Tables S32–S34 and Figs. S1A, S2); sparse-signal GSE164378 (N_TruePos = 85/3,000) is reported separately in Fig. 6A and Table S24. Two-sided paired Wilcoxon tests across the 9 regimes (and across 6 collapsed independent cohorts) are reported in Results."
+        "footnote": "Bold values denote the best (lowest) score in each numeric column. All 10 CPU methods were evaluated under a single unified pinned single-thread BLAS environment (1/1/1/1; Methods) using genuine official BiocPy singler 0.5.0 ('SingleR 3-Way') and official celltypist 1.7.1 with majority_voting=True ('CellTypist 3-Way'); 'Soft-kMeans-Nbhd' is a 24-cluster reference-free soft k-means neighborhood baseline (not miloDE). All 16 methods share identical full-library CP10K inputs, identical donor matrices, and (for all 14 state-anchored methods) the exact Proposition 2 three-way EB-IUT backend. Means average across all nine high-signal regimes spanning six independent cohorts (480,051 cells): (1) BMMC_Omit16, (2) BMMC_Comp10 (matched 7-lineage), (3) BMMC_Emerg4, (4) GSE155673_12d, (5) Wilk_SeqWell_13d, (6) MARSseq_66d, (7) Liu_5P_46d, (8) RA_Natural_36d, and (9) RA_Omit_36d (complete 16×10 matrices with 9-regime means in Supplementary Tables S32–S34 and Figs. S1A, S2); sparse-signal GSE164378 (N_TruePos = 85/3,000) is reported separately in Fig. 6A and Table S24. Exact two-sided paired Wilcoxon tests across the 9 regimes and 6 collapsed independent cohorts are reported in Results."
     },
     "Table_4": {
-        "title": "Table 4. CPU runtime breakdown (one-time reference fitting vs post-fit query scaling), Theorem 2 conservation, and practical deployment guide.",
+        "title": "Table 4. CPU runtime breakdown (one-time reference fitting vs post-fit query scaling), Proposition 2 conservation, and practical deployment guide.",
         "headers": ["Benchmark / Operational Stage", "Scale / Design", "Wall Time / Conservation Error", "Operational Recommendation & Boundary"],
         "rows": [
             ["One-Time Reference Model Fit", "10,000 Liu / 15,916 Hao PBMC", "9.36 s / 14.95 s (once per ref)", "Reusable across unlimited query cohorts (Table S42)"],
             ["Post-Fit Query Scaling (5k → 80k)", "3k genes, 46d (~COVID+Age+Sex)", "0.352 s → 4.693 s (β err ≤ 1.55×10⁻¹⁵)", "Linear O(N) CPU scaling (0.59 s / 10k cells; Table S41)"],
-            ["Blinded 96-Donor End-to-End", "214,362 PBMCs (~COVID+Site+Sex+Age_z)", "32.6 s open / 22.5 s closed (1-thr CPU)", "4.4× faster than GPU scANVI; 52.6× faster than scPoli"],
+            ["Blinded 96-Donor End-to-End", "214,362 PBMCs (~COVID+Site+Sex+Age_z)", "32.6 s open / 22.5 s closed (1-thr CPU)", "4.4× faster than GPU scANVI; 8.5× faster than CellTypist; 52.6× vs scPoli"],
             ["Paired Longitudinal Conservation", "49.1k cells, 8×2 (~Day2+Donor)", "β err = 1.85×10⁻¹⁵; 0 FDR≤0.10 calls", "Sparse signal (85 TP): use FDR abstention, not forced top-10%"],
             ["Spine IVDD Covariate Conservation", "GSE230809 (~Deg+Age) / GSE153066 (+Sex)", "β err = 6.99×10⁻¹⁵ / 1.24×10⁻¹⁴", "Audit covariate positivity; abstain on FDR when n ≤ 16"],
-            ["Omitted Lineages / Cross-Platform", "BMMC, Seq-Well, MARS-seq, RA", "enable_ood=True (default); Dist OOD ≤1.65%", "Primary defensive niche; cuts BMMC omission FAR 17–20× vs SingleR"],
-            ["Large Cohort Asymmetric Support", "n_arm ≥ 20 / N_arm ≥ 20k (E-MTAB, Liu, RA, MM)", "min_group_prop=0.005 (β err ≤ 1.33×10⁻¹⁵)", "Eliminates true-absent RNA CD14 bleed-through (30.2%→0.0%; Table S57)"],
-            ["High-Coverage Ref (>92%) / No Atlas", "BMMC Comp10, E-MTAB / De Novo Leiden", "enable_ood=False (35.0%; 24.7% post-hoc CanGate / 31.7% CrossSite w/ mgp) / 0.50% BMMC", "Toggle enable_ood=False on >92% ref; plug Leiden into Theorem 2 (Table S58)"],
+            ["Omitted Lineages / Cross-Platform", "BMMC, Seq-Well, MARS-seq, RA", "enable_ood=True (default); Dist OOD ≤1.65%", "Primary defensive niche; cuts BMMC omission FAR 5× vs SingleR & 55× vs CellTypist"],
+            ["Large Cohort Asymmetric Support", "n_arm ≥ 20 / N_arm ≥ 20k (E-MTAB, Liu, RA, MM)", "min_group_prop=0.005 (β err ≤ 1.33×10⁻¹⁵)", "0.00% null FDR (Table S3); eliminates true-absent RNA CD14 bleed-through (30.2%→0.0%; Table S57)"],
+            ["High-Coverage Ref (>92%) / No Atlas", "BMMC Comp10, E-MTAB / De Novo Leiden", "enable_ood=False (35.0%; post-hoc 0.005: 24.7%/31.7%) / 0.50% BMMC", "Toggle enable_ood=False on >92% ref; pair S_shared with edgeR/DESeq2 (Tables S58, S61)"],
         ],
-        "footnote": "All CPU timings were measured single-node without GPU acceleration (Tables S41–S42, S45–S46). All analyses use the unified openkit-sc package (core SHA256 = 72ee18e4...; archived at https://github.com/babarose2023/openkit-sc and Zenodo Concept DOI https://doi.org/10.5281/zenodo.24688733)."
+        "footnote": "All CPU timings were measured single-node without GPU acceleration (Tables S41–S42, S45–S46, S60). All analyses use the unified openkit-sc package (core SHA256 = e6ebb256...; archived at https://github.com/babarose2023/openkit-sc and Zenodo Concept DOI https://doi.org/10.5281/zenodo.24688733)."
     },
     "Table_5": {
         "title": "Table 5. openkit-sc implementation specification and benchmark evaluation rules.",
         "headers": ["Module / Protocol Layer", "Code Location", "Exact Parameter / Implementation Specification", "Verification / Boundary Note"],
         "rows": [
-            ["Five-Head Ensemble (G1–G5)", "transfer.py:87–245", "G1 uncentered row-L2 cosine; G2 col-wise z-scored ([−8,8]) row-L2 cosine; G3 col-z spherical PCA L2 LogReg (C=2.0, ≤40 PCs); G4 col-z spherical PCA MLP (64,32, α=0.01, ≤80 ep); G5 ref-standardized PCA LogReg (C=0.5); G3–G5 trained on ≤15k balanced ref cells", "NLL temperature T_g via min(n_ref_d, 4) donor folds; w_ref = clip((agree−0.55)/0.30, 0, 1)×0.20"],
-            ["Spherical OOD Gate", "transfer.py:235–364", "d_cos = 0.5(1−cos_PCA) + 0.5(1−cos_G2); MAD_ref = max(1.4826·median|d_cos−m_ref|, 10⁻³); pooled OOD q_ref = quantile(oof_d_cos, 0.98); z_ref = max((q_ref−m_ref)/MAD_ref, 2.0)", "Anchors A={max p_ens ≥ 0.70}; if |A|≥200 & recenter: τ_query = max(q_ref, m_anc + z_ref·max(MAD_anc, MAD_ref)); union OOD: d_cos>τ_query or max p_ens<0.55"],
-            ["OOD Subclustering & Operating Modes", "pipeline.py:28–245", "enable_ood=True (default): triggers at N_ood ≥ 100 (≤800 dispersed genes, ≤15 PCs, donor Harmony 8 iter, nc = min(4, max(1, N_ood//200)) via MiniBatchKMeans); enable_ood=False routes closed-world (K_open = K_ref)", "Zero cells deleted; toggle enable_ood=False on >92%-covered same-platform references (Fig. 6D)"],
-            ["Bilateral Support & Donor Weights", "inference.py:320–515", "S_shared iff both arms have total cell weight ≥ 10.0, mean arm proportion ≥ min_group_prop (default 0.0; 0.005 for n_arm ≥ 20 / N_arm ≥ 20k), AND ≥ min(2, n_arm) donors ≥ 2.0 cells; optional positive donor_weights (WLS via shared W^{1/2})", "Exact conservation Y_d^tot ≡ Y_d^shift + Y_d^within + Y_d^unident (Theorem 1) and β̂_tot ≡ β̂_shift + β̂_within + β̂_unident (Theorem 2; ≤ 1.24×10⁻¹⁴ OLS; ≤ 3.84×10⁻¹⁵ WLS; Table S58)"],
+            ["Five-Head Ensemble (G1–G5)", "transfer.py:87–245", "G1 uncentered row-L2 cosine; G2 col-wise z-scored ([−8,8]) row-L2 cosine; G3 col-z spherical PCA L2 LogReg (C=2.0, ≤40 PCs); G4 col-z spherical PCA MLP (64,32, α=0.01, ≤80 ep); G5 ref-standardized PCA LogReg (C=0.5); query-side 40-PC column Z-scoring (transfer.py:209) aligns cross-platform PC scales prior to spherical L2 projection; G3–G5 trained on ≤15k balanced ref cells", "NLL temperature T_g via min(n_ref_d, 4) donor folds; w_ref = clip((agree−0.55)/0.30, 0, 1)×0.20; skew warning on severely imbalanced tissues (e.g., avascular NP)"],
+            ["Spherical OOD Gate", "transfer.py:235–364", "d_cos = 0.5(1−cos_PCA) + 0.5(1−cos_G2); MAD_ref = max(1.4826·median|d_cos−m_ref|, 10⁻³); pooled OOD q_ref = quantile(oof_d_cos, 0.98); z_ref = max((q_ref−m_ref)/MAD_ref, 2.0)", "Anchors A={max p_ens ≥ 0.70}; enable_anchor_recenter exposed in pipeline/CLI (default True): if |A|≥200, τ_query = max(q_ref, m_anc + z_ref·max(MAD_anc, MAD_ref)); union OOD: d_cos>τ_query or max p_ens<0.55"],
+            ["OOD Subclustering & Operating Modes", "pipeline.py:28–255", "enable_ood=True (default): triggers at N_ood ≥ 100 (≤800 dispersed genes, ≤15 PCs, donor Harmony 8 iter, nc = min(4, max(1, N_ood//200)) via MiniBatchKMeans); enable_ood=False routes closed-world (K_open = K_ref)", "Zero cells deleted; toggle enable_ood=False on >92%-covered same-platform references (Fig. 6D)"],
+            ["Bilateral Support & Donor Weights", "inference.py:320–515", "S_shared iff both arms have total cell weight ≥ 10.0, mean arm proportion ≥ min_group_prop (default 0.0; 0.005 for n_arm ≥ 20 / N_arm ≥ 20k), AND ≥ min(2, n_arm) donors ≥ 2.0 cells; optional positive donor_weights (WLS via shared W^{1/2})", "Exact conservation Y_d^tot ≡ Y_d^shift + Y_d^within + Y_d^unident (Proposition 1) and β̂_tot ≡ β̂_shift + β̂_within + β̂_unident (Proposition 2; ≤ 1.24×10⁻¹⁴ OLS; ≤ 3.84×10⁻¹⁵ WLS; Table S58)"],
             ["Statistical Dominance IUT", "inference.py:515–555", "1× strict magnitude dominance |β_within| > max(|β_shift|, |β_unident|) on paired contrasts Y_wi ± Y_sh (and Y_wi ± Y_unid); Smyth prior df d_0 clipped to [0.1, 100]", "Smyth EB moderated-t on active genes (mean_d e_d > 0.05); p_dom,within = clip(2·min(p_w,pos, p_w,neg), 0, 1) passed directly to BH-FDR"],
-            ["Benchmark Truth Labeler", "inference.py:757–772", "Evaluation margin (mag_thresh = 0.15): Comp/Within if ≥ 0.15 & > 1.5× others; Unident if ≥ 0.15 & > 1.25× others; Null if all < 0.075", "Audits upstream routing fidelity; corroborated by independent stratified-OLS Indep_WTop20 (Fig. S6) and De Novo Leiden + StratLog2EB (Table S58)"],
+            ["Benchmark Truth Labeler", "inference.py:757–772", "Evaluation margin (mag_thresh = 0.15): Comp/Within if ≥ 0.15 & > 1.5× others; Unident if ≥ 0.15 & > 1.25× others; Null if all < 0.075", "Audits upstream routing fidelity; complemented by non-circular Gamma–Poisson NB count benchmark vs official PyDESeq2/edgeR/limma (Table S59) and Indep_WTop20 (Fig. S6)"],
             ["Tie-Safe Risk–Coverage & Zero-Call", "inference.py:814–905", "Stable mergesort descending confidence; tied blocks replaced by exact block mean; 40-grid trapezoid AURC (5%–100% cov)", "When N_Called = 0 at nominal BH FDR ≤ 0.05/0.10, empirical FAR returns NaN and is reported as N/A (never plotted at 0%)"],
-            ["Verification & Archive Scope", "Table S45; GitHub/Zenodo", "Single-thread BLAS (1/1/1/1): bitwise repeatability (max |diff|=0.0) on bundled BMMC Fold A; core composite SHA256 = 72ee18e4...", "All 8/8 unit tests + 8-check standalone verification suite pass (Tables S1–S58)"],
+            ["Verification & Archive Scope", "Table S45; GitHub/Zenodo", "Unified single-thread BLAS (1/1/1/1) across all CPU benchmarks: bitwise repeatability (max |diff|=0.0) on bundled BMMC Fold A; core composite SHA256 = e6ebb256...", "All 9/9 unit tests + 8-check standalone verification suite pass (Tables S1–S61)"],
         ],
-        "footnote": "Unified openkit-sc core composite SHA256 (baselines.py + inference.py + pipeline.py + transfer.py) = 72ee18e48da53d7c2732797e8fe6e027bc00af86036887831af8d693de601113, openly archived at https://github.com/babarose2023/openkit-sc and Zenodo Concept DOI https://doi.org/10.5281/zenodo.24688733."
+        "footnote": "Unified openkit-sc core composite SHA256 (baselines.py + inference.py + pipeline.py + transfer.py) = e6ebb25629fdda12b62152392a9288b81856b2e7182273ed6b2b4f3ff3e978c0, openly archived at https://github.com/babarose2023/openkit-sc and Zenodo Concept DOI https://doi.org/10.5281/zenodo.24688733."
     },
 }
 
@@ -374,18 +391,21 @@ _RAW_SECTIONS_EN = [
                 "single-arm states (S_insuff) with proportion-adaptive support (min_group_prop), a five-head calibrated "
                 "transfer ensemble with dataset-standardized spherical cosine OOD gating [@Hendrycks2017, Sun2022], "
                 "group-blind donor-harmonized OOD subclustering (zero cells deleted), and an exact covariate-adjusted "
-                "three-way conservation identity (Theorems 1–2) paired with Smyth empirical Bayes (EB) moderated-t "
+                "three-way conservation identity (Propositions 1–2) paired with Smyth empirical Bayes (EB) moderated-t "
                 "[@Smyth2004] and Berger two-sided 1× intersection-union dominance testing (IUT) [@Berger1982]. Because exact "
-                "conservation is an internal estimator property rather than proof of biological accuracy, we benchmark "
-                "OpenKit against 15 harmonized CPU and GPU comparators—where all 14 state-anchored comparators share "
-                "OpenKit's Theorem 2 backend to isolate transfer/OOD fidelity while Whole-cohort PB provides an unstratified "
-                "bulk-level upper bound—plus scAdam [@scAdam2026], unsupervised de novo Harmony + Leiden clustering paired "
-                "with cell-count-weighted per-cluster log2(CP10K+1) EB (StratLog2EB) or Theorem 2, donor-weighted least "
-                "squares (WLS), and matched abstaining two-way baselines across 1,279,832 quality-controlled (QC) cells from "
-                "340 unique human donors spanning 17 public datasets (including four orthogonal CITE-seq [@Stoeckius2017] "
-                "surface-protein cohorts) organized into nine human benchmark systems / ten assay cohorts (deduplicating "
-                "volunteers P1–P8 shared across GSE164378 3' and 5'; Table 1; Additional file 1: Supplementary Notes S1–S7, "
-                "Figs. S1–S6; Additional file 2: Supplementary Tables S1–S58)."
+                "conservation is an internal estimator property rather than proof of biological accuracy, we evaluate "
+                "OpenKit first on a non-circular Gamma–Poisson negative-binomial (NB) count benchmark against official "
+                "PyDESeq2, edgeR QL, limma, BiocPy SingleR, and CellTypist (Table S59), and then head-to-head against 15 "
+                "harmonized CPU and GPU comparators under a unified single-thread BLAS (1/1/1/1) CPU protocol—where all 14 "
+                "state-anchored comparators share OpenKit's Proposition 2 backend to isolate transfer/OOD fidelity while "
+                "Whole-cohort PB provides an unstratified bulk-level upper bound—plus scAdam [@scAdam2026], two-stage "
+                "OpenKit-to-edgeR per-state DE, unsupervised de novo Harmony + Leiden clustering paired with cell-count-"
+                "weighted per-cluster log2(CP10K+1) EB (StratLog2EB) or Proposition 2, donor-weighted least squares (WLS), "
+                "and matched abstaining two-way baselines across 1,279,832 quality-controlled (QC) cells from 340 unique "
+                "human donors spanning 17 public datasets (including four orthogonal CITE-seq [@Stoeckius2017] surface-"
+                "protein cohorts) organized into nine human benchmark systems / ten assay cohorts (deduplicating volunteers "
+                "P1–P8 shared across GSE164378 3' and 5'; Table 1; Additional file 1: Supplementary Notes S1–S7, Figs. "
+                "S1–S6; Additional file 2: Supplementary Tables S1–S61)."
             ),
         ],
     ),
@@ -409,7 +429,7 @@ _RAW_SECTIONS_EN = [
                 "donor-level support across small cohorts; zero cells deleted; toggleable via enable_ood = False for "
                 "high-coverage references) and partitions all K_open states into bilaterally supported S_shared (both arms "
                 "meeting cell-weight, donor-count, and optional min_group_prop thresholds) versus insufficiently supported "
-                "S_insuff. Stage 4 applies Theorems 1–2 via a shared linear projection to guarantee exact donor- and "
+                "S_insuff. Stage 4 applies Propositions 1–2 via a shared linear projection to guarantee exact donor- and "
                 "coefficient-level conservation, β̂_total(g) ≡ β̂_shift(g) + β̂_within(g) + β̂_unident(g; S_insuff) "
                 "(error ≤ 1.24 × 10⁻¹⁴; Fig. S1B), paired with Smyth EB moderated-t [@Smyth2004] and Berger 1× IUT "
                 "dominance testing [@Berger1982]."
@@ -423,10 +443,12 @@ _RAW_SECTIONS_EN = [
                 "closure induces proportion dilution in β̂_shift, quantified below). On human bone marrow mononuclear cell "
                 "(BMMC) CITE-seq (GSE194122; 90,261 cells, 9 donors, orthogonal 134-ADT ground truth) [@LueckenBMMC2021], "
                 "replacing two-way with matched three-way decomposition on CaseOnly_EmergentState (4 omitted-reference "
-                "combinations) lowered unidentifiable false calls at 20% coverage across 5 of 7 transfer architectures—"
-                "halving OpenKit from 14.3% to 7.0% (13.6% → 6.8% in the single-thread 4-method audit; Tables S1, S55)—"
-                "while closed-set SingleR (15.8%) and Hard LogReg (16.4%) remained unchanged because control-arm "
-                "misclassification prevented S_insuff triggering (Fig. 1C)."
+                "combinations) under unified single-thread official baselines reduced unidentifiable false calls at 20% "
+                "coverage exclusively in the two open-set architectures—cutting OpenKit 2.29-fold from 16.1% to 7.0% "
+                "(13.6% → 6.8% in the four-method audit; Tables S1, S55) and Simple 1-Bin from 17.7% to 12.4%—whereas all "
+                "five closed-set mappers (Harmony 16.8% → 16.8%, Scanpy 15.5% → 15.6%, Hard LogReg 17.0% → 17.0%, official "
+                "BiocPy SingleR 17.1% → 17.1%, and official CellTypist 17.5% → 18.4%) failed to curb emergent leakage "
+                "because control-arm misclassification prevented S_insuff triggering (Fig. 1C)."
             ),
             (
                 None,
@@ -437,7 +459,8 @@ _RAW_SECTIONS_EN = [
                 "(Fig. 1E; Table S44). On BMMC 16-omission (Fig. 1D), closed mode suffered 15.1% mean FAR@10% (30.1% Fold "
                 "A / 0.2% Fold B) and pooling rejected cells into 1-Bin Unknown worsened error to 24.6% (44.2% / 5.0%, "
                 "AURC = 0.5028) by conflating omitted Myeloid and B lineages; donor-harmonized multi-cluster OOD slashed "
-                "error to 0.31% (0.5% / 0.2%, AURC = 0.3164; 0.9% two-fold mean under multithreaded BLAS in Table S4). "
+                "error to 0.31% (0.46% / 0.17%, AURC = 0.3164, identically reproduced in Table S4 and Table 3 under pinned "
+                "single-thread BLAS 1/1/1/1). "
                 "Five-seed Wilk Seq-Well trajectories (Fig. 1E; Table S44) clarify both the strength and trade-off of "
                 "anchor recentering: toggling Anchor Off → On cut distance-gate triggering 13.0-fold across 5/5 seeds "
                 "(23.1% → 1.8%), halved union OOD (27.3% → 12.2%), and improved 1-Bin FAR@10% (7.5% → 4.9%); in the "
@@ -448,10 +471,14 @@ _RAW_SECTIONS_EN = [
             ),
             (
                 None,
-                "Across 20 balanced 4-vs-4 BMMC global-null permutations (60,000 tests; Fig. S1C; Table S3), marginal "
-                "p_within < 0.05 matched nominal 5% (4.91% ± 0.70% SEM), Berger 1× IUT remained conservative (0.65% ± "
-                "0.22%), and nominal BH FDR ≤ 0.05 yielded 0.00% false discoveries (whereas an unadjusted heuristic "
-                "Score > 2.0 in RefPCA-Uncal exceeded threshold in 1.52% ± 0.30% of null tests). To probe calibration "
+                "Across 20 global-null permutations at BOTH min_group_prop = 0.0 and 0.005 (360,000 tests spanning BMMC "
+                "4-vs-4, 96-donor E-MTAB-10026 site-stratified 12-state, and E-MTAB-10026 OpenKit RNA-transferred states; "
+                "Fig. S1C; Table S3), marginal p_within < 0.05 tracked the nominal 5% level cleanly (BMMC 4.37% ± 0.53% "
+                "[0.0] and 4.36% ± 0.54% [0.005]; E-MTAB 12-state 5.12% ± 0.89% and 5.13% ± 0.89%; E-MTAB OpenKit RNA "
+                "5.22% ± 1.03% and 5.20% ± 1.02% SEM [exact 5.205%]), Berger 1× IUT remained conservative (1.18%–1.99%), "
+                "and nominal BH FDR ≤ 0.05 AND ≤ 0.10 yielded exactly 0.00% false discoveries across all 120 permutation "
+                "runs—even when min_group_prop = 0.005 actively triggered S_insuff in 20/20 E-MTAB permutations (mean "
+                "1.00–1.30 states; confirming zero post-selection inflation under label permutation). To probe calibration "
                 "under active composition and single-arm shifts, we ran a 20-replicate known-injection semi-synthetic "
                 "stress test on real 96-donor E-MTAB-10026 proportions and covariates (~COVID + Site + Sex + Age_z; 80% "
                 "non-injected δ_within ≡ 0 genes, 20% 1.45× injected genes; Methods; Table S56). Under case-only "
@@ -476,19 +503,25 @@ _RAW_SECTIONS_EN = [
             (
                 None,
                 "Aligning omitted-reference (Fig. 2C–D; 16 combinations) directly above matched 7-lineage reference "
-                "(Fig. 2E; 10 combinations, zero omitted lineages) on the identical FAR@10% scale sharpens OpenKit's "
-                "defensive niche (Tables S4–S5). Across BMMC omission, error was sharply asymmetric between cross-site "
-                "folds because site-specific batch shifts drove closed-set misrouting primarily in Fold A (Donors 6–9; "
-                "Fold B closed-mapper error remained < 0.5%). On Fold A (Fig. 2C–D), OpenKit achieved 1.5% FAR@10% "
-                "(Fold A AURC = 0.3636; two-fold mean FAR@10% = 0.9%, mean AURC = 0.3242)—19.7-fold lower than SingleR "
-                "(29.6% Fold A / 15.0% two-fold mean, 16.7-fold lower on mean) and far below Fold A CellTypist (27.8% / "
-                "14.1% mean), GPU scANVI Closed (28.3% / 14.5% mean), Simple 1-Bin (43.2% / 24.4% mean), Whole-cohort PB "
-                "(68.3% / 69.5% mean), Harmony (8.7% / 4.5% mean), GPU scPoli OpenOOD (7.2% / 3.6% mean), and GPU scANVI "
-                "OpenOOD (5.7% / 2.9% mean), trailing only reference-free kNN Nbhd DE (0.8% Fold A / 0.4% mean). "
-                "Conversely, when zero lineages are omitted on the matched 7-lineage same-platform reference (Fig. 2E), "
-                "SingleR (4.4% mean) and GPU scANVI OpenOOD (5.4%) achieve lower descriptive FAR@10% than OpenKit (7.5%, "
-                "matching scPoli OpenOOD 7.5% and slightly ahead of Harmony 8.0%)—showing why SingleR's 3.1 pp matched-"
-                "reference edge collapses 17- to 20-fold as soon as an atlas omits clinical lineages."
+                "(Fig. 2E; 10 combinations, zero omitted lineages) on the identical FAR@10% scale highlights OpenKit's "
+                "bone marrow robustness under unified single-thread official baselines (Tables S4–S5). Across BMMC "
+                "omission, error was sharply asymmetric between cross-site folds because site-specific batch shifts drove "
+                "closed-set misrouting primarily in Fold A (Donors 6–9; Fold B error remained ≤ 1.5% across reference "
+                "mappers). OpenKit achieved #1 overall across all 16 methods at 0.31% two-fold mean FAR@10% (Fold A "
+                "0.46%, Fold A AURC = 0.3468; Fold B 0.17%, mean AURC = 0.3164)—even edging reference-free Soft-kMeans-"
+                "Nbhd (0.33% mean; 0.67% Fold A)—and cutting error 5.0-fold vs official BiocPy SingleR 0.5.0 (1.56% mean; "
+                "3.00% Fold A, 6.5-fold lower), 7.1-fold vs Harmony (2.21% mean; 4.25% Fold A), 9.3-fold vs GPU scANVI "
+                "OpenOOD (2.90%), 11.6-fold vs GPU scPoli OpenOOD (3.63%), 31-fold vs Scanpy (9.83%), 43-fold vs Hard "
+                "LogReg (13.35%), 46-fold vs GPU scANVI Closed (14.46%), 55-fold vs official CellTypist 1.7.1 "
+                "(majority_voting=True: 17.23% mean; 32.92% Fold A, 71.6-fold lower), 79-fold vs Simple 1-Bin (24.60%), "
+                "and >200-fold vs Whole-cohort PB (68.62%). Moreover, on the matched 7-lineage same-platform reference "
+                "(Fig. 2E; zero omitted lineages), OpenKit also ranked #1 of all 16 methods at 5.07% mean FAR@10% (Fold A "
+                "5.13% / Fold B 5.00%, mean AURC = 0.3451), outperforming GPU scANVI OpenOOD (5.43%), Simple 1-Bin "
+                "(5.43%), GPU scPoli OpenOOD (7.47%), Soft-kMeans-Nbhd (7.53%), Harmony (8.20%), official SingleR 0.5.0 "
+                "(11.00%, 2.17-fold higher), official CellTypist 1.7.1 (11.50%, 2.27-fold higher), and Scanpy (12.03%). "
+                "On BMMC Emergent4 (Table S4), OpenKit similarly ranked #1 among all 14 reference-anchored methods "
+                "(48.92% FAR@10%, AURC = 0.6746 vs Simple 1-Bin 58.16%, Harmony 64.50%, official CellTypist 64.59%, and "
+                "official SingleR 68.33%), trailing only reference-free Soft-kMeans-Nbhd (36.34%)."
             ),
             (
                 "Spherical OOD gating curbs cross-platform distance saturation across five assay transitions",
@@ -502,7 +535,7 @@ _RAW_SECTIONS_EN = [
                 "blood (52.0% → 1.49%), 10x 5' Liu COVID (39.3% → 0.21%), plate MARS-seq (20.5% → 0.00%), and 5' "
                 "vaccination (3.3% → 0.61%). Union OOD fell accordingly in Seq-Well, RA, and Liu 5', while in sparse "
                 "plate MARS-seq myeloma confidence gating routed malignant plasma cells into OOD subclusters (71.6% union "
-                "OOD) and improved AURC (0.0581 → 0.0395). On Wilk Seq-Well, all four unmodeled lineages—RBC* (62.4%), "
+                "OOD) and improved AURC (0.0523 → 0.0390). On Wilk Seq-Well, all four unmodeled lineages—RBC* (62.4%), "
                 "Platelets* (38.3%), Granulocytes* (35.7%), and γδ T* (21.2%)—ranked top-4 in OpenKit OOD enrichment "
                 "(Fig. 3C; Table S7), though absolute OOD recall spanned 21.2%–62.4% and modeled cytotoxic CD8 T cells "
                 "exhibited 19.7% union OOD reflecting shared cytotoxic lymphocyte programs across CD8 T, NK, and γδ T."
@@ -511,14 +544,21 @@ _RAW_SECTIONS_EN = [
                 None,
                 "Paired leave-one-donor-out jackknives at 10% and 20% coverage (Fig. 3D; full bounds in Table 2; Tables "
                 "S8–S13) show directional cross-platform point-estimate gains with wide small-sample LOO 95% CIs spanning "
-                "zero. On Wilk Seq-Well (n = 13), OpenKit achieved 2.3% FAR@10% (AURC = 0.375; exact 0.3745 in Tables S6, "
-                "S8, S32), outperforming Harmony (9.3%, 12/13 wins), CellTypist (6.0%, 13/13), GPU scPoli OpenOOD (5.3%, "
-                "11/13), Scanpy (11.0%, 12/13), and Whole-cohort PB (52.0%, 13/13)—while GPU scPoli Closed (1.0%, AURC = "
-                "0.3664, Table 3) led Wilk point estimates—and ranked #3/13 (3.0%) under fine 20-state annotations "
-                "(Fig. S4B). On same-platform 10x 3' GSE155673 (n = 12) [@Arunachalam2020], OpenKit (15.0% FAR@10%, "
-                "AURC = 0.376) outperformed Harmony (30.3%), CellTypist (28.7%), GPU scPoli OpenOOD (31.3%), and "
-                "Whole-cohort PB (49.3%), whereas GPU scANVI OpenOOD (8.3%), 1-bin baselines (8.3%–11.3%), and RefPCA-"
-                "Uncal (10.7%, AURC = 0.370) led point estimates on this same-platform cohort."
+                "zero. On Wilk Seq-Well (n = 13), resolution strongly separates open-set from closed-world behavior: under "
+                "AuthorCoarse13 (Table 3), OpenKit achieved 3.33% FAR@10% (AURC = 0.3776), outperforming Soft-kMeans-Nbhd "
+                "(4.00%), Simple 1-Bin (4.33%), GPU scPoli OpenOOD (5.33%), Harmony (9.33%, 12/13 LOO wins), Scanpy "
+                "(11.00%, 12/13), and Whole-cohort PB (52.00%, 13/13), while official CellTypist (0.33%; Δ = +3.00 pp "
+                "[−9.06, +15.06]), official SingleR (0.67%; Δ = +2.66 pp [−4.95, +10.27]), and GPU scPoli Closed (1.00%) "
+                "led coarse point estimates where lumping masks developing neutrophils. Critically, under fine 20-state "
+                "author annotations resolving developing neutrophils and plasmablasts (AuthorFine20; Fig. S4B; Table S8), "
+                "OpenKit ranked #1 of all 13 methods by a landslide at 2.00% FAR@10% (9.17% FAR@20%, AURC = 0.3180)—"
+                "beating GPU scANVI OpenOOD (2.33%), Hard LogReg (8.67%), official SingleR (10.00%, 5.0-fold worse), "
+                "Soft-kMeans-Nbhd (18.00%, 9.0-fold worse), official CellTypist (19.67%, 9.8-fold worse), Harmony (32.67%), "
+                "and Whole-cohort PB (71.67%). On same-platform 10x 3' GSE155673 (n = 12) [@Arunachalam2020], OpenKit "
+                "(14.00% FAR@10%, AURC = 0.3733) beat Soft-kMeans-Nbhd (17.00%), official SingleR (25.00%, 12/12 LOO wins), "
+                "official CellTypist (29.33%, 12/12 LOO wins), Scanpy (30.00%), Harmony (30.33%, 9/12), GPU scPoli OpenOOD "
+                "(31.33%), and Whole-cohort PB (49.33%), whereas GPU scANVI OpenOOD (8.33%), 1-bin baselines (8.33%–11.33%), "
+                "and RefPCA-Uncal (9.67%, AURC = 0.3677) led point estimates on this same-platform cohort."
             ),
             (
                 "Pre-locked retrospective validation across three clinical cohorts (148 donors)",
@@ -526,36 +566,44 @@ _RAW_SECTIONS_EN = [
                 "Tables S14–S23, S37–S39), OpenKit maintained consistent cross-platform protection. On plate MARS-seq "
                 "multiple myeloma (66 donors, mapped from the 7-lineage 10x 3' BMMC reference, which lacks a dedicated "
                 "SDC1⁺/XBP1⁺ plasma-cell state) [@Ledergor2018], this heavily within-state-dominated contrast (77% true "
-                "positives) yielded 0.00% empirical FAR at nominal BH FDR ≤ 0.05 across 10 of 11 calling methods (OpenKit "
-                "613 calls; 834 under B-lineage omission vs up to 1,494 for PB and 1,277 for scANVI 1-Bin; Table S14). "
-                "OpenKit (AURC = 0.0395; #9/13 under B-lineage omission in Fig. S4A) outperformed GPU scPoli (0.0873), "
-                "CellTypist (0.0662, 0 calls), and GPU scANVI OpenOOD (0.0549, 1 call) by avoiding severe power collapse, "
-                "whereas closed, 1-bin, kNN, and whole-cohort PB baselines recorded marginally lower AURC (0.0327–0.0394)."
+                "positives) yielded 0.00% empirical FAR at nominal BH FDR ≤ 0.05 across all calling CPU methods (OpenKit "
+                "620 calls; 842 under B-lineage omission vs 1,494 for PB and 1,229 for official CellTypist; Table S14). "
+                "OpenKit (AURC = 0.0390; 0.0393 under B-lineage omission, #10/13 in Fig. S4A) outperformed Harmony "
+                "(0.0412, 13/22 JK wins), official SingleR (0.0419, 15/22 JK wins), RefPCA-Uncal (0.0523), GPU scANVI "
+                "OpenOOD (0.0549, 1 call), and GPU scPoli OpenOOD (0.0873), whereas official CellTypist (0.0363, Δ = "
+                "+0.0027 [−0.0439, +0.0493]), closed, 1-bin, Soft-kMeans-Nbhd (0.0384), and whole-cohort PB (0.0327) "
+                "recorded marginally lower AURC on this overwhelmingly within-state contrast."
             ),
             (
                 None,
-                "On 10x 5' Liu COVID-19 blood (46 donors, ~COVID + age + sex) [@Liu2021], OpenKit more than halved "
-                "nominal BH FDR ≤ 0.05 empirical FAR relative to Whole-cohort PB (24.8% → 11.5%; Fig. 4C–D), preventing "
-                "68.9% (226/328) of PB false calls—including excluding 8/8 composition-dominant genes (|β_shift| > "
-                "1.5|β_within| in author-state truth: NRGN, TPM4, LST1, CUX1, LYN, UNC119, MPP1, FAM110A; Table S20)—"
-                "while confirming 785 within-state DE genes (64.2% recall vs 81.4% PB; unmodeled granulocytes [36.2%] and "
-                "platelets [36.0%] ranked top-2 in OOD enrichment; GPU scANVI OpenOOD [11.0% FAR / 64.3% recall] and GPU "
-                "scPoli 1-Bin [11.1% / 65.3%] slightly Pareto-dominated OpenKit). On multi-batch RA autoimmune blood (36 "
-                "donors, ~RA + sex + age [CELLxGENE development_stage] + batch) [@Binvignat2024], OpenKit ranked #1 of "
-                "all 16 methods in AURC under both natural (0.5639) and Mono+B omission (0.5635) regimes. Re-running "
-                "OpenKit, Harmony, and CellTypist from scratch inside every delete-group block (Fig. 4A; Fig. S3A; Table "
-                "2) showed majority block wins against Harmony and CellTypist (15–19/18–23 blocks) alongside single-cohort "
-                "95% CIs spanning zero."
+                "On 10x 5' Liu COVID-19 blood (46 donors, ~COVID + age + sex) [@Liu2021], OpenKit achieved the lowest "
+                "nominal BH FDR ≤ 0.05 empirical FAR of all 15 calling methods (10.69% vs GPU scPoli OpenOOD 10.88%, GPU "
+                "scANVI OpenOOD 10.99%, GPU scPoli 1-Bin 11.12%, official CellTypist 11.32%, Simple 1-Bin 11.83%, "
+                "Soft-kMeans-Nbhd 11.91%, Harmony 13.58%, official SingleR 15.36%, and Whole-cohort PB 24.77%—a 2.32-fold "
+                "reduction vs PB; Fig. 4C–D), preventing 72.6% (238/328) of PB false calls—including excluding 8/8 "
+                "composition-dominant genes (|β_shift| > 1.5|β_within| in author-state truth: NRGN, TPM4, LST1, CUX1, "
+                "LYN, UNC119, MPP1, FAM110A; Table S20)—while confirming 752 within-state DE genes (842 total calls, "
+                "61.5% recall vs 81.4% PB; unmodeled granulocytes [36.2%] and platelets [36.0%] ranked top-2 in OOD "
+                "enrichment). On multi-batch RA autoimmune blood (36 donors, ~RA + sex + age [CELLxGENE "
+                "development_stage] + batch) [@Binvignat2024], OpenKit ranked #1 of all 16 methods in AURC under both "
+                "natural (0.5644) and Mono+B omission (0.5665) regimes. Re-running OpenKit, Harmony, and official "
+                "CellTypist 1.7.1 from scratch inside every delete-group block (Fig. 4A; Fig. S3A; Table 2) showed "
+                "consistent block wins against Harmony across all three cohorts (13/22 MARS-seq, 18/23 Liu, 17/18 RA) and "
+                "against official SingleR (15/22 MARS-seq, 17/18 RA) and CellTypist (17/18 RA), while official CellTypist "
+                "and SingleR edged full-curve AURC on within-state-dominated MARS-seq (+0.0027) and Liu (+0.0103 / "
+                "+0.0053) with all single-cohort 95% CIs spanning zero."
             ),
             (
                 "Orthogonal surface-protein audits and blinded 96-donor 192-ADT operating boundary",
                 "Beyond BMMC 134-ADT, we evaluated two additional zero-RNA surface-protein benchmarks (Fig. 4A–B, Fig. "
                 "S5; Table 2; Tables S26–S27, S46–S50). On GSE155673 Pure 39-ADT MarkerExcluded genes under multi-lineage "
-                "omission (Omit Mono+B+Plasmablast; Fig. 4B), OpenKit ranked #2/11 (16.6% FAR@10%), outperforming Harmony "
-                "(23.9%), CellTypist (24.6%), GPU scPoli OpenOOD (21.8%), and Whole-cohort PB (28.2%), trailing only "
-                "same-platform GPU scANVI OpenOOD (13.0%). Conversely, under coarse 8-gate natural truth lacking "
-                "CD41/CD235a antibodies, every open-set or kNN method showed elevated apparent FAR (22.2%–44.7%) relative "
-                "to closed 8-state mappers (9.5%–13.0%) due to state-granularity mismatch."
+                "omission (Omit Mono+B+Plasmablast; Fig. 4B), OpenKit achieved 18.7% FAR@10% (#2/8 featured mappers in Fig. "
+                "4B), outperforming Scanpy (19.7%), GPU scPoli OpenOOD (21.8%), official CellTypist (22.2%), official "
+                "SingleR (22.9%), Harmony (23.9%), Whole-cohort PB (28.2%), and Soft-kMeans-Nbhd (31.3%), behind Simple "
+                "1-Bin (8.8%), same-platform GPU scANVI OpenOOD (13.0%), and Hard LogReg (18.3%; Table S26). Conversely, "
+                "under coarse 8-gate natural truth lacking CD41/CD235a antibodies, every open-set or neighborhood method "
+                "showed elevated apparent FAR (22.2%–44.7%) relative to closed 8-state mappers (7.8%–13.0%) due to "
+                "state-granularity mismatch."
             ),
             (
                 None,
@@ -575,8 +623,22 @@ _RAW_SECTIONS_EN = [
                 "platelet-enriched cytoskeletal gene TPM4 (platelet expansion 1.92×, covariate-adjusted p = 0.134; mixed "
                 "ground truth GT_β_within = 0.21 vs GT_β_shift = 0.19), all open-set methods abstained whereas Harmony "
                 "and PB called Within; and among seven protein-verified monocyte interferon-stimulated genes (Table S50), "
-                "OpenKit recovered 2/7 (IFI44L, EPSTI1; missed by scPoli) while missing 5/7 (ISG15, MX1, IFIT3, OAS1, "
-                "IFI6; vs scAdam 3/7, PB 6/7)."
+                "OpenKit recovered 2/7 at whole-tissue IUT (IFI44L, EPSTI1; missed by scPoli) while missing 5/7 (ISG15, "
+                "MX1, IFIT3, OAS1, IFI6; vs scAdam 3/7, PB 6/7). Crucially, illustrating OpenKit's intended two-stage "
+                "workflow—using OpenKit for defensive S_shared/S_insuff attribution followed by negative-binomial per-"
+                "state DE on verified shared compartments—feeding OpenKit's S_shared CD14_Mono donor counts directly into "
+                "official edgeR quasi-likelihood DE (~COVID + Site + Sex + Age_z; Table S61) recovered 100% (6/6) of "
+                "expressed monocyte ISGs in the 3,000-gene panel (IFI44L log2FC = +2.38, EPSTI1 +1.79, ISG15 +1.86, MX1 "
+                "+1.64, OAS1 +1.18, IFI6 +2.35; BH FDR = 1.29×10⁻⁶ to 8.44×10⁻⁵) and 100% (3/3) of canonical S100 "
+                "alarmins (S100A8 +1.28, S100A9 +1.05, S100A12 +1.06; FDR = 2.18×10⁻⁸ to 2.63×10⁻⁵), whereas platelet-"
+                "enriched TPM4 showed modest intrinsic monocyte upregulation (+0.41, FDR = 0.0035) that whole-tissue IUT "
+                "conservatively held back due to platelet compositional contribution. In a matched head-to-head CPU pass "
+                "on E-MTAB-10026 against official BiocPy SingleR 0.5.0 and official CellTypist 1.7.1 (majority_voting=True, "
+                "277.8 s CPU—8.5-fold slower than OpenKit; Table S60; Fig. S5B), OpenKit closed mode outperformed both "
+                "official tools on CanonicalGate at default support (35.7% / 47.8% / AURC 0.6284 vs SingleR 36.3% / 51.0% "
+                "/ 0.6367 and CellTypist 37.0% / 51.0% / 0.6378) and at min_group_prop = 0.005 (24.7% / 41.2% / 0.6063 vs "
+                "25.0% / 43.3% / 0.6129 and 26.0% / 45.7% / 0.6156), while OpenKit open mode at 0.005 achieved the lowest "
+                "nominal FDR ≤ 0.05 empirical FAR across all eight evaluated rows (29.2% CanGate / 35.3% CrossSite)."
             ),
             (
                 None,
@@ -600,31 +662,55 @@ _RAW_SECTIONS_EN = [
             ),
             *_v25_sinsuff_paragraphs_en(),
             (
-                "Donor-weighting sensitivity and de novo Harmony + Leiden stratified pseudobulk comparison",
+                "Non-circular negative-binomial benchmark, donor weighting, and de novo Leiden comparison",
+                "Because the reference-anchored comparisons above share Proposition 2's linear CP10K backend to isolate "
+                "upstream routing fidelity, we independently constructed a non-circular Gamma–Poisson negative-binomial "
+                "(NB) raw-count benchmark (three replicates × 3,000 genes across 24 donors; ground truth defined strictly "
+                "from generative NB fold changes, zero Proposition 2 truth labeling) pitting OpenKit directly against "
+                "official PyDESeq2 0.7.0, official edgeR quasi-likelihood (inmoose 0.9.1), and official limma paired with "
+                "official BiocPy SingleR 0.5.0 and CellTypist 1.7.1 (Table S59). Under complete-reference compositional "
+                "shift (NB_CompShift_CompleteRef), unstratified whole-cohort PyDESeq2 and edgeR QL suffered 55.8% and "
+                "57.5% empirical FDP (91.2%–95.6% trap-marker FPR), stratified Stouffer meta-analysis suffered 38.7%–"
+                "41.8% FDP (14.5%–17.0% trap FPR), Cauchy omnibus achieved 5.3%–5.6% FDP (1.9%–3.3% trap FPR), and "
+                "OpenKit (min_group_prop = 0.005) achieved 0.00% FDP and 0.00% trap-marker FPR (69.8% recall, AUPRC = "
+                "0.9398). Once two lineages were omitted from the reference (NB_OmittedLineages_2Missing), every closed-"
+                "world official NB/limma pipeline collapsed to 40.1%–64.5% FDP (24.8%–95.9% trap-marker FPR across both "
+                "Stouffer meta and Cauchy omnibus aggregation), whereas OpenKit held 0.00% FDP and 0.00% trap-marker FPR "
+                "(61.2% recall, AUPRC = 0.8928). Under a case-only emergent single-arm lineage "
+                "(NB_SingleArm_Emergent_Sinsuff), closed-world official NB/limma pipelines similarly collapsed to 34.8%–"
+                "60.1% FDP (88.2%–98.4% case-only trap FPR), whereas OpenKit held 0.13% FDP and 0.00% trap-marker FPR "
+                "(83.3% recall, AUPRC = 0.9540)—confirming that OpenKit's defensive protection holds under native count-"
+                "based generative truth independent of its own linear estimator."
+            ),
+            (
+                None,
                 "To address donor statistical weighting and atlas-free clustering directly, we audited E-MTAB-10026 (96 "
                 "donors; 3.9× cell-count spread 634–2,500), Wilk Seq-Well (13 donors; uncapped cell-count spread), and "
                 "all 30 BMMC combinations (Table S58). First, replacing default equal-donor OLS with shared WLS "
-                "projections weighted by √N_d or N_d (via optional donor_weights) preserved exact Theorem 2 conservation "
+                "projections weighted by √N_d or N_d (via optional donor_weights) preserved exact Proposition 2 conservation "
                 "across all cohorts (max error ≤ 3.84 × 10⁻¹⁵) and produced near-identical within-state estimates "
                 "(Pearson r = 0.995–1.000 on E-MTAB-10026 and BMMC, 0.979–0.995 on Wilk; Spearman ρ = 0.986–1.000 on "
                 "E-MTAB/BMMC and 0.937–0.983 on Wilk), while default equal-donor OLS matched or outperformed cell-count "
-                "WLS on every cohort (E-MTAB CanGate 40.0% vs 44.3% WLS_N; Wilk 3.3% vs 7.7%; BMMC Omit16 0.31% vs "
-                "0.29%)—empirically supporting equal donor biological-replicate weighting [@muscat2020, Squair2021]. "
+                "WLS on E-MTAB-10026 and Wilk while tying within 0.02 pp on BMMC Omit16 (E-MTAB CanGate 40.0% vs 44.3% "
+                "WLS_N; Wilk 3.3% vs 7.7%; BMMC Omit16 0.31% vs 0.29%)—empirically supporting equal donor biological-"
+                "replicate weighting [@muscat2020, Squair2021]. "
                 "Second, we benchmarked strictly group-blind unsupervised de novo PCA + donor-Harmony + Leiden clustering "
                 "(resolutions 0.5 and 0.8; zero reference atlas) paired with either cell-count-weighted per-cluster "
                 "log2(CP10K+1) Smyth EB aggregated across shared clusters via proportion-weighted Stouffer meta-t or "
-                "Cauchy ACAT omnibus (StratLog2EB_Meta / StratLog2EB_Omnibus) or OpenKit's Theorem 2 engine "
+                "Cauchy ACAT omnibus (StratLog2EB_Meta / StratLog2EB_Omnibus) or OpenKit's Proposition 2 engine "
                 "(DeNovo_HarmonyLeiden_OpenKit3Way; Table S58). StratLog2EB answers a distinct statistical estimand—"
                 "testing per-cluster DE existence (H0: β_k = 0) rather than >1.5× whole-tissue dominance—and therefore "
                 "excelled at top-10% ranking on within-state-dominated E-MTAB-10026 (17.7% CanGate / 28.7% CrossSite "
                 "via meta-t) while calling 2,168–2,350 genes at nominal FDR ≤ 0.05 (75.9%–83.7% apparent FAR against "
                 "whole-tissue dominance truth, reflecting legitimate calls on Mixed/bidirectional genes plus same-donor "
                 "cross-cluster Stouffer Z-correlation, alongside 45.4%–54.3% BMMC Omit16 and 27.7%–34.7% Wilk apparent "
-                "FAR). Plugging those exact same de novo Leiden clusters into OpenKit's Theorem 2 engine immediately "
+                "FAR). Plugging those exact same de novo Leiden clusters into OpenKit's Proposition 2 engine immediately "
                 "restored exact conservation (≤ 3.58 × 10⁻¹⁵), 0.50% BMMC Omit16 error, 29.0% BMMC emergent error, 6.7% "
                 "Wilk error, and 48.5%–49.2% CanGate / 52.9%–53.2% CrossSite E-MTAB FDR FAR—confirming seamless "
-                "compatibility when no atlas exists while reference-anchored OpenKit adds named cross-cohort state "
-                "alignment (32.6 s end-to-end [18.7 s transfer+OOD] vs 30.0–55.8 s de novo Leiden)."
+                "compatibility when no atlas exists (and demonstrating where unsupervised clustering outperforms fixed "
+                "reference transfer on unmodeled BMMC emergent states, 29.0% vs 48.9%), whereas reference-anchored OpenKit "
+                "adds cross-cohort named state alignment and outperforms de novo Leiden on BMMC Omit16 (0.31% vs 0.50%) "
+                "and Wilk (3.33% vs 6.7%; 32.6 s end-to-end vs 30.0–55.8 s de novo Leiden)."
             ),
             (
                 "Clinical stress test in human intervertebral disc degeneration: endothelial audit and age confounding",
@@ -643,7 +729,7 @@ _RAW_SECTIONS_EN = [
                 "CLDN5⁺ 0.137%, pure PECAM1⁺ & [CDH5|VWF|CLDN5]⁺ & PTPRC⁻ = 0.000% [0/59,943]) versus the multi-"
                 "compartment discovery atlas (PECAM1⁺ 4.23% [5.70% NP / 0.58% AF / 0.24% CEP], CDH5⁺ 1.34%, VWF⁺ 1.48%, "
                 "CLDN5⁺ 2.11%) and resolved surgical GSE153066: although 5.23% (3,184/60,879) of GSE153066 cells "
-                "expressed PECAM1, 60.3% (1,920/3,184; 3.15% of cohort) were PTPRC⁺ infiltrating leukocytes, whereas true "
+                "expressed PECAM1, 60.3% (1,920/3,184; 3.15% of cohort) were PTPRC⁺ or CD68⁺ infiltrating myeloid/leukocyte cells, whereas true "
                 "endothelial-specific markers were only 0.24% (CDH5⁺), 0.21% (VWF⁺), 0.28% (CLDN5⁺), and 0.22% (pure "
                 "PECAM1⁺ & endothelial-specific & PTPRC⁻). Uncentered closed-world transfer severely contradicted "
                 "cadaveric GSE230809 biology, assigning a donor-equal mean of 88.1% across all 11 donors (84.4% Healthy / "
@@ -659,11 +745,11 @@ _RAW_SECTIONS_EN = [
                 "All-Cell = −0.0885 [−0.2058, +0.0953]; vs Conv. Log2 = −0.1367 [−0.2296, +0.0757]), triggering "
                 "negative replication reporting. Exact donor ages (Fig. 5D, left; Table S36) exposed a 10-year "
                 "zero-overlap positivity violation between healthy cadaveric controls (21–27 y) and degenerated donors "
-                "(37–68 y): fitting ~Deg + Age via Theorem 2 (conservation 6.99 × 10⁻¹⁵; Fig. 5D, right) shifted nominal "
+                "(37–68 y): fitting ~Deg + Age via Proposition 2 (conservation 6.99 × 10⁻¹⁵; Fig. 5D, right) shifted nominal "
                 "p_dom < 0.05 within-state genes from 804 to 449 (−44.2%, 0 FDR ≤ 0.05), confirming inseparable age "
                 "confounding. In surgical GSE153066 (partial age overlap with only 1/8 controls ≥ 38 y: 32–40 y vs 38–47 "
                 "y), ~Deg + Age + Sex adjustment (conservation 1.24 × 10⁻¹⁴) yielded 50/19,339 (0.26%) nominal p_dom < "
-                "0.05 candidates—below the 0.65% global-null rate (all BH FDR = 1.00; illustrative decomposition of top "
+                "0.05 candidates—below the 1.23% single-thread BMMC global-null IUT rate (all BH FDR = 1.00; illustrative decomposition of top "
                 "nominal candidates shown strictly as a conservation check in Fig. 5E)."
             ),
             (
@@ -678,24 +764,31 @@ _RAW_SECTIONS_EN = [
             ),
             (
                 None,
-                "Synthesizing all nine high-signal benchmarks across all 16 harmonized methods (Table 3; Fig. 6B; Figs. "
-                "S1A, S2; Tables S32–S34) demonstrates formal multi-regime statistical superiority beyond noisy "
-                "single-cohort jackknives: OpenKit achieves the lowest nine-regime mean FAR@10% overall (12.48% vs kNN "
-                "Nbhd DE 12.66%, GPU scANVI OpenOOD 13.06%, scPoli Closed 14.59%, Simple 1-Bin 15.87%, Harmony 16.26%, "
-                "CellTypist 16.68%, SingleR 18.61%, and Whole-cohort PB 39.28%) and ranks #1 among all 14 reference-"
-                "anchored methods across mean FAR@10% (12.48%), FAR@20% (21.18%), and AURC (0.3952). Two-sided paired "
-                "Wilcoxon tests across the nine regimes confirm significant gains over Harmony (FAR@10% p = 0.0312, "
-                "FAR@20% p = 0.0078, AURC p = 0.0039), CellTypist (p = 0.0469, 0.0078, 0.0039), scPoli OpenOOD (p = "
-                "0.0312, 0.0156, 0.0039), Scanpy (p = 0.0156, 0.0156, 0.0195), scANVI Closed (p = 0.0234, 0.0391, "
-                "0.0742), Whole-cohort PB (p = 0.0078 across all three), RefPCA-Uncal (FAR@20% p = 0.0391, AURC p = "
-                "0.0078), and SingleR (FAR@20% p = 0.0391; worst-case nine-regime regret 6.67 vs 30.34 pp), while "
-                "remaining statistically indistinguishable from GPU scANVI OpenOOD (p = 0.30–0.58) and reference-free kNN "
-                "Nbhd DE (p = 0.55–0.91); collapsed to one mean per independent cohort (n = 6), OpenKit wins 6/6 cohorts "
-                "in AURC (p = 0.0312) over Harmony, CellTypist, and scPoli OpenOOD. Reference-free kNN Nbhd DE slightly "
-                "edges mean FAR@20% (20.80%) and AURC (0.3920) via synthetic BMMC yet degrades in multi-batch blood (RA "
-                "0.5920 vs 0.5639) and lacks named three-way conservation. OpenKit's aggregate lead stems from bounding "
-                "catastrophic omission or cross-platform failures (worst-case Table 3 reference-anchored FAR@10% regret = "
-                "6.67 pp; +7.33 pp vs scAdam 1-Bin on blinded E-MTAB-10026 at default min_group_prop = 0.0). One-time "
+                "Synthesizing all nine high-signal benchmarks (six independent cohorts totaling 480,051 cells, excluding "
+                "the separate 214,362-cell blinded E-MTAB-10026 validation and 374,508-cell spine audit) across all 16 "
+                "harmonized methods under unified single-thread BLAS (Table 3; Fig. 6B; Figs. S1A, S2; Tables S32–S34) "
+                "demonstrates consistent multi-regime protection: OpenKit achieves the lowest nine-regime mean FAR@10% "
+                "overall (12.48% vs Soft-kMeans-Nbhd 13.02%, GPU scANVI OpenOOD 13.06%, scPoli Closed 14.59%, Simple "
+                "1-Bin 15.87%, official BiocPy SingleR 15.95%, Harmony 17.10%, official CellTypist 18.15%, Scanpy 19.19%, "
+                "and Whole-cohort PB 39.47%) and ranks #1 among all 14 reference-anchored methods across mean FAR@10% "
+                "(12.48%), FAR@20% (21.16%), and AURC (0.3934), winning four strict column minimums in Table 3 (Mean "
+                "FAR@10%, BMMC Omit16 0.31%, BMMC Comp10 5.07%, and RA Nat AURC 0.5644). Exact two-sided paired Wilcoxon "
+                "signed-rank tests across the nine regimes confirm significant gains over GPU scPoli OpenOOD (FAR@10% p = "
+                "0.0391 [7/9], FAR@20% p = 0.0156 [7/9], AURC p = 0.0039 [9/9]), Scanpy (p = 0.0156 across all three "
+                "[7/9]), Harmony (FAR@20% p = 0.0078 [8/9], AURC p = 0.0039 [9/9]; FAR@10% p = 0.0781 [6/9]), GPU scANVI "
+                "Closed (FAR@10% p = 0.0469 [6/9], FAR@20% p = 0.0391 [6/9], AURC p = 0.0547 [7/9]), RefPCA-Uncal "
+                "(FAR@10% p = 0.0391 [6/9], FAR@20% p = 0.0391 [7/9], AURC p = 0.0078 [8/9]), and Whole-cohort PB "
+                "(FAR@10% p = 0.0078, FAR@20% p = 0.0078, AURC p = 0.0117 [8/9]); collapsed to one mean per independent "
+                "cohort (n = 6), OpenKit wins 6/6 cohorts in AURC (p = 0.0312) against both Harmony and GPU scPoli "
+                "OpenOOD. Against official BiocPy SingleR 0.5.0 and official CellTypist 1.7.1, OpenKit cuts mean FAR@10% "
+                "by 3.47 pp and 5.67 pp and wins 7/9 and 6/9 regimes in AURC (non-significant paired Wilcoxon across n = 9 "
+                "regimes, p = 0.1289 and 0.1641, because SingleR and CellTypist edge low-error within-state cohorts Liu, "
+                "MARS-seq, and coarse Wilk), while slashing worst-case reference-anchored FAR@10% regret from 19.41 pp "
+                "(SingleR) and 21.00 pp (CellTypist) down to 5.67 pp (+7.33 pp vs scAdam 1-Bin on blinded E-MTAB-10026 at "
+                "default min_group_prop = 0.0). OpenKit remains statistically indistinguishable from GPU scANVI OpenOOD "
+                "(p = 0.20–0.37) and reference-free Soft-kMeans-Nbhd (p = 0.30–0.74; edges mean FAR@20% 21.10% and AURC "
+                "0.3919 via synthetic BMMC Emergent4 yet degrades on multi-batch blood RA 0.5924 vs 0.5644 and lacks "
+                "named three-way conservation). One-time "
                 "reference calibration takes 9.36 s (10k Liu) or 14.95 s (15.9k Hao PBMC) on CPU, and post-fit query "
                 "attribution scales linearly O(N) to 80,000 cells in 4.69 s (0.59 s / 10k cells; Fig. 6C; Table 4; "
                 "Tables S41–S42). Figure 6D distills the openkit_decompose_anndata() workflow: select closed mode "
@@ -718,13 +811,15 @@ _RAW_SECTIONS_EN = [
                 "five-head model. Second, query anchor recentering curbs cross-platform distance-gate saturation 13-fold "
                 "within the same model (44-fold vs RefPCA-Uncal), though its downstream routing effect is cohort-"
                 "dependent (improving 1-Bin on Seq-Well and multi-cluster on GSE155673 while slightly elevating Seq-Well "
-                "multi-cluster FAR from 1.3% to 2.9%). Third, explicitly isolating S_insuff eliminates unidentifiable "
-                "single-arm leakage without discarding cells or breaking total conservation—halving BMMC RNA emergent "
-                "false calls and eliminating fixed-ADT CD14_Mono leakage (23.3%/19.2%/14.3% → 0.0%)—and proportion-"
-                "adaptive support (min_group_prop = 0.005) resolves O(ε·N_arm) large-cohort RNA bleed-through across all "
-                "6/6 RNA architectures on true-absent CD14_Mono (30.2% → 0.0%) while proving safe across three "
-                "independent large retrospective cohorts (Liu 46d, RA 36d, MARS-seq 66d) and lowering natural E-MTAB-"
-                "10026 FAR@10% (40.0% → 26.0% in exploratory post-hoc sensitivity; closed mode 35.0% → 24.7%). Retaining "
+                "multi-cluster FAR from 1.3% to 2.9%). Third, explicitly isolating S_insuff halves BMMC RNA emergent "
+                "leakage and eliminates fixed-ADT and proportion-adaptive true-absent CD14-monocyte leakage without "
+                "discarding cells or breaking total conservation—cutting BMMC RNA emergent false calls (16.1% → 7.0% in "
+                "Table S1; 13.6% → 6.8% in Table S55) and fixed-ADT CD14_Mono leakage (23.3%/19.2%/14.3% → 0.0%)—while "
+                "proportion-adaptive support (min_group_prop = 0.005) maintains 0.00% null FDR across 360,000 permutation "
+                "tests (Table S3), resolves O(ε·N_arm) large-cohort RNA bleed-through across all 6/6 RNA architectures on "
+                "true-absent CD14_Mono (30.2% → 0.0%), proves safe across three independent large retrospective cohorts "
+                "(Liu 46d, RA 36d, MARS-seq 66d), and lowers natural E-MTAB-10026 FAR@10% (40.0% → 26.0% in exploratory "
+                "post-hoc sensitivity; closed mode 35.0% → 24.7%). Retaining "
                 "min_group_prop = 0.0 for small cohorts (n_arm < 20, preventing shared Plasmablast over-exclusion on Wilk "
                 "13d) and enabling 0.005 for large cohorts (n_arm ≥ 20 / N_arm ≥ 20,000 cells) provides a principled, "
                 "scale-invariant rule."
@@ -740,14 +835,22 @@ _RAW_SECTIONS_EN = [
                 "three-way conservation. Consistent with independent zero-shot evaluations showing that calibrated linear "
                 "models match or rival large transformers [@Boiarsky2024, Kedzierska2025], OpenKit's lightweight five-"
                 "head CPU ensemble runs in 32.6 s (22.5 s closed mode) on 214k cells (4.4× faster than RTX 5090 scANVI, "
-                "52.6× faster than scPoli) and ranks #1 among all 14 reference-anchored methods across nine-regime mean "
-                "FAR@10%, FAR@20%, and AURC (paired Wilcoxon p = 0.0039–0.0469 vs Harmony, CellTypist, Scanpy, scPoli "
-                "OpenOOD, scANVI Closed, and PB; 6/6 independent cohorts in AURC vs Harmony/CellTypist/scPoli OpenOOD). "
-                "Conversely, when a same-platform reference already covers >92% of query cells without single-arm states, "
-                "closed or 1-bin mappers match or exceed open-set subclustering (BMMC matched-ref: SingleR 4.4% vs "
-                "OpenKit 7.5%, though SingleR collapses 17–20× under omission; blinded E-MTAB-10026 at min_group_prop = "
-                "0.0: scAdam 1-Bin 32.7%, Harmony 34.7%, and OpenKit's built-in closed/1-bin modes 35.0%/34.3% vs open-"
-                "set 40.0%). Similarly, our Table S58 comparison against de novo Harmony + Leiden StratLog2EB clarifies "
+                "8.5× faster than official CellTypist 1.7.1 [277.8 s CPU], and 52.6× faster than scPoli) and ranks #1 "
+                "among all 14 reference-anchored methods across unified single-thread nine-regime mean FAR@10% (12.48%), "
+                "FAR@20% (21.16%), and AURC (0.3934; including #1 on both BMMC Omit16 [0.31%] and matched-reference "
+                "Complete10 [5.07%], beating official SingleR [1.56% / 11.00%] and CellTypist [17.23% / 11.50%], and #1 "
+                "on Wilk AuthorFine20 [2.00% vs 10.00% / 19.67%]), with significant paired Wilcoxon gains over Harmony, "
+                "Scanpy, scPoli OpenOOD, scANVI Closed, RefPCA-Uncal, and PB (6/6 independent cohorts in AURC vs Harmony "
+                "and scPoli OpenOOD). Equally decisive, on a non-circular Gamma–Poisson NB count benchmark (Table S59), "
+                "OpenKit held empirical FDP to 0.00%–0.13% (0.00% trap-marker FPR) while closed-world official PyDESeq2, "
+                "edgeR QL, and limma collapsed to 34.8%–64.5% FDP under omitted or single-arm lineages. Conversely, when "
+                "a same-platform reference already covers >92% of query cells without single-arm states, closed or 1-bin "
+                "mappers match or exceed open-set subclustering (blinded E-MTAB-10026 at min_group_prop = 0.0: scAdam "
+                "1-Bin 32.7%, Harmony 34.7%, and OpenKit's built-in closed/1-bin modes 35.0%/34.3% vs open-set 40.0%, "
+                "with OpenKit closed outperforming both official SingleR and CellTypist in matched CPU evaluation, Table "
+                "S60). Similarly, our two-stage E-MTAB-10026 audit (Table S61: feeding OpenKit S_shared CD14_Mono directly "
+                "into official edgeR QL recovers 6/6 expressed monocyte ISGs and 3/3 S100 alarmins) and Table S58 de novo "
+                "Harmony + Leiden comparison clarify "
                 "estimand complementarity with modern per-cell-type DE tools (muscat, dreamlet, Memento [@muscat2020, "
                 "dreamlet2026, Memento2024]), misclassification-aware abundance models (DCATS [@DCATS2023]), and cluster-"
                 "free latent DE frameworks (miloDE, LEMUR, MrVI [@miloDE2024, LEMUR2025, MrVI2025]): per-cell-type count "
@@ -779,16 +882,20 @@ _RAW_SECTIONS_EN = [
                 "anchored KOB baseline (q_0, μ_0), the arm-mean interaction (Δπ)(Δμ) splits between β̂_shift (weight w_1 "
                 "= N_1 q_1 / (N_1 q_1 + N_0 q_0)) and β̂_within (weight w_0 = 1 − w_1), inducing harmonic-mean "
                 "attenuation of β̂_within under extreme asymmetric expansion and imbalanced arms (Supplementary Note S1). "
-                "While Theorem 2 generalizes identically to arbitrary donor weights (Table S58; WLS conservation ≤ 3.84 "
-                "× 10⁻¹⁵), equal-donor OLS consistently matched or outperformed cell-count WLS by preventing large-count "
+                "While Proposition 2 generalizes identically to arbitrary donor weights (Table S58; WLS conservation ≤ 3.84 "
+                "× 10⁻¹⁵), equal-donor OLS matched or outperformed cell-count WLS on E-MTAB-10026 and Wilk while tying "
+                "within 0.02 pp on BMMC Omit16, preventing large-count "
                 "donors from dominating replicate variance [@muscat2020, Squair2021]. Third, isolating high-variance "
                 "single-arm compartments trades whole-tissue nominal BH FDR ≤ 0.05 sensitivity for zero unidentifiable "
                 "calls (Fig. S6C; Table S56), and S_insuff support partitioning inspects arm labels after strictly "
-                "group-blind transfer and OOD subclustering (verified null-calibrated in 4v4 permutations, Fig. S1C). "
-                "Fourth, benchmark ground-truth labels use the linear-CP10K 1.5× margin on orthogonal ADT/author states, "
-                "which we mitigated via MarkerExcluded genes, independent stratified-OLS Indep_WTop20, and known-injection "
-                "stress testing. Fifth, capped k_ood ≤ 4 subclustering and dataset-wise z-scoring can over-compress "
-                "extreme tissue divergence (e.g., cadaveric spine GSE230809, negative replication ΔR = −0.0885/−0.1367, "
+                "group-blind transfer and OOD subclustering (verified null-calibrated at 0.00% FDR across 360,000 "
+                "permutation tests at both 0.0 and 0.005, Fig. S1C; Table S3). "
+                "Fourth, real-cohort benchmark truth labels use the linear-CP10K 1.5× margin on orthogonal ADT/author "
+                "states, which we corroborated via MarkerExcluded genes, independent stratified-OLS Indep_WTop20, known-"
+                "injection stress testing, and the non-circular Gamma–Poisson NB count benchmark against official "
+                "PyDESeq2/edgeR/limma (Table S59). Fifth, capped k_ood ≤ 4 subclustering and dataset-wise query column "
+                "and 40-PC Z-scoring (transfer.py:209) can distort angular geometry under severely skewed composition "
+                "(e.g., avascular cadaveric spine GSE230809: 80.7% union OOD, negative replication ΔR = −0.0885/−0.1367, "
                 "10-year age positivity violation), whereas endothelial-specific marker audits (CDH5/VWF/CLDN5 + "
                 "PTPRC/CD68) confirmed that OpenKit accurately tracked true endothelium in surgical GSE153066. Finally, "
                 "single-cohort jackknife 95% CIs typically span zero (Table 2), while n = 11–16 cohorts support only "
@@ -808,7 +915,7 @@ _RAW_SECTIONS_EN = [
                 "isolating unidentifiable single-arm cell states (S_insuff) with proportion-adaptive support while "
                 "separating composition shifts from covariate-adjusted within-state transcriptional regulation across "
                 "imperfect atlases and cross-platform cohorts. By uniting multi-cluster OOD subclustering, spherical OOD "
-                "gating, exact Theorem 1–2 three-way conservation (including donor-WLS and de novo cluster compatibility), "
+                "gating, exact Proposition 1–2 three-way conservation (including donor-WLS and de novo cluster compatibility), "
                 "and Smyth EB 1× IUT dominance inference—alongside transparent operating boundaries and toggleable closed "
                 "routing—OpenKit delivers a reproducible accounting layer complementing stratified per-cell-type DE in "
                 "clinical single-cell genomics."
@@ -871,7 +978,11 @@ _RAW_SECTIONS_EN = [
                 "row-L2 cosine centroids; (G2) col-z row-L2 cosine centroids; (G3) col-z spherical PCA (≤ 40 PCs) L2 "
                 "logistic regression (C = 2.0); (G4) col-z spherical PCA MLP ((64, 32), α = 10⁻², ≤ 80 epochs); and (G5) "
                 "reference-standardized PCA L2 logistic regression (C = 0.5; G3–G5 trained on ≤ 15,000 class-balanced "
-                "reference cells). Reference donor folds (min(n_ref_donors, 4)) calibrate per-head NLL temperatures T_g "
+                "reference cells). After projecting query cells onto the reference 40-PC SVD basis for heads G3–G4 and "
+                "spherical PCA cosine distance, transfer.py:209 re-applies dataset-wise column Z-scoring across query "
+                "cells prior to row L2-normalization to remove cross-platform principal-component scale shifts (noting in "
+                "Table 5 and Discussion that severely composition-skewed single-tissue queries such as avascular NP can "
+                "incur angular shift under full-cohort PC Z-scoring). Reference donor folds (min(n_ref_donors, 4)) calibrate per-head NLL temperatures T_g "
                 "and collect out-of-donor spherical cosine distances d_cos(i) = 0.5(1 − max_k cos_PCA) + 0.5(1 − max_k "
                 "cos_G2) to set median m_ref, robust scale MAD_ref = max(1.4826 · median|d_cos − m_ref|, 10⁻³), pooled "
                 "98th percentile q_ref, and z_ref = max((q_ref − m_ref)/MAD_ref, 2.0). At query time, G1–G4 average into "
@@ -889,22 +1000,23 @@ _RAW_SECTIONS_EN = [
                 "N_ood ≥ 100, OOD cells select ≤ 800 dispersed genes, compute ≤ 15 PCs via TruncatedSVD, apply "
                 "donor-only Harmony (8 iterations) [@Harmony2019], and cluster into nc = min(4, max(1, N_ood // 200)) "
                 "subclusters via MiniBatchKMeans (K_open = K_ref + nc; K_open = K_ref if N_ood < 100). Setting "
-                "enable_ood = False bypasses OOD subclustering (K_open = K_ref) for >92%-covered references, while "
+                "enable_ood = False bypasses OOD subclustering (K_open = K_ref) for >92%-covered references, "
+                "enable_anchor_recenter (CLI --disable-anchor-recenter) toggles query anchor recentering, and "
                 "n_ood_clusters = 1 selects the 1-bin ablation."
             ),
             (
-                "Theorems 1–2: Exact donor-level three-way conservation, proportion-adaptive support, and donor WLS (inference.py)",
+                "Propositions 1–2: Exact donor-level three-way conservation, proportion-adaptive support, and donor WLS (inference.py)",
                 "In openkit_sc/inference.py (Table 5), let d ∈ {1, ..., D} index donors with condition c_d ∈ {0, 1}, "
                 "state weights W_{i,k} (Σ_k W_{i,k} = 1), donor proportions π_{d,k}, and cell-averaged CP10K pseudobulk "
                 "e_d(g) = Σ_k π_{d,k} μ_{d,k}(g). State k enters S_shared iff both arms have total cell weight ≥ 10.0, "
                 "mean arm proportion ≥ min_group_prop (default 0.0; recommended 0.005 for large cohorts with n_arm ≥ 20 "
                 "or N_arm ≥ 20,000 cells), AND ≥ min(2, n_arm) donors contributing ≥ 2.0 cells; remaining states enter "
                 "S_insuff. Using group-blind pooled anchors q_pool[k], μ_pool[k,g], E_0(g) = Σ_{k ∈ S_shared} q_pool[k] "
-                "μ_pool[k,g], and s_pool(g) = mean_d(e_d(g)) + 0.1, Theorem 1 defines Y_d^tot(g) = (e_d(g) − E_0(g)) / "
+                "μ_pool[k,g], and s_pool(g) = mean_d(e_d(g)) + 0.1, Proposition 1 defines Y_d^tot(g) = (e_d(g) − E_0(g)) / "
                 "s_pool(g), Y_d^shift(g) = [Σ_{S_shared} (π_{d,k} − q_pool[k]) μ_pool[k,g]] / s_pool(g), Y_d^within(g) = "
                 "[Σ_{S_shared} π_{d,k} (μ_{d,k}(g) − μ_pool[k,g])] / s_pool(g), and Y_d^unident(g) = [Σ_{S_insuff} "
                 "π_{d,k} μ_{d,k}(g)] / s_pool(g), conserving Y_d^tot ≡ Y_d^shift + Y_d^within + Y_d^unident pointwise. "
-                "Theorem 2: For any full-rank donor design X ∈ ℝ^{D × p} and any positive diagonal donor weight matrix "
+                "Proposition 2: For any full-rank donor design X ∈ ℝ^{D × p} and any positive diagonal donor weight matrix "
                 "W_don (default W_don = I for equal-donor OLS; optional donor_weights), applying the shared projection "
                 "P_{X,W} = (X^T W_don X)^+ X^T W_don preserves β̂_total(g) ≡ β̂_shift(g) + β̂_within(g) + β̂_unident(g; "
                 "S_insuff) to IEEE-754 precision (≤ 1.24 × 10⁻¹⁴ OLS; ≤ 3.84 × 10⁻¹⁵ WLS; Fig. S1B; Tables S45, S58)."
@@ -938,10 +1050,18 @@ _RAW_SECTIONS_EN = [
                 "independent large retrospective cohorts (Liu 46d, RA 36d, MARS-seq 66d), Wilk 13d, and BMMC. For Table "
                 "S58, donor-WLS evaluated w_d ∈ {1, √N_d, N_d} via shared W^{1/2} pre-multiplication; de novo clustering "
                 "ran strictly group-blind 1,200-HVG TruncatedSVD (30 PCs), donor-Harmony (10 iterations), kNN (k = 15), "
-                "and igraph Leiden (resolutions 0.5 and 0.8), evaluated via both OpenKit Theorem 2 "
+                "and igraph Leiden (resolutions 0.5 and 0.8), evaluated via both OpenKit Proposition 2 "
                 "(DeNovo_HarmonyLeiden_OpenKit3Way) and cell-count-weighted per-cluster log2(CP10K+1) Smyth EB "
                 "moderated-t aggregated across bilaterally supported clusters via proportion-weighted Stouffer meta-t "
-                "(StratLog2EB_Meta) or Cauchy ACAT omnibus (StratLog2EB_Omnibus). For Spine IVDD (Fig. 5; Table S31), a "
+                "(StratLog2EB_Meta) or Cauchy ACAT omnibus (StratLog2EB_Omnibus). For the non-circular NB count benchmark "
+                "(Table S59), raw integer UMI matrices (3 replicates × 24 donors × 3,000 genes across 8–10 states) were "
+                "drawn from Gamma–Poisson distributions with donor-level random effects and known generative within-state "
+                "fold changes plus lineage-exclusive trap markers across three regimes (complete reference, 2 omitted "
+                "lineages, and case-only emergent lineage), benchmarked against official PyDESeq2 0.7.0, official edgeR "
+                "quasi-likelihood (inmoose 0.9.1), and official limma paired with official BiocPy SingleR 0.5.0 and "
+                "CellTypist 1.7.1. For two-stage E-MTAB-10026 validation (Tables S60–S61), raw donor counts aggregated "
+                "within OpenKit S_shared CD14_Mono cells were modeled via official edgeR QL (~C(cond, Treatment('ctrl')) "
+                "+ Site + Sex + Age_z) with positive log2FC indicating COVID-19 upregulation. For Spine IVDD (Fig. 5; Table S31), a "
                 "pre-locked three-cohort surgical discovery consensus (SHA256 = 28273433...) was tested on unseen "
                 "GSE230809 via ΔR with pass criteria ΔR ≥ +0.10 and bootstrap 95% CI > 0."
             ),
@@ -949,17 +1069,22 @@ _RAW_SECTIONS_EN = [
                 "Comparator suite, resampling symmetry, BLAS pinning, and open-source archiving",
                 "All 16 master-benchmark methods—plus scAdam (scParadise 1.2.0 [@scAdam2026]) on E-MTAB-10026—shared "
                 "identical full-library CP10K inputs, 3,000 genes, covariate designs, and (for state-anchored methods) "
-                "Theorem 2 EB-IUT (Python/SciPy [@SciPy2020]). GPU scPoli [@scArches2022, scPoli2023], scANVI "
-                "[@scANVI2021, scviTools2022], and scAdam [@scAdam2026] ran on one RTX 5090, alongside Whole-cohort PB "
-                "[@muscat2020, Smyth2004] and reference-free kNN Neighborhood DE [@miloDE2024]. Single-thread BLAS "
-                "(OMP/OPENBLAS/MKL/NUMEXPR = 1) was pinned for same-model ablations (Tables S43–S44), blinded "
-                "E-MTAB-10026 (Tables S46–S50), S_insuff and stress tests (Tables S51–S58), and standalone verification "
-                "(bitwise repeatability max |diff| = 0.0 on BMMC Fold A; Table S45). Paired uncertainty used "
-                "leave-one-donor-out (n = 12–13) or stratified delete-group jackknife (22×3d MARS-seq, 23×2d Liu, 18×2d "
-                "RA, 21 blocks E-MTAB-10026) [@EfronStein1981], with fixed-upstream GPU rows explicitly flagged in Table "
-                "2; multi-regime summary comparisons across Table 3 used exact two-sided paired Wilcoxon signed-rank "
-                "tests. Source code, all 58 Supplementary Tables, pre-locked protocols, compact sufficient-statistics "
-                "fixtures, claims-to-table traceability matrix, and the standalone verification suite ship in openkit-sc "
+                "Proposition 2 EB-IUT (Python/SciPy [@SciPy2020]). Official reference-transfer packages BiocPy singler "
+                "0.5.0 [@SingleR2019] and celltypist 1.7.1 (majority_voting=True [@CellTypist2022]) were executed "
+                "directly via openkit_sc/baselines.py across every CPU benchmark and jackknife block; GPU scPoli "
+                "[@scArches2022, scPoli2023], scANVI [@scANVI2021, scviTools2022], and scAdam [@scAdam2026] ran on one "
+                "RTX 5090, alongside Whole-cohort PB [@muscat2020, Smyth2004] and Soft-kMeans-Nbhd (a 24-cluster soft "
+                "k-means reference-free neighborhood baseline conceptually distinct from miloDE [@miloDE2024]). Single-"
+                "thread BLAS (OMP/OPENBLAS/MKL/NUMEXPR = 1) was pinned uniformly across ALL CPU master benchmarks, "
+                "official baselines, ablations, blinded E-MTAB-10026, S_insuff and NB/null audits (Tables S1–S61), and "
+                "standalone verification (bitwise repeatability max |diff| = 0.0 on BMMC Fold A; Table S45). Paired "
+                "uncertainty used leave-one-donor-out (n = 12–13) or stratified delete-group jackknife (22×3d MARS-seq, "
+                "23×2d Liu, 18×2d RA, 21 blocks E-MTAB-10026) [@EfronStein1981], with cell-wise invariant and fixed-"
+                "upstream GPU rows explicitly flagged in Table 2; multi-regime summary comparisons across Table 3 used "
+                "exact two-sided paired Wilcoxon signed-rank tests (scipy.stats.wilcoxon, zero_method='wilcox', discarding "
+                "exact zero-difference ties). Source code, all 61 Supplementary Tables, pre-locked protocols, compact "
+                "sufficient-statistics fixtures, claims-to-table traceability matrix, and the standalone verification "
+                "suite ship in openkit-sc "
                 "(https://github.com/babarose2023/openkit-sc; Zenodo Concept DOI https://doi.org/10.5281/zenodo.24688733)."
             ),
         ],
@@ -970,20 +1095,23 @@ _RAW_SECTIONS_EN = [
             (
                 None,
                 "Additional file 1 (Additional_file_1_Supplementary_Information.pdf): Supplementary Notes S1–S7 "
-                "(mathematical proofs of Theorems 1–2 including WLS conservation and pooled-anchor interaction algebra, "
+                "(mathematical proofs of Propositions 1–2 including WLS conservation and pooled-anchor interaction algebra, "
                 "five-head ensemble & 5-seed ablation, orthogonal ADT gating, Spine IVDD pre-locked boundary and "
                 "compartment/endothelial audit, blinded E-MTAB-10026 protocol disclosure, S_insuff four-method "
-                "validation, min_group_prop RNA rescue, and de novo Leiden/WLS audits, plus guide to Tables S1–S58) and "
-                "Supplementary Figures S1–S6."
+                "validation, min_group_prop RNA rescue, non-circular NB count benchmark, two-stage edgeR ISG recovery, "
+                "and de novo Leiden/WLS audits, plus guide to Tables S1–S61) and Supplementary Figures S1–S6."
             ),
             (
                 None,
-                "Additional file 2 (Additional_file_2_Supplementary_Tables_S1_to_S58.xlsx): Complete zero-truncation "
-                "Excel workbook containing README_Index and all 58 audited data tables (Tables S1–S58, including "
-                "10-cohort input hashes and five-design conservation checks in Table S45, blinded E-MTAB-10026 in Tables "
-                "S46–S50, four-method S_insuff in Tables S51–S55, known-injection stress test in Table S56, "
-                "min_group_prop end-to-end RNA rescue and independent cohort specificity in Table S57, and Donor-WLS & "
-                "De Novo Harmony + Leiden StratLog2EB comparison in Table S58)."
+                "Additional file 2 (Additional_file_2_Supplementary_Tables_S1_to_S61.xlsx): Complete zero-truncation "
+                "Excel workbook containing README_Index and all 61 audited data tables (Tables S1–S61, including unified "
+                "single-thread official SingleR 0.5.0 / CellTypist 1.7.1 tables, 360,000-test null calibration in Table "
+                "S3, 10-cohort input hashes and five-design conservation checks in Table S45, blinded E-MTAB-10026 in "
+                "Tables S46–S50, four-method S_insuff in Tables S51–S55, known-injection stress test in Table S56, "
+                "min_group_prop end-to-end RNA rescue in Table S57, Donor-WLS & De Novo Harmony + Leiden comparison in "
+                "Table S58, non-circular NB count benchmark vs official PyDESeq2/edgeR/limma in Table S59, matched "
+                "E-MTAB-10026 official SingleR/CellTypist comparison in Table S60, and two-stage OpenKit S_shared "
+                "CD14_Mono → edgeR QL ISG/S100 recovery in Table S61)."
             ),
         ],
     ),
@@ -1008,8 +1136,8 @@ _RAW_SECTIONS_EN = [
                 "GSE161918, CZ CELLxGENE Collection e1a9ca56-f2ee-435d-980a-4f49ab7a952b [Binvignat et al. RA blood], "
                 "E-MTAB-10026, and the nine human IVDD cohorts GSE165722, GSE251686, GSE199866, GSE205535, GSE255768, "
                 "GSE160756, GSE244889, GSE230809, and GSE153066; input SHA256 hashes in Supplementary Table S45). "
-                "The unified openkit-sc Python package (MIT license; core composite SHA256 = 72ee18e4...), CLI tools, "
-                "all 58 Supplementary Tables (Additional file 2), real-data BMMC Fold A fixture, compact sufficient-"
+                "The unified openkit-sc Python package (MIT license; core composite SHA256 = e6ebb256...), CLI tools, "
+                "all 61 Supplementary Tables (Additional file 2), real-data BMMC Fold A fixture, compact sufficient-"
                 "statistics fixtures for E-MTAB-10026, Wilk, and BMMC, pre-locked protocols, standalone verification "
                 "scripts, claims-to-table traceability matrix, and verification entry point "
                 "(bash reproduce_final_independent_verify.sh) are openly available at "
@@ -1050,7 +1178,7 @@ _RAW_FIGURE_LEGENDS_EN = [
         "Figure 1. OpenKit architecture, S_insuff isolation rationale, empirical three-way gain, and same-model 2×2 ablations.",
         "(A) Four-stage openkit-sc pipeline (exact thresholds in Table 5): (1) annotated reference (K_ref, 1,200 HVGs) and multi-donor query cohorts (full-library CP10K, design X = [1, cond, Z]); (2) five-head spherical OOD gating (G1–G5, pooled q_ref with anchor recentering, d_cos > τ_query or max p_ens < 0.55); (3) group-blind donor-Harmony OOD subclustering (N_ood ≥ 100, ≤ 15 PCs, k_ood ≤ 4; zero cells deleted) and bilateral donor support split (S_shared: both arms ≥ 10 cells, ≥ min_group_prop, and ≥ min(2, n_arm) donors ≥ 2 cells vs S_insuff); and (4) conserved three-way attribution (≤ 1.24 × 10⁻¹⁴) with Smyth EB 1× IUT, isolating β̂_unident (S_insuff) while abstaining on specific attribution. "
         "(B) Conceptual example of a case-only emergent state (S3*, +2.0) for an S3*-exclusive marker (μ_S1 = μ_S2 = 0): forced two-way decomposition leaks unidentifiable signal (illustrative +1.0 / +1.0 split), whereas OpenKit isolates S3* inside β̂_unident for clean abstention. "
-        "(C) Paired two-way (red) versus three-way (navy) emergent false calls @20% on BMMC CaseOnly_EmergentState (4 omitted-reference combinations; 5/7 architectures reduced; closed-set SingleR and Hard LogReg unchanged; Tables S1, S55). "
+        "(C) Paired two-way (red) versus three-way (navy) emergent false calls @20% on BMMC CaseOnly_EmergentState (4 omitted-reference combinations; single-thread official baselines: open-set OpenKit 16.1% → 7.0% and Simple 1-Bin 17.7% → 12.4% reduced, whereas all five closed-set mappers remained unchanged or higher; Tables S1, S55). "
         "(D) Single-thread BMMC 16-omission same-model ablation across four 2×2 configurations plus closed mode (no OOD) (Table S43). "
         "(E) Five-seed paired Wilk Seq-Well anchor-recentering trajectories (Table S44): top, distance-gate OOD (23.1% → 1.8%) and union OOD (27.3% → 12.2%); bottom, 1-Bin FAR@10% (7.5% → 4.9%, ↓) versus Multi-Cluster FAR@10% (1.3% → 2.9%, ↑ across 5/5 seeds; dashed reference closed mode = 2.5%)."
     ),
@@ -1060,7 +1188,7 @@ _RAW_FIGURE_LEGENDS_EN = [
         "(B) Row-normalized Fold A confusion matrix (%) with exact lineage counts (n = 236–1,576; cells < 4% omitted for readability): omitted B* (79%) and Myeloid* (67%, with 28% HSPC spillover) route to OOD subclusters, modeled Erythroid, HSPC, and NK retain 85%–93% diagonal fidelity, and transcriptionally convergent naive CD4/CD8 T cells (42%–43%) route to OOD_2. "
         "(C) Fold-stratified 16-omission FAR@10% across 10 reference-anchored methods (Fold A filled circles, Fold B open diamonds; † same-batch RTX 5090 GPU comparators; Tables S4–S5). "
         "(D) Fold-stratified 16-omission Risk–Coverage curves across 10%–50% coverage (Fold A solid, where OpenKit is lowest; Fold B dashed, where Harmony and scANVI OpenOOD converge slightly lower). "
-        "(E) Descriptive matched 7-lineage reference comparison (10 Complete_Ref combos, zero omitted lineages; SingleR 4.4% and scANVI OpenOOD 5.4% lower than OpenKit 7.5%, contrasting with SingleR's 29.6% Fold A omission collapse in Panel C) on the identical FAR@10% scale and 10-method ordering."
+        "(E) Matched 7-lineage reference comparison (10 Complete_Ref combos, zero omitted lineages; OpenKit ranks #1 at 5.07% ahead of scANVI OpenOOD 5.43%, official SingleR 0.5.0 11.00%, and official CellTypist 1.7.1 11.50%) on the identical FAR@10% scale and 10-method ordering."
     ),
     (
         "Figure 3. Cross-platform OOD gate comparison, five-transition audit, specificity, and paired jackknife forests.",
@@ -1071,23 +1199,23 @@ _RAW_FIGURE_LEGENDS_EN = [
     ),
     (
         "Figure 4. External jackknife audit, orthogonal 39-ADT benchmark, and Liu 46-donor COVID-19 attribution.",
-        "(A) Full-width paired ΔAURC 95% CI forest across three pre-locked retrospective external cohorts (MARS-seq 66d, Liu 46d, RA 36d; symmetric per-block re-runs), Pure 39-ADT omission, and blinded E-MTAB-10026 (96 donors, 21 Site×Status blocks; CanonicalGate and CrossSite; †GPU scANVI/scAdam upstream predictions fixed from full cohort, Theorem 2 recomputed per block; Tables S37–S39, S47): retrospective CIs cross zero while E-MTAB CanonicalGate vs scAdam OpenOOD (+0.0080 [+0.0009, +0.0151]) and scAdam 1-Bin (+0.0423 [+0.0045, +0.0801], red) lie strictly above zero (full 192-ADT & S_insuff audits in Figs. S5–S6; min_group_prop = 0.005 sensitivity in Table S57). "
-        "(B) Orthogonal GSE155673 Pure 39-ADT zero-RNA MarkerExcluded benchmark comparing multi-lineage omission (colored bars; scANVI OpenOOD 13.0%, OpenKit 16.6%) against coarse 8-gate natural truth lacking CD41/CD235a (gray bars). "
-        "(C) Liu 46d (~COVID + age + sex) nominal BH FDR ≤ 0.05 empirical FAR vs recall frontier across all 15 labeled methods including GPU scPoli (scANVI OpenOOD and scPoli 1-Bin slightly Pareto-dominating OpenKit). "
-        "(D) Liu 46d reference attribution quadrant confirming 785 within-state DE genes (navy), preventing 226/328 Whole-cohort PB false calls (orange), and correctly excluding 8/8 composition-dominant genes (red diamonds)."
+        "(A) Full-width paired ΔAURC 95% CI forest across three pre-locked retrospective external cohorts (MARS-seq 66d, Liu 46d, RA 36d; symmetric per-block re-runs incl. official CellTypist 1.7.1) and blinded E-MTAB-10026 (96 donors, 21 Site×Status blocks; CanonicalGate and CrossSite; †GPU scANVI/scAdam upstream predictions fixed from full cohort, Proposition 2 recomputed per block; Tables S37–S39, S47): retrospective CIs cross zero while E-MTAB CanonicalGate vs scAdam OpenOOD (+0.0080 [+0.0009, +0.0151]) and scAdam 1-Bin (+0.0423 [+0.0045, +0.0801], red) lie strictly above zero (full 192-ADT & S_insuff audits in Figs. S5–S6; min_group_prop = 0.005 sensitivity in Table S57). "
+        "(B) Orthogonal GSE155673 Pure 39-ADT zero-RNA MarkerExcluded benchmark comparing multi-lineage omission (colored bars; scANVI OpenOOD 13.0%, OpenKit 18.7%) against coarse 8-gate natural truth lacking CD41/CD235a (gray bars). "
+        "(C) Liu 46d (~COVID + age + sex) nominal BH FDR ≤ 0.05 empirical FAR vs recall frontier across all 15 labeled methods including GPU scPoli (OpenKit achieves the lowest empirical FAR at 10.7% vs 24.8% Whole-cohort PB). "
+        "(D) Liu 46d reference attribution quadrant confirming 752 within-state DE genes (navy; 842 total calls), preventing 238/328 (72.6%) Whole-cohort PB false calls (orange), and correctly excluding 8/8 composition-dominant genes (red diamonds)."
     ),
     (
         "Figure 5. Clinical stress test in nine-cohort human intervertebral disc degeneration (374,508 cells, 54 donors).",
         "(A) Seven-cohort multi-compartment human IVD discovery atlas UMAP (253,686 QC cells: 183,344 NP, 33,366 AF, 36,976 CEP across eight states). "
-        "(B) Two-part endothelial audit (Table S35): top, raw PECAM1⁺ detection (% of cohort QC cells with n/N denominators; CDH5⁺/VWF⁺/CLDN5⁺ and PTPRC⁺ leukocyte breakdown in Table S35 showing 60.3% of GSE153066 PECAM1⁺ cells are PTPRC⁺ leukocytes vs 0.22%–0.28% true endothelial markers); bottom, Endothelial_Vascular assignments separating donor-equal mean uncentered closed transfer in GSE230809 (88.1% across 11 donors; 84.4%/89.5% by arm; left of dashed divider) from pooled cell-level OpenKit closed (8.2% GSE230809; 0.52% GSE153066) and open-set modes (1.15% GSE230809; 0.43% GSE153066; right of divider). "
+        "(B) Two-part endothelial audit (Table S35): top, grouped raw PECAM1⁺ versus endothelial-specific* (PECAM1⁺ & [CDH5|VWF|CLDN5]⁺ & PTPRC⁻) percentages (60.3% of GSE153066 PECAM1⁺ cells are PTPRC⁺ or CD68⁺ myeloid/leukocytes vs 0.22%–0.28% true endothelial markers); bottom, separate Y-axis plots for donor-equal mean uncentered closed transfer in GSE230809 (88.1% across 11 donors, left) and pooled cell-level OpenKit closed (8.2% GSE230809; 0.52% GSE153066) versus open-set modes (1.15% GSE230809; 0.43% GSE153066, right; *union OOD% in parentheses). "
         "(C) Pre-locked SHA256 external replication boundary on GSE230809 (primary 95% CIs cross 0 below +0.10; Sens. 1–2 point estimates only; Table S31). "
-        "(D) Exact donor age distributions showing a 10-year zero-overlap gap in GSE230809 (left; Table S36) and ~Deg + Age Theorem 2 confounding instability (right: 804 → 449 nominal p_dom < 0.05 genes; 0 FDR ≤ 0.05). "
-        "(E) Illustrative ~Deg + Age + Sex Theorem 2 conservation check (dimensionless s_pool-scaled β̂) for top nominal genes in GSE153066 (p_dom = 0.015–0.020; all BH FDR = 1.00, strictly non-significant)."
+        "(D) Exact donor age distributions showing a 10-year zero-overlap gap in GSE230809 (left; Table S36) and ~Deg + Age Proposition 2 confounding instability (right: 804 → 449 nominal p_dom < 0.05 genes; 0 FDR ≤ 0.05). "
+        "(E) Illustrative ~Deg + Age + Sex Proposition 2 conservation check (dimensionless s_pool-scaled β̂) for top nominal genes in GSE153066 (p_dom = 0.015–0.020; all BH FDR = 1.00, strictly non-significant)."
     ),
     (
         "Figure 6. Sparse paired control, nine-regime Pareto frontier, CPU scaling, and deployment workflow.",
         "(A) Cross-chemistry paired longitudinal vaccination control (GSE164378 5' 54-ADT, same 8 Hao volunteers P1–P8, N_TruePos = 85/3,000): top status strip separates nominal BH FDR ≤ 0.10 zero-call methods (0 calls, empirical FAR N/A; conservation 1.85 × 10⁻¹⁵) from the 0% FAR baseline below; dashed teal line marks the 71.7% forced top-10% lower bound, whereas Whole-cohort PB makes 44 calls at 63.6% empirical FAR (Table S24). "
-        "(B) Nine-regime mean FAR@10% versus mean AURC Pareto frontier across 15 methods (Whole-cohort PB off-scale at 39.3%, 0.563; Table 3; Figs. S1A, S2). "
+        "(B) Nine-regime mean FAR@10% versus mean AURC Pareto frontier across 15 methods (Whole-cohort PB off-scale at 39.5%, 0.564; Table 3; Figs. S1A, S2). "
         "(C) Post-fit linear O(N) CPU scaling (5k–80k query cells in 4.69 s; 0.59 s/10k) with one-time reference-fit cost inset (10k Liu: 9.36 s; 15.9k Hao: 14.95 s; Table 4; Tables S41–S42). "
         "(D) Practical deployment workflow (openkit_decompose_anndata): select closed mode (2A, enable_ood = False) on >92%-covered references or default open-set spherical gating and multi-cluster substate discovery (2B, enable_ood = True) under omitted lineages or platform shifts—with min_group_prop = 0.005 recommended for large cohorts (n_arm ≥ 20)—before entering the unified three-way engine (OLS/WLS ≤ 1.24 × 10⁻¹⁴) and three attribution outcomes."
     ),

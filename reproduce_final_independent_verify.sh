@@ -32,12 +32,12 @@ pkg = Path(os.environ["BUNDLE_DIR"]) / "openkit_sc/openkit_sc"
 h = hashlib.sha256()
 for fn in sorted(["transfer.py", "inference.py", "pipeline.py", "baselines.py"]):
     h.update((pkg / fn).read_bytes())
-expected = "72ee18e48da53d7c2732797e8fe6e027bc00af86036887831af8d693de601113"
+expected = "e6ebb25629fdda12b62152392a9288b81856b2e7182273ed6b2b4f3ff3e978c0"
 assert h.hexdigest() == expected, f"Core SHA256 mismatch: {h.hexdigest()} != {expected}"
 print(f"  [OK] openkit_sc composite SHA256 verified ({h.hexdigest()}).")
 PY
 
-echo "=== 3. Running Isolated /tmp Synthetic Theorem 1 & 2 Conservation ==="
+echo "=== 3. Running Isolated /tmp Synthetic Proposition 1 & 2 Conservation ==="
 PYTHONPATH="$BUNDLE_DIR/openkit_sc" "$PY" - <<'PY'
 import numpy as np
 import pandas as pd
@@ -64,7 +64,7 @@ u_d = sorted(set(d_q))
 covs = pd.DataFrame({"age": [float(25 + 4 * int(d[1:])) for d in u_d], "sex": [float(int(d[1:]) % 2) for d in u_d]}, index=u_d)
 res = run_openkit_v2(X_q, np.log1p(X_q), d_q, c_q, pred, donor_covariates=covs, n_ood_clusters=2, seed=42)
 assert float(res["max_err"]) < 1e-13 and float(res["donor_max_err"]) < 1e-13
-print(f"  [OK] Synthetic Theorem 2 conservation verified: beta_err={res['max_err']:.2e}, donor_err={res['donor_max_err']:.2e}")
+print(f"  [OK] Synthetic Proposition 2 conservation verified: beta_err={res['max_err']:.2e}, donor_err={res['donor_max_err']:.2e}")
 PY
 
 echo "=== 4. Running End-to-End REAL HUMAN BMMC Fold A (Omit Myeloid+B) Verification ==="
@@ -97,7 +97,7 @@ ev = evaluate_tie_safe_risk_coverage({"OpenKit_v2_EB": ok}, gt["est_shift"], gt[
 ood_rec = round(float(pred["is_ood"][np.isin(z["major_q"], ["Myeloid_Mono_DC", "B_Lineage"])].mean()), 4)
 aurc = round(float(ev["AURC_AllExpressed"].iloc[0]), 4)
 far10 = round(float(ev["FAR_cov10"].iloc[0]), 4)
-assert float(ok["max_err"]) < 1e-13, f"Real BMMC Theorem 2 err too high: {ok['max_err']}"
+assert float(ok["max_err"]) < 1e-13, f"Real BMMC Proposition 2 err too high: {ok['max_err']}"
 assert abs(ood_rec - exp["ood_recall_omitted_myeloid_b"]) < 1e-3, f"OOD recall mismatch: {ood_rec} vs {exp['ood_recall_omitted_myeloid_b']}"
 assert abs(aurc - exp["aurc_all_expressed"]) < 1e-3, f"AURC mismatch: {aurc} vs {exp['aurc_all_expressed']}"
 assert abs(far10 - exp["far_cov10"]) < 1e-3, f"FAR10 mismatch: {far10} vs {exp['far_cov10']}"
@@ -113,7 +113,7 @@ echo "=== 5. Recomputing v26 E-MTAB-10026 (96d) + Wilk (13d) + BMMC CaseOnly 4-M
 echo "=== 6. Recomputing & Verifying Table S56 Known-Injection Semi-Synthetic Stress Test (Zero Workspace Paths!) ==="
 "$PY" "$BUNDLE_DIR/scripts/P2_OpenKit_v27_01_composite_null_calibration.py" --bundle-dir "$BUNDLE_DIR" --out-dir "$TMP_RUN" --verify
 
-echo "=== 7. Running Bundled openkit_sc/tests/test_openkit_sc.py (All 8 Unit Tests) ==="
+echo "=== 7. Running Bundled openkit_sc/tests/test_openkit_sc.py (All 9 Unit Tests) ==="
 BUNDLE_DIR="$BUNDLE_DIR" PYTHONPATH="$BUNDLE_DIR/openkit_sc" "$PY" - <<'PY'
 import importlib.util, os
 from pathlib import Path

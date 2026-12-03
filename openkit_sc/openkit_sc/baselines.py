@@ -4,13 +4,15 @@ openkit_sc/baselines.py
 ================================================================================
 Community-Standard Single-Cell Ecosystem Comparators (All Strictly Group-Blind):
   1. Scanpy Ingest (`sc.tl.ingest`)
-  2. Harmony-Transfer (Symphony-style joint Harmony + kNN)
-  3. SingleR-Spearman (canonical Spearman rank-correlation centroid annotation)
-  4. CellTypist-L2 (canonical L2-regularized multinomial logistic + majority voting
-     over-clustering, matching CellTypist's exact algorithm on custom references)
-  5. Pseudobulk-EB DE (`muscat`/`limma`-equivalent donor-level pseudobulk DE,
-     showing how total pseudobulk DE conflates composition shifts with within-state DE)
-  6. kNN-Neighborhood DE (`miloDE`-inspired overlapping kNN neighborhood DE attribution)
+  2. Harmony-Transfer (joint Harmony + kNN)
+  3. Official SingleR (`singler` 0.5.0 / BiocPy `libsinglepp`, classic pairwise
+     marker selection + C++ iterative fine-tuning on donor-state reference profiles)
+  4. Official CellTypist (`celltypist` 1.7.1, `celltypist.train(..., use_SGD=True)`
+     + `celltypist.annotate(..., majority_voting=True)` with Leiden over-clustering)
+  5. Whole-Cohort Pseudobulk EB DE (unstratified donor-level pseudobulk DE)
+  6. Soft-kMeans-Nbhd DE (reference-free donor-harmonized 24-centroid soft Gaussian
+     neighborhood approximation plugged into Proposition 2 three-way EB; NOT official
+     Bioconductor `miloDE`)
   7. GPU scANVI (`scvi.model.SCANVI` variational autoencoder + latent OOD)
   8. GPU scPoli (`scarches.models.scpoli.scPoli` prototype query surgery)
 ================================================================================
@@ -127,8 +129,72 @@ class CommunityTransferSuite:
         knn.fit(Z_corr[:n_r], self.yr)
         return knn.predict(Z_corr[n_r:]).astype(np.int32)
 
+    def predict_singler_official(self, X_q_log) -> np.ndarray:
+        """
+        Official BiocPy SingleR (`singler` / C++ `libsinglepp`): builds donor x state
+        reference profiles (min 5 cells, falling back to full state mean if sparse),
+        selects pairwise markers (`marker_method='classic'`), and executes iterative
+        Spearman fine-tuning (`num_threads=1`).
+        """
+        import singler
+
+        Xq_dense = self._query_dense(X_q_log)
+        genes = [f"g{i}" for i in range(self.Xr_dense.shape[1])]
+        ref_cols, ref_labs = [], []
+        for k in self.present:
+            added = 0
+            for d in np.unique(self.dr):
+                m = (self.yr == k) & (self.dr == d)
+                if m.sum() >= 5:
+                    ref_cols.append(self.Xr_dense[m].mean(axis=0))
+                    ref_labs.append(str(int(k)))
+                    added += 1
+            if added == 0:
+                ref_cols.append(self.Xr_dense[self.yr == k].mean(axis=0))
+                ref_labs.append(str(int(k)))
+        ref_mat = np.column_stack(ref_cols).astype(np.float32)
+        sr_trained = singler.train_single(
+            ref_mat,
+            ref_labels=ref_labs,
+            ref_features=genes,
+            test_features=genes,
+            marker_method="classic",
+            num_threads=1,
+        )
+        sr_res = singler.classify_single(Xq_dense.T, sr_trained, num_threads=1)
+        return np.array([int(x) for x in sr_res["best"]], dtype=np.int32)
+
+    def predict_celltypist_official(self, X_q_log, majority_voting: bool = True) -> np.ndarray:
+        """
+        Official CellTypist (`celltypist.train(..., use_SGD=True)` +
+        `celltypist.annotate(..., majority_voting=True)` with Leiden over-clustering).
+        """
+        import celltypist
+
+        Xq_dense = self._query_dense(X_q_log)
+        genes = [f"g{i}" for i in range(self.Xr_dense.shape[1])]
+        if not hasattr(self, "_ct_official_model"):
+            ad_r = ad.AnnData(X=self.Xr_dense.copy())
+            ad_r.var_names = genes
+            ad_r.obs["label"] = [str(int(x)) for x in self.yr]
+            self._ct_official_model = celltypist.train(
+                ad_r,
+                labels="label",
+                check_expression=False,
+                use_SGD=True,
+                n_jobs=1,
+                max_iter=200,
+                random_state=self.seed,
+            )
+        ad_q = ad.AnnData(X=Xq_dense.copy())
+        ad_q.var_names = genes
+        use_mv = bool(majority_voting and len(Xq_dense) >= 500)
+        pred = celltypist.annotate(ad_q, model=self._ct_official_model, majority_voting=use_mv)
+        col = "majority_voting" if use_mv else "predicted_labels"
+        return pred.predicted_labels[col].astype(int).to_numpy(dtype=np.int32)
+
     def predict_singler_spearman(self, X_q_log) -> np.ndarray:
-        """Canonical SingleR-style per-cell Spearman correlation against reference state medians."""
+        """Lightweight single-pass median Spearman centroid proxy (NOT official SingleR)."""
         Xq_dense = self._query_dense(X_q_log)
         # Fast row-wise ranking in chunks
         N = Xq_dense.shape[0]
@@ -144,7 +210,7 @@ class CommunityTransferSuite:
         return np.argmax(scores, axis=1).astype(np.int32)
 
     def predict_celltypist_l2(self, X_q_log, majority_voting: bool = True) -> np.ndarray:
-        """Canonical CellTypist-style L2 logistic regression (+ optional over-clustering majority voting)."""
+        """Lightweight sklearn L2 LogReg + MiniBatchKMeans voting proxy (NOT official CellTypist)."""
         Xq_dense = self._query_dense(X_q_log)
         # Self-scale query HVGs as in CellTypist
         Xq_z = np.clip((Xq_dense - Xq_dense.mean(0, keepdims=True)) / (Xq_dense.std(0, keepdims=True) + 1e-6), -10.0, 10.0)
@@ -224,11 +290,10 @@ def run_knn_neighborhood_de(
     seed: int = 42,
 ) -> dict:
     """
-    Cluster-free overlapping kNN neighborhood DE baseline (`miloDE`-inspired,
-    group-blind donor-harmonized kNN graph). Computes soft overlapping neighborhood
-    membership matrix W_nbhd (rows normalized to sum to 1) and feeds directly into
-    Theorem 2 covariate-adjusted 3-way EB — contrasting reference-free overlapping
-    neighborhoods against open-set reference-anchored attribution!
+    Reference-free Soft-kMeans-Nbhd DE approximation (group-blind donor-harmonized
+    24-centroid MiniBatchKMeans with soft overlapping Gaussian kernel weights over the
+    top-3 nearest centroids, plugged into Proposition 2 three-way EB; NOT official
+    Bioconductor `miloDE`).
     """
     from .inference import covariate_adjusted_3way_eb
 
@@ -280,8 +345,8 @@ def run_gpu_scanvi_transfer(
     surgery, strictly group-blind donor batch, ZERO disease labels) on RTX 5090!
     Returns Closed, 1-Bin Unknown, and Multi-Cluster Latent OOD label assignments.
     """
-    ext_dir = "/home/zhangjiang/storage/.envs/sci_gpu_scarches_ext"
-    if os.path.isdir(ext_dir) and ext_dir not in os.sys.path:
+    ext_dir = os.environ.get("OPENKIT_EXT_PATH", "")
+    if ext_dir and os.path.isdir(ext_dir) and ext_dir not in os.sys.path:
         os.sys.path.insert(0, ext_dir)
     import torch
     import scvi

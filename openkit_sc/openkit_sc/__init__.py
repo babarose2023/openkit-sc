@@ -1,6 +1,6 @@
 """
-openkit_sc: OpenKit v2.0 — Platform-Invariant Open-Set Three-Way Kitagawa
-Decomposition & Covariate-Adjusted Empirical Bayes Inference for Multi-Donor scRNA-seq.
+openkit_sc: OpenKit — Open-Set Three-Way Kitagawa–Oaxaca–Blinder Attribution
+& Covariate-Adjusted Empirical Bayes Inference for Multi-Donor scRNA-seq.
 """
 
 from .transfer import (
@@ -30,7 +30,7 @@ from .pipeline import (
     openkit_decompose_anndata,
 )
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 __all__ = [
     "__version__",
     "EPS_CP10K",

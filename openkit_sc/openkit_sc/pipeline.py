@@ -2,9 +2,9 @@
 """
 openkit_sc/pipeline.py
 ================================================================================
-High-Level OpenKit v2.0 Pipeline & AnnData-Native User API:
+High-Level OpenKit Pipeline & AnnData-Native User API:
   - Strictly group-blind donor-only Harmony multi-cluster OOD discovery
-  - Unified Theorem 1 + Theorem 2 Covariate-Adjusted Empirical Bayes IUT Engine
+  - Unified Proposition 1–2 Covariate-Adjusted Empirical Bayes IUT Engine
   - Clean `openkit_decompose_anndata(...)` entry point for Scanpy/AnnData workflows.
 ================================================================================
 """
@@ -184,14 +184,15 @@ def openkit_decompose_anndata(
     inplace_obs: bool = True,
     seed: int = 42,
     enable_ood: bool = True,
+    enable_anchor_recenter: bool = True,
     min_group_prop: float = 0.0,
     donor_weights: np.ndarray | None = None,
 ) -> dict:
     """
-    AnnData/Scanpy-native end-to-end entry point for OpenKit v2.0.
+    AnnData/Scanpy-native end-to-end entry point for OpenKit (openkit-sc).
     Accepts raw-count AnnData objects for reference and query cohorts, aligns shared genes,
-    normalizes with full-library-size CP10K, runs platform-invariant open-set transfer +
-    covariate-adjusted Theorem 2 Empirical Bayes inference, and returns a tidy gene table.
+    normalizes with full-library-size CP10K, runs open-set spherical transfer +
+    covariate-adjusted three-way Empirical Bayes inference, and returns a tidy gene table.
     """
     ref_genes = adata_ref.var_names.astype(str)
     q_genes = adata_query.var_names.astype(str)
@@ -216,7 +217,7 @@ def openkit_decompose_anndata(
 
     model = OpenKitTransferModel(n_hvgs=min(n_hvgs, len(shared_genes)), seed=seed)
     model.fit(Xr_log, y_ref, ref_donors, state_names)
-    pred = model.predict_query(Xq_log)
+    pred = model.predict_query(Xq_log, enable_anchor_recenter=enable_anchor_recenter)
 
     q_donors = adata_query.obs[query_donor_key].astype(str).to_numpy()
     is_case = (adata_query.obs[condition_key].astype(str) == str(case_value)).to_numpy()

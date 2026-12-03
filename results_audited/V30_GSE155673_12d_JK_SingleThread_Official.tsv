@@ -1,0 +1,7 @@
+Cohort	GeneSet	Comparator	N_Blocks	Full_Delta_FAR10_pp	CI95_FAR10_Lo_pp	CI95_FAR10_Hi_pp	Full_Delta_FAR20_pp	CI95_FAR20_Lo_pp	CI95_FAR20_Hi_pp	Full_Delta_AURC	CI95_AURC_Lo	CI95_AURC_Hi	Win_Subsets_AURC
+GSE155673_12d	AllExpressed	Harmony_Transfer_3Way_EB	12	-16.33	-111.54	78.88	-15.16	-98.15	67.83	-0.1165	-0.6258	0.3928	9/12
+GSE155673_12d	AllExpressed	SingleR_Official_3Way_EB	12	-11.0	-77.63	55.63	-15.0	-80.28	50.28	-0.1153	-0.5064	0.2758	12/12
+GSE155673_12d	AllExpressed	CellTypist_Official_3Way_EB	12	-15.33	-90.25	59.59	-17.66	-80.14	44.82	-0.1234	-0.488	0.2412	12/12
+GSE155673_12d	MarkerExcluded	Harmony_Transfer_3Way_EB	12	-18.66	-116.76	79.44	-19.19	-105.02	66.64	-0.1297	-0.6537	0.3943	10/12
+GSE155673_12d	MarkerExcluded	SingleR_Official_3Way_EB	12	-16.55	-86.37	53.27	-17.79	-86.19	50.61	-0.1315	-0.5396	0.2766	12/12
+GSE155673_12d	MarkerExcluded	CellTypist_Official_3Way_EB	12	-20.07	-97.84	57.7	-21.13	-87.1	44.84	-0.1368	-0.5197	0.2461	12/12

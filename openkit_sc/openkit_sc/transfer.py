@@ -2,22 +2,20 @@
 """
 openkit_sc/transfer.py
 ================================================================================
-OpenKit v2.0 Platform-Invariant Multi-Geometry Reference Transfer &
-Anchor-Recentered Spherical Cosine OOD Gate.
+OpenKit Multi-Geometry Reference Transfer & Anchor-Recentered Spherical Cosine
+OOD Gate.
 
-Fixes the cross-platform PCA distance-gate over-triggering diagnosed in OpenKit v1:
-  - v1.0 standardized query HVGs using reference mean/SD and computed Euclidean PCA
-    distance (`d_q > d_q98`), triggering falsely on 73.5% of Wilk Seq-Well cells.
-  - v2.0 uses:
-      1. Predominantly shift-invariant 5-geometry LODO temperature-calibrated
-         ensemble (`cosine_uncentered`, `cosine_zscored`, `logreg_selfz_pca`,
-         `mlp_selfz_pca`, `logreg_pca` — 4/5 invariant to per-gene affine platform shifts).
-      2. Spherical (L2-normalized) self-standardized PCA cosine distance to nearest
-         reference class centroid, combined with strictly GROUP-BLIND anchor-core
-         recentering (`m_A + s_ref * max(MAD_A, MAD_ref)`) that absorbs global
-         cross-platform capture/dropout shifts while preserving high sensitivity
-         to genuinely omitted/novel lineages.
-      3. Zero cell deletion and zero disease-label leakage.
+Architecture:
+  1. Five-head out-of-donor temperature-calibrated ensemble (`cosine_uncentered`,
+     `cosine_zscored`, `logreg_selfz_sph`, `mlp_selfz_sph`, `logreg_ref_pca`).
+     Note: In the self-standardized spherical PCA branch (`G3`, `G4`, and
+     `d_cos_sph`), query cells are column-wise Z-scored on HVGs, projected onto
+     the reference SVD basis (<= 40 PCs), and column-wise Z-scored across the
+     query cohort on the 40 projected PCs before row L2-normalization.
+  2. Spherical cosine distance `d_cos_sph` to nearest reference class centroid,
+     combined with group-blind high-confidence anchor-core recentering
+     (`m_A + z_ref * max(MAD_A, MAD_ref)`, toggleable via `enable_anchor_recenter`).
+  3. Zero cell deletion and zero disease-label leakage.
 ================================================================================
 """
 
@@ -248,8 +246,8 @@ def _predict_single_fold_v2(models: dict, X_q: np.ndarray):
 
 class OpenKitTransferModel:
     """
-    OpenKit v2.0 Reference-Trained Platform-Invariant Multi-Geometry Transfer &
-    Anchor-Recentered Spherical OOD Model (strictly group-blind, zero query-label leakage).
+    OpenKit Reference-Trained Multi-Geometry Transfer & Anchor-Recentered
+    Spherical OOD Model (strictly group-blind, zero query-label leakage).
     """
 
     def __init__(

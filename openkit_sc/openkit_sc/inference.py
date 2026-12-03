@@ -418,14 +418,15 @@ def covariate_adjusted_3way_eb(
     _cached_stats: dict | None = None,
 ) -> dict:
     """
-    Theorems 1–2: Group-Blind Donor-Level Exact 3-Way Decomposition (Theorem 1) +
-    Covariate-Adjusted Shared OLS/WLS Projection (Theorem 2) + Smyth Empirical Bayes
-    Moderated-t + Berger Two-Sided 1x IUT Mechanism Dominance Inference.
+    Propositions 1–2 (Exact Additive Conservation Identities): Donor-Level
+    Exact 3-Way Decomposition (Proposition 1) + Covariate-Adjusted Shared
+    OLS/WLS Projection (Proposition 2) + Smyth Empirical Bayes Moderated-t +
+    Berger Two-Sided 1x IUT Mechanism Dominance Inference.
 
     Supports optional proportion-adaptive bilateral support (`min_group_prop`, default 0.0;
     recommended 0.005 for large cohorts with n_arm >= 20) and optional positive donor
     regression weights (`donor_weights`, default None = equal-donor OLS; positive weights
-    apply a shared WLS projection preserving exact Theorem 2 additive conservation <= 1e-14).
+    apply a shared WLS projection preserving exact additive conservation <= 1e-14).
     """
     st = _cached_stats if _cached_stats is not None else _compute_donor_sufficient_stats(X_cp10k, donors, is_case, W, pair_ids=pair_ids)
     t1 = exact_3way_kitagawa_from_weights(
@@ -442,7 +443,9 @@ def covariate_adjusted_3way_eb(
     shared_mask = t1["shared_mask"]
     single_mask = t1["single_mask"]
 
-    # 100% GROUP-BLIND pooled anchor (ZERO dependence on `is_case`!) -> guarantees exact null exchangeability!
+    # Group-blind pooled anchor (q_pool, mu_pool, s_pool have zero dependence on `is_case`;
+    # `shared_mask`/`single_mask` evaluates symmetric per-arm support criteria, empirically
+    # verified for Type-I calibration under label permutations at min_group_prop = 0.0 & 0.005).
     q_pool = q_mat.mean(axis=0)               # (K,)
     m_pool = m_tensor.mean(axis=0)            # (K, G)
     mu_pool = np.zeros((K, G), dtype=np.float64)

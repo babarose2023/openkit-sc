@@ -1,7 +1,7 @@
 Category	Key	Value	Input_Class	Scope_Note
 Runtime	Python	3.12.16	Runtime_Env	Active execution environment
 Runtime	OS	Linux-6.8.0-71-generic-x86_64-with-glibc2.39	Runtime_Env	Host Linux kernel & glibc
-Threads	OMP/OPENBLAS/MKL/NUMEXPR	1/1/1/1	Runtime_Env	Pinned single-thread BLAS for locked ablations, blinded external validation, and /tmp verify
+Threads	OMP/OPENBLAS/MKL/NUMEXPR	1/1/1/1	Runtime_Env	Unified pinned single-thread BLAS across ALL CPU benchmarks, official baselines, ablations, blinded external validation, and /tmp verify
 Package	numpy	2.5.4	Runtime_Env	Core numerical library
 Package	scipy	1.18.1	Runtime_Env	Sparse matrices & statistics
 Package	pandas	3.1.1	Runtime_Env	Tabular outputs
@@ -9,10 +9,15 @@ Package	scikit-learn	1.9.1	Runtime_Env	SVD, LogReg, MLP, MiniBatchKMeans
 Package	anndata	0.13.4	Runtime_Env	Single-cell data container
 Package	harmonypy	2.1.0	Runtime_Env	Donor-only OOD Harmony
 Package	torch	2.15.0	Runtime_Env	GPU deep-learning baselines (scANVI, scPoli, scAdam)
+Package_Comparator	singler (BiocPy)	0.5.0	Runtime_Env	Official SingleR reference annotation (gene selection + fine-tuning)
+Package_Comparator	celltypist	1.7.1	Runtime_Env	Official CellTypist (majority_voting=True over-clustering)
+Package_Comparator	pydeseq2	0.7.0	Runtime_Env	Official PyDESeq2 negative-binomial count DE (Table S59)
+Package_Comparator	inmoose (edgepy/limma)	0.9.1	Runtime_Env	Official edgeR QL NB DE & limma moderated-t (Tables S59-S60)
 Package_Comparator	scvi-tools	1.1.6.post2	Runtime_Env	GPU scANVI reference-to-query surgery
 Package_Comparator	scarches	0.6.1	Runtime_Env	GPU scPoli reference-to-query surgery
 Package_Comparator	scparadise	1.2.0	Runtime_Env	NAR 2026 scAdam unknown-cell baseline
-FrozenCore	openkit_sc_core_composite_SHA256	72ee18e48da53d7c2732797e8fe6e027bc00af86036887831af8d693de601113	Frozen_Core	Byte-exact sorted composite SHA256 of baselines.py + inference.py + pipeline.py + transfer.py (openkit-sc)
+FrozenCore	openkit_sc_version	2.2.0	Frozen_Core	Unified MIT openkit-sc package release (exposing enable_anchor_recenter, enable_ood, min_group_prop, donor_weights)
+FrozenCore	openkit_sc_core_composite_SHA256	e6ebb25629fdda12b62152392a9288b81856b2e7182273ed6b2b4f3ff3e978c0	Frozen_Core	Byte-exact sorted composite SHA256 of baselines.py + inference.py + pipeline.py + transfer.py (openkit-sc v2.2.0)
 Input_1_Hao3P_Meta	GSE164378_sc.meta.data_3P.csv.gz	eaf9acf53cf24c86ebf6228ebef4f0bf682c5ea8c7018a3aa42a386a28f232ab	Public_Raw_Input	Hao PBMC 3' CITE-seq cell metadata (161,764 cells, 8 donors)
 Input_1_Hao3P_RNA_MTX	GSM5008737_RNA_3P-matrix.mtx.gz	0ecba0d5463c9ecf53b1f191a4c1629cee02c99741d5e442ef3a2154b3ab0af4	Public_Raw_Input	Hao PBMC 3' raw RNA UMI matrix (reference atlas)
 Input_1_Hao3P_RNA_BC	GSM5008737_RNA_3P-barcodes.tsv.gz	aae8e3ab848d9b80a3c52bde969e81c6696db2c778e9747603d0c24e6a86cee2	Public_Raw_Input	Hao PBMC 3' raw RNA cell barcodes
@@ -39,8 +44,8 @@ Input_9_Spine_GSE153066	GSE153066_NP_16Donors_QC.h5ad	91c047da2fef84e9336dae6a50
 Input_9_Spine_GSE230809_Raw	external_gse230809/np_samples_composite (33 files)	ee43ebad99cc676be32c2b6b7394a44ecdd10d93fcc21ab9f2ab6b3e0a12f124	Public_Raw_Input	Composite SHA256 of all 33 GSE230809 raw donor NP matrix/features/barcodes files (11 donors, 59,943 QC cells; 10x 3' scRNA-seq enzymatic dissociation)
 Input_10_Stephenson_EMTAB10026	haniffa21.processed.h5ad	ec48f328f2e884c23376c8aa1f26041e11625762be5c30b0bd0869aa8bb1a334	Public_Raw_Input	Official BioStudies/Sanger E-MTAB-10026 3-center 192-ADT CITE-seq PBMC object (blinded external validation)
 VerifyFixture_BMMC_FoldA	RealData_BMMC_FoldA_OmitMyeloidB_Verify.npz	9859a9fe1074ea62b5a240a78c3a95f6f4485b23ab5f61741368dfe9ccdad217	Verification_Fixture	Bundled real human BMMC Fold A verification fixture (3,500 cells) archived in openkit-sc
-Conservation_1_GSE155673	GSE155673 (~Cond+Age+Sex)	3.89e-15	Theorem2_Conservation	Exact max beta conservation error (single-thread verified; Fig S1B)
-Conservation_2_GSE230809	GSE230809 (~Deg+Age)	6.99e-15	Theorem2_Conservation	Exact max beta conservation error (Table S28; Fig S1B)
-Conservation_3_GSE153066	GSE153066 (~Deg+Age+Sex)	1.24e-14	Theorem2_Conservation	Exact max beta conservation error (Table S28; Fig S1B)
-Conservation_4_Vacc5P	Vacc 5' (~Day2+Donor)	1.85e-15	Theorem2_Conservation	Exact max beta conservation error (paired longitudinal; Fig S1B)
-Conservation_5_Liu80k	Liu 80k (~COVID+Age+Sex)	1.55e-15	Theorem2_Conservation	Exact max beta conservation error (Table S41; Fig S1B)
+Conservation_1_GSE155673	GSE155673 (~Cond+Age+Sex)	3.89e-15	Proposition2_Conservation	Exact max beta conservation error (single-thread verified; Fig S1B)
+Conservation_2_GSE230809	GSE230809 (~Deg+Age)	6.99e-15	Proposition2_Conservation	Exact max beta conservation error (Table S28; Fig S1B)
+Conservation_3_GSE153066	GSE153066 (~Deg+Age+Sex)	1.24e-14	Proposition2_Conservation	Exact max beta conservation error (Table S28; Fig S1B)
+Conservation_4_Vacc5P	Vacc 5' (~Day2+Donor)	1.85e-15	Proposition2_Conservation	Exact max beta conservation error (paired longitudinal; Fig S1B)
+Conservation_5_Liu80k	Liu 80k (~COVID+Age+Sex)	1.55e-15	Proposition2_Conservation	Exact max beta conservation error (Table S41; Fig S1B)

@@ -182,6 +182,26 @@ def test_enable_ood_false_and_min_group_prop_anndata():
     assert res_closed["max_err"] < 1e-13
 
 
+def test_enable_anchor_recenter_toggle_anndata():
+    """Verify enable_anchor_recenter forwards cleanly in openkit_decompose_anndata."""
+    X_r, d_r, _, y_r, _ = _synth_multi_donor(n_donors=6, n_cells_per_d=100, G=250, K=4, pure_null=True, seed=43)
+    X_q, d_q, c_q, _, cov_q = _synth_multi_donor(n_donors=12, n_cells_per_d=100, G=250, K=4, pure_null=False, add_age_confound=True, seed=44)
+    genes = [f"G{i}" for i in range(250)]
+    ad_r = ad.AnnData(X=X_r, obs=pd.DataFrame({"cell_type": [f"S{i}" for i in y_r], "donor": d_r}), var=pd.DataFrame(index=genes))
+    ad_q = ad.AnnData(
+        X=X_q,
+        obs=pd.DataFrame({"donor": d_q, "disease": np.where(c_q, "Case", "Ctrl"), "age": [cov_q.loc[d, "age"] for d in d_q]}),
+        var=pd.DataFrame(index=genes),
+    )
+    r_off = openkit_decompose_anndata(
+        ad_q, ad_r, ref_label_key="cell_type", ref_donor_key="donor",
+        query_donor_key="donor", condition_key="disease", case_value="Case",
+        covariate_keys=["age"], n_hvgs=200, seed=42, enable_anchor_recenter=False,
+    )
+    assert r_off["max_err"] < 1e-13
+    assert r_off["transfer_pred"]["platform_shift_delta"] == 0.0
+
+
 if __name__ == "__main__":
     test_theorem1_and_theorem2_exact_conservation()
     test_global_null_calibration_and_iut_validity()
@@ -191,4 +211,5 @@ if __name__ == "__main__":
     test_min_group_prop_sinsuff_trigger_and_conservation()
     test_donor_wls_exact_theorem2_conservation()
     test_enable_ood_false_and_min_group_prop_anndata()
-    print("[ALL 8/8 OPENKIT_SC v2.1.0 UNIT TESTS PASSED 100%]")
+    test_enable_anchor_recenter_toggle_anndata()
+    print("[ALL 9/9 OPENKIT_SC v2.2.0 UNIT TESTS PASSED 100%]")

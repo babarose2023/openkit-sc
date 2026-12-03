@@ -1,0 +1,7 @@
+Cohort	GeneSet	Comparator	N_Blocks	Full_Delta_FAR10_pp	CI95_FAR10_Lo_pp	CI95_FAR10_Hi_pp	Full_Delta_FAR20_pp	CI95_FAR20_Lo_pp	CI95_FAR20_Hi_pp	Full_Delta_AURC	CI95_AURC_Lo	CI95_AURC_Hi	Win_Subsets_AURC
+MARSseq_66d	AllExpressed	Harmony_Transfer_3Way_EB	22	0.0	0.0	0.0	0.0	0.0	0.0	-0.0022	-0.0604	0.056	13/22
+MARSseq_66d	AllExpressed	SingleR_Official_3Way_EB	22	0.0	0.0	0.0	0.0	0.0	0.0	-0.0029	-0.0529	0.0471	15/22
+MARSseq_66d	AllExpressed	CellTypist_Official_3Way_EB	22	0.0	0.0	0.0	0.0	0.0	0.0	0.0027	-0.0439	0.0493	0/22
+MARSseq_66d	MarkerExcluded	Harmony_Transfer_3Way_EB	22	0.0	0.0	0.0	0.0	0.0	0.0	-0.0025	-0.0638	0.0588	13/22
+MARSseq_66d	MarkerExcluded	SingleR_Official_3Way_EB	22	0.0	0.0	0.0	0.0	0.0	0.0	-0.0031	-0.0557	0.0495	15/22
+MARSseq_66d	MarkerExcluded	CellTypist_Official_3Way_EB	22	0.0	0.0	0.0	0.0	0.0	0.0	0.0025	-0.0465	0.0515	0/22

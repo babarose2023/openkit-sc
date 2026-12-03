@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openkit-sc"
-version = "2.1.0"
+version = "2.2.0"
 description = "OpenKit (openkit-sc): Open-Set Three-Way Attribution Isolating Unidentifiable Cell States and Separating Composition Shifts from Covariate-Adjusted Within-State Changes"
 readme = "README.md"
 license = {text = "MIT"}
