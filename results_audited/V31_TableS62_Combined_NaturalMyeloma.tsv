@@ -1,0 +1,36 @@
+Section	Method	N_Called_FDR05	Natural_Trap_Called	Natural_Trap_Total	Natural_Trap_FPR	True_PlasmaDE_Recall	N_Sinsuff_Triggered	Gene	Role	AuthorPurePlasma_log2FC	AuthorPurePlasma_FDR	Stage1_within_frac	Stage1_unident_frac	WholeCohort_edgeR_FDR	OpenKit_3Way_FDR	OpenKit_Gated_TwoStage_FDR
+PartA_6Method_Summary	WholeCohort_edgeR_QL	2124.0	3.0	22.0	0.1364	0.9949	0.0									
+PartA_6Method_Summary	SingleR_Official_edgeR_Omnibus	2142.0	5.0	22.0	0.2273	1.0	0.0									
+PartA_6Method_Summary	CellTypist_Official_edgeR_Omnibus	2078.0	1.0	22.0	0.0455	0.9979	0.0									
+PartA_6Method_Summary	OpenKit_3Way_minProp0005	593.0	0.0	22.0	0.0	0.5292	2.0									
+PartA_6Method_Summary	OpenKit_Ungated_Sshared_edgeR	1864.0	5.0	22.0	0.2273	0.9949	2.0									
+PartA_6Method_Summary	OpenKit_Gated_TwoStage_edgeR	1102.0	4.0	22.0	0.1818	0.6974	2.0									
+PartB_TopDrivers_And_BlockedTraps								POLR2L	Discovered_WithinPlasma_MM_Driver	1.43	1.127e-08	0.7228	0.212	1.263e-08	0.001726	6.916e-07
+PartB_TopDrivers_And_BlockedTraps								DNAJA1	Discovered_WithinPlasma_MM_Driver	1.564	4.856e-08	0.7642	0.2263	5.541e-08	0.002013	4.736e-07
+PartB_TopDrivers_And_BlockedTraps								C19orf53	Discovered_WithinPlasma_MM_Driver	1.507	4.856e-08	0.7341	0.2065	5.541e-08	0.002699	2.33e-06
+PartB_TopDrivers_And_BlockedTraps								CCT4	Discovered_WithinPlasma_MM_Driver	1.659	8.959e-08	0.7069	0.2258	6.987e-08	0.001183	9.122e-07
+PartB_TopDrivers_And_BlockedTraps								TKFC	Discovered_WithinPlasma_MM_Driver	1.806	8.959e-08	0.7855	0.1447	1.102e-07	0.02032	2.048e-05
+PartB_TopDrivers_And_BlockedTraps								PSMB4	Discovered_WithinPlasma_MM_Driver	1.763	8.959e-08	0.73	0.2132	6.202e-08	0.001726	6.916e-07
+PartB_TopDrivers_And_BlockedTraps								PPIA	Discovered_WithinPlasma_MM_Driver	2.809	8.959e-08	0.7299	0.2184	7.205e-08	0.005898	3.958e-07
+PartB_TopDrivers_And_BlockedTraps								MYL12A	Discovered_WithinPlasma_MM_Driver	1.722	8.959e-08	0.8046	0.1516	6.202e-08	0.001183	6.916e-07
+PartB_TopDrivers_And_BlockedTraps								UBA52	Discovered_WithinPlasma_MM_Driver	1.903	8.959e-08	0.7848	0.1526	6.202e-08	0.001494	3.958e-07
+PartB_TopDrivers_And_BlockedTraps								RPL32	Discovered_WithinPlasma_MM_Driver	1.851	1.059e-07	0.782	0.1438	7.205e-08	0.001726	6.916e-07
+PartB_TopDrivers_And_BlockedTraps								TMA7	Discovered_WithinPlasma_MM_Driver	1.102	1.351e-07	0.6972	0.1965	7.205e-08	0.00406	1.463e-06
+PartB_TopDrivers_And_BlockedTraps								ALDOA	Discovered_WithinPlasma_MM_Driver	1.254	1.351e-07	0.7299	0.2157	1.509e-07	0.03993	1.38e-05
+PartB_TopDrivers_And_BlockedTraps								NDUFS2	Discovered_WithinPlasma_MM_Driver	2.032	1.351e-07	0.7569	0.2038	1.476e-07	0.003265	3.672e-06
+PartB_TopDrivers_And_BlockedTraps								RPS19	Discovered_WithinPlasma_MM_Driver	1.768	1.351e-07	0.791	0.1064	1.364e-07	0.2077	6.916e-07
+PartB_TopDrivers_And_BlockedTraps								ATP5MF	Discovered_WithinPlasma_MM_Driver	1.95	1.351e-07	0.7215	0.2287	1.364e-07	0.006979	7.991e-07
+PartB_TopDrivers_And_BlockedTraps								NDUFB4	Discovered_WithinPlasma_MM_Driver	1.409	1.351e-07	0.7415	0.1925	1.364e-07	0.001126	1.615e-06
+PartB_TopDrivers_And_BlockedTraps								PSME3	Discovered_WithinPlasma_MM_Driver	1.751	1.351e-07	0.7304	0.228	1.141e-07	0.002263	7.954e-06
+PartB_TopDrivers_And_BlockedTraps								C12orf57	Discovered_WithinPlasma_MM_Driver	1.922	1.554e-07	0.8143	0.1564	2.254e-07	0.005446	1.877e-06
+PartB_TopDrivers_And_BlockedTraps								MYL12B	Discovered_WithinPlasma_MM_Driver	1.385	1.554e-07	0.8109	0.1593	1.733e-07	0.001726	2.467e-06
+PartB_TopDrivers_And_BlockedTraps								HSPE1	Discovered_WithinPlasma_MM_Driver	2.275	1.598e-07	0.7027	0.2458	1.616e-07	0.002748	7.991e-07
+PartB_TopDrivers_And_BlockedTraps								TMSB10	Discovered_WithinPlasma_MM_Driver	1.801	1.598e-07	0.8065	0.1839	2.51e-07	0.006039	6.916e-07
+PartB_TopDrivers_And_BlockedTraps								PSMD4	Discovered_WithinPlasma_MM_Driver	1.628	1.598e-07	0.7374	0.2086	1.476e-07	0.00691	8.298e-07
+PartB_TopDrivers_And_BlockedTraps								TXN	Discovered_WithinPlasma_MM_Driver	2.13	1.598e-07	0.7236	0.2291	1.616e-07	0.001726	6.916e-07
+PartB_TopDrivers_And_BlockedTraps								PPA2	Discovered_WithinPlasma_MM_Driver	1.528	1.598e-07	0.7502	0.1784	1.476e-07	0.002076	3.393e-05
+PartB_TopDrivers_And_BlockedTraps								NDUFB3	Discovered_WithinPlasma_MM_Driver	1.498	1.598e-07	0.7112	0.2128	1.616e-07	0.001726	1.615e-06
+PartB_TopDrivers_And_BlockedTraps								HBB	Blocked_Natural_SingleArm_Trap	-1.108	0.1302	0.5899	0.0844	0.2265	0.9431	0.8975
+PartB_TopDrivers_And_BlockedTraps								TYROBP	Blocked_Natural_SingleArm_Trap	-0.733	0.2463	0.5295	0.0086	0.2165	1.0	0.6007
+PartB_TopDrivers_And_BlockedTraps								SYNE2	Blocked_Natural_SingleArm_Trap	-0.133	0.6931	0.6845	0.1466	0.8692	0.827	0.8055
+PartB_TopDrivers_And_BlockedTraps								FYB1	Blocked_Natural_SingleArm_Trap	0.066	0.9314	0.5011	0.0297	0.02217	1.0	0.2464

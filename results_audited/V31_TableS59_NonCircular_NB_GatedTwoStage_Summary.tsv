@@ -1,0 +1,41 @@
+Regime	Method	N_Called_FDR05	Empirical_FDP_FDR05	Within_Recall_FDR05	TrapMarker_FPR_FDR05	FAR10	FAR20	AUPRC
+NB_CompShift_CompleteRef	CellTypist_Official_edgeR_Omnibus	327.0	0.0861	0.9956	0.0251	0.0	0.0044	0.9964
+NB_CompShift_CompleteRef	OpenKit_3Way_minProp0005	229.0	0.0	0.7633	0.0	0.0	0.1367	0.9237
+NB_CompShift_CompleteRef	OpenKit_Gated_TwoStage_PyDESeq2	287.3333	0.0406	0.9189	0.0	0.0	0.0811	0.9363
+NB_CompShift_CompleteRef	OpenKit_Gated_TwoStage_edgeR	292.0	0.0558	0.9189	0.0	0.0	0.0811	0.9363
+NB_CompShift_CompleteRef	OpenKit_Ungated_Sshared_edgeR	325.0	0.0857	0.99	0.0405	0.0	0.01	0.9913
+NB_CompShift_CompleteRef	SingleR_Official_PyDESeq2_Omnibus	318.6667	0.0627	0.9956	0.0154	0.0	0.0044	0.9964
+NB_CompShift_CompleteRef	SingleR_Official_edgeR_Omnibus	324.6667	0.0798	0.9956	0.0251	0.0	0.0067	0.9964
+NB_CompShift_CompleteRef	SingleR_Official_limma_Omnibus	328.3333	0.0931	0.9922	0.0456	0.0	0.01	0.9935
+NB_CompShift_CompleteRef	WholeCohort_PyDESeq2	718.0	0.5994	0.9567	0.9418	0.0311	0.21	0.8788
+NB_CompShift_CompleteRef	WholeCohort_edgeR_QL	700.3333	0.5889	0.9544	0.9605	0.1356	0.2333	0.8267
+NB_OmittedLineages_2Missing	CellTypist_Official_edgeR_Omnibus	830.0	0.6403	0.9911	0.7809	0.0356	0.1578	0.9179
+NB_OmittedLineages_2Missing	OpenKit_3Way_minProp0005	211.3333	0.0016	0.7033	0.0	0.0	0.1744	0.8972
+NB_OmittedLineages_2Missing	OpenKit_Gated_TwoStage_PyDESeq2	293.0	0.095	0.8833	0.0	0.0044	0.1167	0.9045
+NB_OmittedLineages_2Missing	OpenKit_Gated_TwoStage_edgeR	299.6667	0.114	0.8822	0.0	0.0067	0.1178	0.9022
+NB_OmittedLineages_2Missing	OpenKit_Ungated_Sshared_edgeR	439.3333	0.3193	0.99	0.4308	0.0333	0.0889	0.9512
+NB_OmittedLineages_2Missing	SingleR_Official_PyDESeq2_Omnibus	551.3333	0.4575	0.9944	0.587	0.02	0.1044	0.9561
+NB_OmittedLineages_2Missing	SingleR_Official_edgeR_Omnibus	566.0	0.474	0.9922	0.5458	0.0311	0.0989	0.9546
+NB_OmittedLineages_2Missing	SingleR_Official_limma_Omnibus	542.0	0.4506	0.9922	0.5225	0.0289	0.0922	0.9572
+NB_OmittedLineages_2Missing	WholeCohort_PyDESeq2	834.0	0.6659	0.9289	0.9456	0.2222	0.3311	0.7135
+NB_OmittedLineages_2Missing	WholeCohort_edgeR_QL	799.3333	0.6507	0.93	0.9769	0.32	0.3667	0.6392
+NB_PureNull_CompleteRef	CellTypist_Official_edgeR_Omnibus	0.0	0.0	0.0	0.0			
+NB_PureNull_CompleteRef	OpenKit_3Way_minProp0005	0.0	0.0	0.0	0.0			
+NB_PureNull_CompleteRef	OpenKit_Gated_TwoStage_PyDESeq2	0.3333	0.3333	0.0	0.0			
+NB_PureNull_CompleteRef	OpenKit_Gated_TwoStage_edgeR	0.6667	0.3333	0.0	0.0			
+NB_PureNull_CompleteRef	OpenKit_Ungated_Sshared_edgeR	0.6667	0.3333	0.0	0.0			
+NB_PureNull_CompleteRef	SingleR_Official_PyDESeq2_Omnibus	0.3333	0.3333	0.0	0.0			
+NB_PureNull_CompleteRef	SingleR_Official_edgeR_Omnibus	0.3333	0.3333	0.0	0.0			
+NB_PureNull_CompleteRef	SingleR_Official_limma_Omnibus	0.0	0.0	0.0	0.0			
+NB_PureNull_CompleteRef	WholeCohort_PyDESeq2	0.0	0.0	0.0	0.0			
+NB_PureNull_CompleteRef	WholeCohort_edgeR_QL	0.0	0.0	0.0	0.0			
+NB_SingleArm_Emergent_Sinsuff	CellTypist_Official_edgeR_Omnibus	824.3333	0.6351	0.9911	0.9851	0.3867	0.3156	0.601
+NB_SingleArm_Emergent_Sinsuff	OpenKit_3Way_minProp0005	263.0	0.0074	0.87	0.0	0.0	0.0733	0.9619
+NB_SingleArm_Emergent_Sinsuff	OpenKit_Gated_TwoStage_PyDESeq2	249.0	0.0252	0.8089	0.0	0.0	0.1756	0.8618
+NB_SingleArm_Emergent_Sinsuff	OpenKit_Gated_TwoStage_edgeR	277.0	0.1075	0.8056	0.0	0.0	0.1767	0.8606
+NB_SingleArm_Emergent_Sinsuff	OpenKit_Ungated_Sshared_edgeR	407.3333	0.2522	0.97	0.517	0.0311	0.06	0.9339
+NB_SingleArm_Emergent_Sinsuff	SingleR_Official_PyDESeq2_Omnibus	641.0	0.5368	0.9856	1.0	0.3333	0.2789	0.6507
+NB_SingleArm_Emergent_Sinsuff	SingleR_Official_edgeR_Omnibus	771.3333	0.6114	0.9833	1.0	0.3133	0.2611	0.6567
+NB_SingleArm_Emergent_Sinsuff	SingleR_Official_limma_Omnibus	753.6667	0.6031	0.9789	0.9857	0.2733	0.24	0.6799
+NB_SingleArm_Emergent_Sinsuff	WholeCohort_PyDESeq2	507.0	0.4205	0.9778	0.9568	0.14	0.1511	0.8131
+NB_SingleArm_Emergent_Sinsuff	WholeCohort_edgeR_QL	516.3333	0.4204	0.9811	0.9618	0.1622	0.1456	0.7961

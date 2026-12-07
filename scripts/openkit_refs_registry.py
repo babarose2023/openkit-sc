@@ -98,6 +98,7 @@ REFS_DB: dict[str, str] = {
     "SciPy2020": "Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat Methods. 2020;17:261–272.",
     "scviTools2022": "Gayoso A, Lopez R, Xing G, Boyeau P, Valiollah Pour Amiri V, Hong J, et al. A Python library for probabilistic analysis of single-cell omics data. Nat Biotechnol. 2022;40:163–166.",
     "EfronStein1981": "Efron B, Stein C. The jackknife estimate of variance. Ann Stat. 1981;9:586–596.",
+    "ACAT2020": "Liu Y, Xie J. Cauchy combination test: a powerful test with analytic p-value calculation under arbitrary dependency structures. J Am Stat Assoc. 2020;115:393–402.",
 }
 
 _CITE_RE = re.compile(r"\[@([A-Za-z0-9_,\s]+)\]")

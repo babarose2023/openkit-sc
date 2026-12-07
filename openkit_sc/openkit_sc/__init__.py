@@ -22,6 +22,9 @@ from .inference import (
     classify_ground_truth_genes_3way,
     get_gene_predictions_and_errors,
     evaluate_tie_safe_risk_coverage,
+    combine_acat_omnibus,
+    compute_conservation_gate,
+    apply_openkit_conservation_gate,
 )
 from .pipeline import (
     discover_ood_clusters_group_blind,
@@ -30,7 +33,7 @@ from .pipeline import (
     openkit_decompose_anndata,
 )
 
-__version__ = "2.2.0"
+__version__ = "2.3.0"
 __all__ = [
     "__version__",
     "EPS_CP10K",
@@ -49,6 +52,9 @@ __all__ = [
     "classify_ground_truth_genes_3way",
     "get_gene_predictions_and_errors",
     "evaluate_tie_safe_risk_coverage",
+    "combine_acat_omnibus",
+    "compute_conservation_gate",
+    "apply_openkit_conservation_gate",
     "discover_ood_clusters_group_blind",
     "run_openkit_v2",
     "pack_3way_eb_method",

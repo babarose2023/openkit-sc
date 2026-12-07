@@ -1,0 +1,34 @@
+Section	Gene	Category	Stage1_beta_within	Stage1_beta_shift	Stage1_beta_unident	Stage1_within_frac	Stage1_unident_frac	Stage1_Gate_Pass	Stage1_3Way_FDR	Ungated_ACAT_FDR	Gated_TwoStage_FDR	CD14Mono_edgeR_log2FC	CD14Mono_edgeR_FDR	Tier	N_Cells	N_Donors	Ctrl_Mean_CP10K	COVID_Mean_CP10K	edgeR_log2FC_COVIDvsCtrl	edgeR_PValue	edgeR_FDR
+PartA_Unified3k_GatedTwoStage_21Sentinels	IFI44L	ISG_Monocyte_TrueWithin	0.7782	0.0243	0.0103	0.9574	0.0127	True	0.04554	3.125e-07	3.125e-07	2.381	1.302e-05								
+PartA_Unified3k_GatedTwoStage_21Sentinels	EPSTI1	ISG_Monocyte_TrueWithin	0.5546	0.0615	0.0149	0.8789	0.0237	True	0.04219	5.988e-07	5.988e-07	1.8274	7.141e-07								
+PartA_Unified3k_GatedTwoStage_21Sentinels	ISG15	ISG_Monocyte_TrueWithin	0.6435	0.0152	0.0358	0.9265	0.0515	True	0.06513	8.597e-06	8.597e-06	1.884	3.154e-05								
+PartA_Unified3k_GatedTwoStage_21Sentinels	MX1	ISG_Monocyte_TrueWithin	0.5797	0.038	0.0371	0.8853	0.0566	True	0.08872	6.232e-06	6.232e-06	1.6434	6.452e-05								
+PartA_Unified3k_GatedTwoStage_21Sentinels	IFIT3	ISG_Monocyte_TrueWithin	0.6104	0.0165	0.0104	0.9578	0.0163	True	0.1256	5.547e-06	5.547e-06	2.473	8.195e-06								
+PartA_Unified3k_GatedTwoStage_21Sentinels	OAS1	ISG_Monocyte_TrueWithin	0.4679	0.025	0.0369	0.8832	0.0696	True	0.06656	3.031e-06	3.031e-06	1.1759	2.604e-05								
+PartA_Unified3k_GatedTwoStage_21Sentinels	IFI6	ISG_Monocyte_TrueWithin	0.6409	0.0619	0.0389	0.8641	0.0524	True	0.07757	7.82e-07	7.82e-07	2.3578	3.839e-06								
+PartA_Unified3k_GatedTwoStage_21Sentinels	S100A8	Alarmin_Monocyte_TrueWithin	0.5384	0.3202	0.0171	0.6148	0.0196	True	0.7995	3.629e-10	3.629e-10	1.2886	9.82e-09								
+PartA_Unified3k_GatedTwoStage_21Sentinels	S100A9	Alarmin_Monocyte_TrueWithin	0.4634	0.3131	0.0115	0.588	0.0146	True	0.9067	1.048e-08	1.048e-08	1.0647	1.004e-08								
+PartA_Unified3k_GatedTwoStage_21Sentinels	S100A12	Alarmin_Monocyte_TrueWithin	0.4806	0.3208	0.0077	0.594	0.0096	True	1.0	8.191e-07	8.191e-07	1.061	1.783e-05								
+PartA_Unified3k_GatedTwoStage_21Sentinels	TPM4	Platelet_Audit_Gene	0.1667	0.2218	0.0175	0.4105	0.0431	False	1.0	1.903e-05	1.0	0.4286	0.002159								
+PartA_Unified3k_GatedTwoStage_21Sentinels	CD3E	PureComp_CD4T_Trap	0.0277	-0.2052	0.0002	0.119	0.0008	False	1.0	0.06629	1.0	-0.5549	0.1049								
+PartA_Unified3k_GatedTwoStage_21Sentinels	CD3D	PureComp_CD4T_Trap	0.0966	-0.2179	0.0001	0.3071	0.0004	False	1.0	0.002836	1.0	-0.6692	0.09238								
+PartA_Unified3k_GatedTwoStage_21Sentinels	IL7R	PureComp_CD4T_Trap	0.0222	-0.1945	0.0002	0.1022	0.0011	False	1.0	0.1418	1.0	-0.532	0.1177								
+PartA_Unified3k_GatedTwoStage_21Sentinels	CD3G	PureComp_CD4T_Trap	0.0676	-0.2139	0.0003	0.2399	0.0011	False	1.0	0.04762	1.0	-0.4302	0.3095								
+PartA_Unified3k_GatedTwoStage_21Sentinels	LTB	PureComp_CD4T_Trap	0.0308	-0.073	0.0004	0.2958	0.0036	False	1.0	9.777e-05	1.0	-0.4804	0.01144								
+PartA_Unified3k_GatedTwoStage_21Sentinels	LYZ	PureComp_Mono_Trap	-0.0394	0.2568	0.0082	0.1295	0.0269	False	1.0	0.006956	1.0	-0.0222	0.9084								
+PartA_Unified3k_GatedTwoStage_21Sentinels	VCAN	Mixed_Mono_Audit	0.256	0.2781	0.0111	0.4696	0.0204	False	1.0	2.894e-08	1.0	0.3149	0.01104								
+PartA_Unified3k_GatedTwoStage_21Sentinels	CD14	Mixed_Mono_Audit	0.2862	0.2765	0.0141	0.4962	0.0245	False	1.0	1.048e-08	1.0	0.4743	0.0001679								
+PartA_Unified3k_GatedTwoStage_21Sentinels	KLRB1	Unmodeled_MAIT_Audit	-0.2566	-0.0975	0.0001	0.7244	0.0004	True	0.4608	0.0001039	0.0001039	-0.6349	0.1669								
+PartA_Unified3k_GatedTwoStage_21Sentinels	NCR3	Unmodeled_MAIT_Audit	-0.0245	-0.0463	0.0003	0.3447	0.0046	False	1.0	0.00775	1.0	-0.1768	0.8065								
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	TPM4													CanonicalGate_CD14_Mono_All	36846.0	96.0	1.6576	3.1772	0.7665	2.47e-06	5.37e-05
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	ISG15													CanonicalGate_CD14_Mono_All	36846.0	96.0	0.9305	4.665	1.8655	1.738e-06	4.206e-05
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	IFI44L													CanonicalGate_CD14_Mono_All	36846.0	96.0	0.2841	2.0503	2.5783	1.998e-07	9.083e-06
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	S100A8													CanonicalGate_CD14_Mono_All	36846.0	96.0	95.9962	270.534	1.4782	1.547e-10	1.547e-07
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	TPM4													PlateletDepleted_CD14_Mono_CD41SELP_lt045_PPBP0_PF40	30264.0	74.0	1.0565	1.8678	0.8611	1.867e-08	3.755e-06
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	ISG15													PlateletDepleted_CD14_Mono_CD41SELP_lt045_PPBP0_PF40	30264.0	74.0	1.0652	5.5575	2.0282	2.189e-05	0.0003494
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	IFI44L													PlateletDepleted_CD14_Mono_CD41SELP_lt045_PPBP0_PF40	30264.0	74.0	0.3166	2.4091	2.9481	1.004e-06	4.553e-05
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	S100A8													PlateletDepleted_CD14_Mono_CD41SELP_lt045_PPBP0_PF40	30264.0	74.0	94.3827	270.1255	1.5016	1.799e-07	1.636e-05
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	TPM4													UltraStrict_CD14_Mono_CD41SELP_lt0_PPBP0_PF40	16792.0	49.0	1.1265	1.9362	1.0508	5.58e-11	3.348e-08
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	ISG15													UltraStrict_CD14_Mono_CD41SELP_lt0_PPBP0_PF40	16792.0	49.0	0.883	6.0403	2.5981	6.717e-06	5.875e-05
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	IFI44L													UltraStrict_CD14_Mono_CD41SELP_lt0_PPBP0_PF40	16792.0	49.0	0.1863	2.6003	3.773	9.74e-07	1.513e-05
+PartB_UltraPure_192ADT_PlateletDepleted_TPM4	S100A8													UltraStrict_CD14_Mono_CD41SELP_lt0_PPBP0_PF40	16792.0	49.0	57.8831	261.4212	2.3714	2.09e-09	2.018e-07

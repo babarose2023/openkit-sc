@@ -12,12 +12,12 @@ Package	torch	2.15.0	Runtime_Env	GPU deep-learning baselines (scANVI, scPoli, sc
 Package_Comparator	singler (BiocPy)	0.5.0	Runtime_Env	Official SingleR reference annotation (gene selection + fine-tuning)
 Package_Comparator	celltypist	1.7.1	Runtime_Env	Official CellTypist (majority_voting=True over-clustering)
 Package_Comparator	pydeseq2	0.7.0	Runtime_Env	Official PyDESeq2 negative-binomial count DE (Table S59)
-Package_Comparator	inmoose (edgepy/limma)	0.9.1	Runtime_Env	Official edgeR QL NB DE & limma moderated-t (Tables S59-S60)
+Package_Comparator	inmoose (edgepy/limma)	0.9.1	Runtime_Env	Official edgeR QL NB DE & limma moderated-t (Tables S59-S62)
 Package_Comparator	scvi-tools	1.1.6.post2	Runtime_Env	GPU scANVI reference-to-query surgery
 Package_Comparator	scarches	0.6.1	Runtime_Env	GPU scPoli reference-to-query surgery
 Package_Comparator	scparadise	1.2.0	Runtime_Env	NAR 2026 scAdam unknown-cell baseline
-FrozenCore	openkit_sc_version	2.2.0	Frozen_Core	Unified MIT openkit-sc package release (exposing enable_anchor_recenter, enable_ood, min_group_prop, donor_weights)
-FrozenCore	openkit_sc_core_composite_SHA256	e6ebb25629fdda12b62152392a9288b81856b2e7182273ed6b2b4f3ff3e978c0	Frozen_Core	Byte-exact sorted composite SHA256 of baselines.py + inference.py + pipeline.py + transfer.py (openkit-sc v2.2.0)
+FrozenCore	openkit_sc_version	2.3.0	Frozen_Core	Unified MIT openkit-sc package release (adds Stage-1 conservation gate, Liu-Xie ACAT omnibus, and OpenKit-Gated Two-Stage DE alongside enable_anchor_recenter, enable_ood, min_group_prop, donor_weights)
+FrozenCore	openkit_sc_core_composite_SHA256	0cd3c0966910cbac99fdca6bfd67d40f4c0805dafab944e07fe8ad0bb24e45b8	Frozen_Core	Byte-exact sorted composite SHA256 of baselines.py + inference.py + pipeline.py + transfer.py (openkit-sc v2.3.0)
 Input_1_Hao3P_Meta	GSE164378_sc.meta.data_3P.csv.gz	eaf9acf53cf24c86ebf6228ebef4f0bf682c5ea8c7018a3aa42a386a28f232ab	Public_Raw_Input	Hao PBMC 3' CITE-seq cell metadata (161,764 cells, 8 donors)
 Input_1_Hao3P_RNA_MTX	GSM5008737_RNA_3P-matrix.mtx.gz	0ecba0d5463c9ecf53b1f191a4c1629cee02c99741d5e442ef3a2154b3ab0af4	Public_Raw_Input	Hao PBMC 3' raw RNA UMI matrix (reference atlas)
 Input_1_Hao3P_RNA_BC	GSM5008737_RNA_3P-barcodes.tsv.gz	aae8e3ab848d9b80a3c52bde969e81c6696db2c778e9747603d0c24e6a86cee2	Public_Raw_Input	Hao PBMC 3' raw RNA cell barcodes

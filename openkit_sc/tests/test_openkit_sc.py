@@ -202,6 +202,54 @@ def test_enable_anchor_recenter_toggle_anndata():
     assert r_off["transfer_pred"]["platform_shift_delta"] == 0.0
 
 
+def test_conservation_gate_blocks_leakage_trap_markers():
+    """Verify Stage-1 gene-level conservation gate blocks trap markers while keeping true within-state DE."""
+    from openkit_sc import apply_openkit_conservation_gate, combine_acat_omnibus
+
+    # 30 genes: 0..9 true within-state DE, 10..19 omitted-lineage shift traps, 20..29 S_insuff single-arm traps
+    est_within = np.concatenate([np.full(10, 0.80), np.full(10, 0.08), np.full(10, 0.05)])
+    est_shift = np.concatenate([np.full(10, 0.05), np.full(10, 0.75), np.full(10, 0.05)])
+    est_unident = np.concatenate([np.full(10, 0.00), np.full(10, 0.00), np.full(10, 0.70)])
+    # Suppose Stage-2 per-state edgeR fires p=1e-6 on BOTH true DE and leaked trap markers!
+    p_mat = np.vstack([np.full(30, 1e-6), np.full(30, 0.40)])
+    p_acat = combine_acat_omnibus(p_mat, weights=np.array([0.5, 0.5]))
+    assert np.all(p_acat < 1e-5)
+
+    res = apply_openkit_conservation_gate(
+        {"est_within": est_within, "est_shift": est_shift, "est_unident": est_unident},
+        p_acat,
+    )
+    assert res["n_called_stage2"] == 30
+    assert res["n_called_gated"] == 10
+    assert res["n_gate_blocked"] == 20
+    assert np.all(res["called_gated"][:10])
+    assert not np.any(res["called_gated"][10:])
+
+
+def test_acat_omnibus_and_gated_null_control():
+    """Verify ACAT omnibus stays calibrated under correlated null states and gating never inflates null calls."""
+    from openkit_sc import apply_openkit_conservation_gate, combine_acat_omnibus
+    from scipy.stats import norm
+
+    rng = np.random.default_rng(123)
+    # 2,000 null genes with strong shared donor correlation across 6 cell states!
+    G, K = 2000, 6
+    shared_z = rng.normal(0.0, 1.0, size=(1, G))
+    state_z = np.sqrt(0.7) * shared_z + np.sqrt(0.3) * rng.normal(0.0, 1.0, size=(K, G))
+    p_mat = 2.0 * norm.sf(np.abs(state_z))
+    p_acat = combine_acat_omnibus(p_mat)
+    assert float((p_acat < 0.05).mean()) < 0.075, f"Correlated ACAT null FPR inflated: {(p_acat < 0.05).mean()}"
+
+    stage1_mock = {
+        "est_within": rng.normal(0, 0.1, G),
+        "est_shift": rng.normal(0, 0.1, G),
+        "est_unident": np.zeros(G),
+    }
+    g_res = apply_openkit_conservation_gate(stage1_mock, p_acat, fdr_alpha=0.05)
+    assert g_res["n_called_gated"] <= g_res["n_called_stage2"]
+    assert g_res["n_called_gated"] <= 2
+
+
 if __name__ == "__main__":
     test_theorem1_and_theorem2_exact_conservation()
     test_global_null_calibration_and_iut_validity()
@@ -212,4 +260,6 @@ if __name__ == "__main__":
     test_donor_wls_exact_theorem2_conservation()
     test_enable_ood_false_and_min_group_prop_anndata()
     test_enable_anchor_recenter_toggle_anndata()
-    print("[ALL 9/9 OPENKIT_SC v2.2.0 UNIT TESTS PASSED 100%]")
+    test_conservation_gate_blocks_leakage_trap_markers()
+    test_acat_omnibus_and_gated_null_control()
+    print("[ALL 11/11 OPENKIT_SC v2.3.0 UNIT TESTS PASSED 100%]")

@@ -74,6 +74,7 @@ def audit_all() -> int:
 
     low_en = md_en.lower()
     for bad, note in [
+        ("e6ebb256", "Stale v2.2.0 core SHA256 e6ebb256 (must cite v2.3.0 0cd3c096)"),
         ("1a6f46ab", "Stale V25 protocol hash 1a6f46ab (must cite V26 cda42293)"),
         ("theorem 1", "Residual 'Theorem 1' (should be Proposition 1)"),
         ("theorem 2", "Residual 'Theorem 2' (should be Proposition 2)"),
@@ -171,9 +172,9 @@ def audit_all() -> int:
         fail_collect(errors, "¬" not in full_txt, f"Broken minus '¬' glyph in {pdf_path.name}")
         fail_collect(errors, "\ufffd" not in full_txt, f"Replacement char U+FFFD in {pdf_path.name}")
 
-    # 6. Exhaustive 12-Figure Vector PDF Font-Size, Width, Height & Hygiene Audit (P1-15, P1-17)
-    fig_pdfs = sorted((SUB / "figures").glob("Figure_[1-6].pdf")) + sorted((SUB / "supplementary_figures").glob("Figure_S[1-6].pdf"))
-    fail_collect(errors, len(fig_pdfs) == 12, f"Expected 12 figure PDFs, found {len(fig_pdfs)}")
+    # 6. Exhaustive 13-Figure Vector PDF Font-Size, Width, Height & Hygiene Audit (P1-15, P1-17)
+    fig_pdfs = sorted((SUB / "figures").glob("Figure_[1-7].pdf")) + sorted((SUB / "supplementary_figures").glob("Figure_S[1-6].pdf"))
+    fail_collect(errors, len(fig_pdfs) == 13, f"Expected 13 figure PDFs (7 main + 6 supp), found {len(fig_pdfs)}")
     global_min_pt = 999.0
     sub65_count = 0
     for fp in fig_pdfs:
@@ -211,7 +212,7 @@ def audit_all() -> int:
                     # Allow known math sub/superscripts down to 4.0pt while strictly enforcing >=5.5pt for all regular text!
                     math_sub_tokens = {
                         "insuff", "within", "shift", "total", "dom", "shared", "sh", "wi", "unident", "unid",
-                        "S1", "S2", "0", "1", "2", "3", "4",
+                        "S1", "S2", "0", "1", "2", "3", "4", "10",
                         "-14", "−14", "-16", "−16", "-9", "−9", "-8", "−8", "-6", "−6", "-5", "−5", "-4", "−4",
                         "-3", "−3", "-2", "−2", "-1", "−1", "g", "j", "s", "k", "+", "-", "−", "ˆ", "^",
                     }

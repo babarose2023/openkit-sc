@@ -906,3 +906,133 @@ def evaluate_tie_safe_risk_coverage(
                 rec[f"Power_{q_tag}"] = round(float(is_cor[called].sum() / max(pe["n_true_pos"], 1)), 4) if n_c > 0 else 0.0
         rows.append(rec)
     return pd.DataFrame(rows)
+
+
+def combine_acat_omnibus(p_matrix: np.ndarray, weights: np.ndarray | None = None) -> np.ndarray:
+    """
+    Cauchy Combination Test (ACAT; Liu & Xie, JASA 2020) combining per-state
+    pseudobulk DE p-values across K bilaterally supported cell states.
+    Provably valid under arbitrary cross-state donor correlation (unlike naive
+    independence-assuming Stouffer meta-z).
+    """
+    P = np.asarray(p_matrix, dtype=np.float64)
+    if P.ndim != 2 or P.shape[0] == 0:
+        raise ValueError("p_matrix must be a 2D array of shape (K_states, G_genes).")
+    K, G = P.shape
+    if weights is None:
+        w = np.full(K, 1.0 / K, dtype=np.float64)
+    else:
+        w = np.asarray(weights, dtype=np.float64)
+        if w.shape != (K,) or np.any(w < 0) or float(w.sum()) <= 0:
+            raise ValueError("weights must be a non-negative 1D vector of length K with positive sum.")
+        w = w / float(w.sum())
+
+    # Follow Liu & Xie (JASA 2020) ACAT convention: exact p == 1 (untested/zero-count
+    # states) or non-finite entries map to 1 - 1 / max(K, 2), and finite values near 1
+    # are upper-clipped at 1 - 1e-4 so a zero-count state never creates a -inf Cauchy pole.
+    p_untested = min(1.0 - 1.0 / max(K, 2), 1.0 - 1e-4)
+    P_clean = np.where(
+        np.isfinite(P) & (P < 1.0 - 1e-9),
+        np.clip(P, 1e-300, 1.0 - 1e-4),
+        p_untested,
+    )
+    # For very small p (< 1e-15), tan((0.5 - p)*pi) ~= 1 / (pi * p) to avoid float64 cancellation
+    small = P_clean < 1e-15
+    cauchy_terms = np.where(small, 1.0 / (np.pi * P_clean), np.tan((0.5 - P_clean) * np.pi))
+    t_stat = (w[:, None] * cauchy_terms).sum(axis=0)
+    # Inverse Cauchy CDF; for large t_stat (> 1e14), 0.5 - arctan(t)/pi ~= 1 / (pi * t)
+    p_out = np.where(t_stat > 1e14, 1.0 / (np.pi * t_stat), 0.5 - np.arctan(t_stat) / np.pi)
+    return np.clip(p_out, 1e-300, 1.0)
+
+
+def compute_conservation_gate(
+    stage1_res: dict,
+    min_within_frac: float = 0.50,
+    max_unident_frac: float = 0.25,
+    eps: float = 1e-8,
+) -> dict:
+    """
+    OpenKit Stage-1 Gene-Level Conservation Gate for Two-Stage Stratified Count DE.
+
+    Given Proposition 2 exact three-way additive components
+      beta_total(g) === beta_shift(g) + beta_within(g) + beta_unident(g; S_insuff),
+    computes scale-invariant L1 attribution fractions:
+      within_frac(g)  = |beta_within(g)|  / (|beta_within(g)| + |beta_shift(g)| + |beta_unident(g)| + eps)
+      shift_frac(g)   = |beta_shift(g)|   / denom
+      unident_frac(g) = |beta_unident(g)| / denom
+
+    Default `min_within_frac = 0.50` enforces exact 1x L1 mechanism dominance
+    (|beta_within| >= |beta_shift| + |beta_unident|), blocking omitted-lineage and
+    single-arm trap markers even when 2-5% of unmodeled cells leak into S_shared
+    and trigger spurious per-state edgeR/DESeq2 p-values.
+    """
+    bw = np.abs(np.asarray(stage1_res["est_within"], dtype=np.float64))
+    bs = np.abs(np.asarray(stage1_res["est_shift"], dtype=np.float64))
+    bu = np.abs(np.asarray(stage1_res["est_unident"], dtype=np.float64))
+    denom = bw + bs + bu + float(eps)
+    within_frac = bw / denom
+    shift_frac = bs / denom
+    unident_frac = bu / denom
+    gate_pass = (within_frac >= float(min_within_frac)) & (unident_frac <= float(max_unident_frac))
+    return {
+        "gate_pass": gate_pass,
+        "within_frac": within_frac,
+        "shift_frac": shift_frac,
+        "unident_frac": unident_frac,
+        "min_within_frac": float(min_within_frac),
+        "max_unident_frac": float(max_unident_frac),
+    }
+
+
+def apply_openkit_conservation_gate(
+    stage1_res: dict,
+    stage2_pvals: np.ndarray,
+    active_mask: np.ndarray | None = None,
+    min_within_frac: float = 0.50,
+    max_unident_frac: float = 0.25,
+    fdr_alpha: float = 0.05,
+) -> dict:
+    """
+    Applies the OpenKit Stage-1 gene-level conservation gate to Stage-2 stratified
+    count-based DE p-values (e.g., official edgeR QL / PyDESeq2 / limma ACAT omnibus
+    evaluated on bilaterally supported S_shared states).
+
+    Multiple-testing integrity: BH-FDR is strictly computed across ALL expressed
+    genes (`active_mask`, NEVER shrunk to the gated subset), guaranteeing that
+    under the global null, gated calls remain a strict subset of full-universe
+    Stage-2 BH calls (conservative FWER/FDR control).
+    """
+    p2 = np.asarray(stage2_pvals, dtype=np.float64)
+    p2 = np.where(np.isfinite(p2), np.clip(p2, 1e-300, 1.0), 1.0)
+    G = len(p2)
+    act = np.ones(G, dtype=bool) if active_mask is None else np.asarray(active_mask, dtype=bool)
+
+    gate = compute_conservation_gate(
+        stage1_res,
+        min_within_frac=min_within_frac,
+        max_unident_frac=max_unident_frac,
+    )
+    gate_pass = gate["gate_pass"] & act
+
+    fdr_stage2 = np.ones(G, dtype=np.float64)
+    if act.any():
+        fdr_stage2[act] = bh_fdr(p2[act])
+
+    p_gated = np.where(gate_pass, p2, 1.0)
+    fdr_gated = np.where(gate_pass, fdr_stage2, 1.0)
+    score_gated = np.where(gate_pass, -np.log10(np.clip(p2, 1e-300, 1.0)), 0.0)
+    called_stage2 = act & (fdr_stage2 <= float(fdr_alpha))
+    called_gated = gate_pass & (fdr_stage2 <= float(fdr_alpha))
+    return {
+        **gate,
+        "p_stage2": p2,
+        "fdr_stage2": fdr_stage2,
+        "p_gated": p_gated,
+        "fdr_gated": fdr_gated,
+        "score_gated": score_gated,
+        "called_stage2": called_stage2,
+        "called_gated": called_gated,
+        "n_called_stage2": int(called_stage2.sum()),
+        "n_called_gated": int(called_gated.sum()),
+        "n_gate_blocked": int((called_stage2 & (~gate_pass)).sum()),
+    }

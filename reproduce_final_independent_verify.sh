@@ -32,7 +32,7 @@ pkg = Path(os.environ["BUNDLE_DIR"]) / "openkit_sc/openkit_sc"
 h = hashlib.sha256()
 for fn in sorted(["transfer.py", "inference.py", "pipeline.py", "baselines.py"]):
     h.update((pkg / fn).read_bytes())
-expected = "e6ebb25629fdda12b62152392a9288b81856b2e7182273ed6b2b4f3ff3e978c0"
+expected = "0cd3c0966910cbac99fdca6bfd67d40f4c0805dafab944e07fe8ad0bb24e45b8"
 assert h.hexdigest() == expected, f"Core SHA256 mismatch: {h.hexdigest()} != {expected}"
 print(f"  [OK] openkit_sc composite SHA256 verified ({h.hexdigest()}).")
 PY
@@ -113,7 +113,7 @@ echo "=== 5. Recomputing v26 E-MTAB-10026 (96d) + Wilk (13d) + BMMC CaseOnly 4-M
 echo "=== 6. Recomputing & Verifying Table S56 Known-Injection Semi-Synthetic Stress Test (Zero Workspace Paths!) ==="
 "$PY" "$BUNDLE_DIR/scripts/P2_OpenKit_v27_01_composite_null_calibration.py" --bundle-dir "$BUNDLE_DIR" --out-dir "$TMP_RUN" --verify
 
-echo "=== 7. Running Bundled openkit_sc/tests/test_openkit_sc.py (All 9 Unit Tests) ==="
+echo "=== 7. Running Bundled openkit_sc/tests/test_openkit_sc.py (All 11 Unit Tests) ==="
 BUNDLE_DIR="$BUNDLE_DIR" PYTHONPATH="$BUNDLE_DIR/openkit_sc" "$PY" - <<'PY'
 import importlib.util, os
 from pathlib import Path
