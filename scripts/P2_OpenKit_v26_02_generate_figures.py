@@ -1694,26 +1694,26 @@ def build_figure_6(no_ai: bool = False):
 
 def build_figure_7():
     """
-    NEW Main Figure 7 (170.0 x 164.0 mm, pure vector, >=6.5 pt standard text):
-      A: Non-Circular Gamma-Poisson NB Count Benchmark (Table S59 v31) — FDP & Trap-Marker FPR
-      B: Sensitivity vs FDP Pareto across Omitted + Single-Arm NB Regimes (+ Pure-Null inset)
-      C: Unified 3,000-Gene E-MTAB-10026 OpenKit-Gated Two-Stage Sentinels + Ultra-Pure TPM4 Audit (Table S61)
-      D: Natural Zero-Deletion 66-Donor Human Multiple Myeloma S_insuff & Within-Plasma Drivers (Table S62)
+    NEW Main Figure 7 (170.0 x 168.0 mm, pure vector, >=5.5 pt readable text):
+      A: Non-Circular Gamma-Poisson NB Count Benchmark (Table S59 v31) — FDP & Trap-Marker FPR across Omitted2, SingleArm & SingleLineageDE
+      B: Sensitivity vs FDP Pareto across Omitted + Single-Arm NB Regimes (+ SingleLineageDE, CompleteRef & Pure-Null callout)
+      C: Unified 3,000-Gene E-MTAB-10026 Sentinels incl. BOTH KLRB1 & NCR3 + Ultra-Pure TPM4 Audit (Table S61)
+      D: Natural Zero-Deletion 66-Donor Human Multiple Myeloma ALL 6 Methods incl. CellTypist + Drivers (Table S62)
     """
-    H_MM = 166.0
+    H_MM = 168.0
     fig = plt.figure(figsize=(W_FULL, H_MM * MM_TO_IN))
-    axA = fig.add_axes([0.155, 0.562, 0.352, 0.332])
-    axB = fig.add_axes([0.590, 0.562, 0.390, 0.352])
-    axC = fig.add_axes([0.105, 0.068, 0.395, 0.365])
-    axD_top = fig.add_axes([0.655, 0.308, 0.328, 0.150])
-    axD_bot = fig.add_axes([0.655, 0.068, 0.328, 0.162])
+    axA = fig.add_axes([0.155, 0.558, 0.352, 0.308])
+    axB = fig.add_axes([0.590, 0.558, 0.390, 0.354])
+    axC = fig.add_axes([0.105, 0.064, 0.395, 0.372])
+    axD_top = fig.add_axes([0.655, 0.298, 0.328, 0.164])
+    axD_bot = fig.add_axes([0.655, 0.064, 0.328, 0.156])
 
     grid_label(fig, "A", 0.008, 0.992)
     grid_label(fig, "B", 0.525, 0.992)
     grid_label(fig, "C", 0.008, 0.494)
     grid_label(fig, "D", 0.525, 0.494)
 
-    # ---- PANEL A: Non-Circular NB Benchmark Trap-Marker FPR & Empirical FDP (Omitted + SingleArm) ----
+    # ---- PANEL A: Non-Circular NB Benchmark Trap-Marker FPR & Empirical FDP (3 Stress Regimes) ----
     s59 = pd.read_csv(V30 / "V31_TableS59_NonCircular_NB_GatedTwoStage_Summary.tsv", sep="\t")
     s59_i = s59.set_index(["Regime", "Method"])
     meth_a = [
@@ -1733,40 +1733,49 @@ def build_figure_7():
     trap_omit = [float(s59_i.loc[("NB_OmittedLineages_2Missing", m), "TrapMarker_FPR_FDR05"]) * 100 for m, _, _ in meth_a]
     fdp_sing = [float(s59_i.loc[("NB_SingleArm_Emergent_Sinsuff", m), "Empirical_FDP_FDR05"]) * 100 for m, _, _ in meth_a]
     trap_sing = [float(s59_i.loc[("NB_SingleArm_Emergent_Sinsuff", m), "TrapMarker_FPR_FDR05"]) * 100 for m, _, _ in meth_a]
+    fdp_1lin = [float(s59_i.loc[("NB_SingleLineageDE_Omitted2", m), "Empirical_FDP_FDR05"]) * 100 for m, _, _ in meth_a]
+    trap_1lin = [float(s59_i.loc[("NB_SingleLineageDE_Omitted2", m), "TrapMarker_FPR_FDR05"]) * 100 for m, _, _ in meth_a]
 
-    axA.barh(ya - 0.18, fdp_omit, height=0.33, color="#0B4F6C", alpha=0.88, label="Omitted (2) FDP", zorder=3)
-    axA.barh(ya + 0.18, fdp_sing, height=0.33, color="#D97706", alpha=0.88, label="Single-Arm FDP", zorder=3)
-    axA.scatter(trap_omit, ya - 0.18, s=22, marker="D", color="#F8FAFC", edgecolors="#0F172A", lw=0.75, zorder=5, label="Trap FPR (Omit)")
-    axA.scatter(trap_sing, ya + 0.18, s=22, marker="^", color="#FEE2E2", edgecolors="#991B1B", lw=0.75, zorder=5, label="Trap FPR (1-Arm)")
-    for yi, (fo, fs, to, ts) in enumerate(zip(fdp_omit, fdp_sing, trap_omit, trap_sing)):
-        if yi < 3:
-            axA.text(max(fo, fs) + 2.2, yi, f"{fo:.1f}/{fs:.1f}% (0% trap)", va="center", ha="left",
-                     fontsize=5.8, fontweight="bold", color="#0F766E")
+    axA.barh(ya - 0.24, fdp_omit, height=0.22, color="#0B4F6C", alpha=0.90, label="Omit-2 Pan FDP", zorder=3)
+    axA.barh(ya + 0.00, fdp_sing, height=0.22, color="#D97706", alpha=0.90, label="1-Arm Pan FDP", zorder=3)
+    axA.barh(ya + 0.24, fdp_1lin, height=0.22, color="#7C3AED", alpha=0.85, label="Omit-2 1-Lin FDP", zorder=3)
+    axA.scatter(trap_omit, ya - 0.24, s=16, marker="D", color="#F8FAFC", edgecolors="#0F172A", lw=0.65, zorder=5, label="Trap FPR (D/Omit)")
+    axA.scatter(trap_sing, ya + 0.00, s=16, marker="^", color="#FEE2E2", edgecolors="#991B1B", lw=0.65, zorder=5, label="Trap FPR (1-Arm)")
+    axA.scatter(trap_1lin, ya + 0.24, s=16, marker="s", color="#EDE9FE", edgecolors="#4C1D95", lw=0.65, zorder=5, label="Trap FPR (1-Lin)")
+    for yi, (fo, fs, f1, to, ts, t1) in enumerate(zip(fdp_omit, fdp_sing, fdp_1lin, trap_omit, trap_sing, trap_1lin)):
+        tmax = max(to, ts, t1)
+        xmax = max(fo, fs, f1, tmax)
+        if yi == 0:
+            axA.text(xmax + 2.0, yi, f"{fo:.1f}/{fs:.1f}/{f1:.0f}% (0% trap)", va="center", ha="left",
+                     fontsize=5.6, fontweight="bold", color="#0F766E")
+        elif yi in (1, 2):
+            axA.text(xmax + 2.0, yi, f"{fo:.0f}/{fs:.0f}/{f1:.0f}% ({tmax:.1f}% trap)", va="center", ha="left",
+                     fontsize=5.6, fontweight="bold", color="#0F766E")
         else:
-            axA.text(max(fo, fs, to, ts) + 2.0, yi, f"{fo:.0f}/{fs:.0f}%", va="center", ha="left",
-                     fontsize=5.7, color="#334155")
+            axA.text(xmax + 2.0, yi, f"{fo:.0f}/{fs:.0f}/{f1:.0f}%", va="center", ha="left",
+                     fontsize=5.55, color="#334155")
     axA.axvline(5.0, color="#0F766E", ls="--", lw=0.8, zorder=2)
     axA.set_yticks(ya)
     axA.set_yticklabels([lb for _, lb, _ in meth_a], fontsize=5.8)
     axA.invert_yaxis()
-    axA.set_xlim(0, 118)
+    axA.set_xlim(0, 126)
     axA.set_xticks([0, 25, 50, 75, 100])
-    axA.set_xlabel("Empirical FDP (%) & Trap-Marker FPR (%, markers)", fontsize=6.5)
-    axA.set_title("Non-Circular NB Benchmark (ACAT Omnibus)", fontsize=7.2, pad=26)
-    axA.legend(loc="lower center", bbox_to_anchor=(0.48, 1.015), ncol=2, frameon=False, fontsize=5.6, handletextpad=0.2, columnspacing=0.45)
+    axA.set_xlabel("Empirical FDP (%) & Trap FPR (markers; %, 3 regimes)", fontsize=6.3)
+    axA.set_title("Non-Circular NB Benchmark (ACAT Omnibus)", fontsize=7.2, pad=36)
+    axA.legend(loc="lower center", bbox_to_anchor=(0.48, 1.015), ncol=2, frameon=False, fontsize=5.45, handletextpad=0.18, columnspacing=0.35)
 
-    # ---- PANEL B: Sensitivity vs FDP Pareto (Mean Omitted + Single-Arm, plus CompleteRef) ----
+    # ---- PANEL B: Sensitivity vs FDP Pareto (Mean Omitted + Single-Arm, plus SingleLineage, CompleteRef & PureNull) ----
     frame_panel(axB); soft_grid(axB, "both")
     par_pts = [
-        ("OpenKit_3Way_minProp0005", "OpenKit 3-Way", "#0B4F6C", "s", 46, (6.5, 76.2), "left"),
-        ("OpenKit_Gated_TwoStage_PyDESeq2", "OpenKit-Gated\nPyDESeq2 (0% trap)", "#0F766E", "*", 108, (14.0, 89.2), "left"),
-        ("OpenKit_Gated_TwoStage_edgeR", "OpenKit-Gated\nedgeR (0% trap)", "#0284C7", "D", 44, (16.5, 81.2), "left"),
+        ("OpenKit_3Way_minProp0005", "OpenKit 3-Way", "#0B4F6C", "s", 46, (8.0, 79.0), "left"),
+        ("OpenKit_Gated_TwoStage_PyDESeq2", "OpenKit-Gated\nPyDESeq2 (0% trap)", "#0F766E", "*", 108, (14.0, 90.2), "left"),
+        ("OpenKit_Gated_TwoStage_edgeR", "OpenKit-Gated\nedgeR (0% trap)", "#0284C7", "D", 44, (17.5, 83.2), "left"),
         ("OpenKit_Ungated_Sshared_edgeR", "Ungated S_shared\n(ablation)", "#D97706", "^", 44, (22.5, 97.6), "right"),
         ("SingleR_Official_PyDESeq2_Omnibus", "SingleR+PyDESeq2", "#7C3AED", "o", 36, (44.0, 94.0), "right"),
         ("SingleR_Official_limma_Omnibus", "SingleR+limma", "#64748B", "o", 36, (47.5, 90.4), "right"),
         ("SingleR_Official_edgeR_Omnibus", "SingleR+edgeR", "#EA580C", "o", 36, (50.0, 86.4), "right"),
-        ("CellTypist_Official_edgeR_Omnibus", "CellTypist+edgeR", "#DC2626", "o", 36, (68.5, 90.6), "right"),
-        ("WholeCohort_PyDESeq2", "WholeCohort PB", "#991B1B", "X", 48, (53.5, 82.0), "right"),
+        ("CellTypist_Official_edgeR_Omnibus", "CellTypist+edgeR", "#DC2626", "o", 36, (68.5, 91.2), "right"),
+        ("WholeCohort_PyDESeq2", "WholeCohort PB", "#991B1B", "X", 48, (53.5, 82.6), "right"),
     ]
     for m, lb, col, mk, sz, (tx, ty), ha_m in par_pts:
         xv = 0.5 * (float(s59_i.loc[("NB_OmittedLineages_2Missing", m), "Empirical_FDP_FDR05"])
@@ -1780,23 +1789,26 @@ def build_figure_7():
                      fontweight="bold" if "OpenKit" in m else "normal", color=col,
                      arrowprops=dict(arrowstyle="-", lw=0.45, color="#94A3B8"))
     axB.axvspan(0, 12.0, color="#ECFDF5", alpha=0.55, zorder=1)
-    axB.set_xlim(-2.5, 70.0); axB.set_ylim(72.0, 102.5)
+    axB.set_xlim(-2.5, 70.0); axB.set_ylim(68.5, 102.5)
     axB.set_xlabel("Mean Empirical FDP: Omitted & Single-Arm (%)", fontsize=6.5)
     axB.set_ylabel("Mean Within-State Recall (%)", fontsize=6.5)
-    axB.set_title("Recall–FDP Frontier (Omitted + Single-Arm)", fontsize=7.3, pad=5)
+    axB.set_title("Recall–FDP Frontier (Pan-DE Stress + Insets)", fontsize=7.2, pad=5)
     c_fdp = float(s59_i.loc[("NB_CompShift_CompleteRef", "OpenKit_Gated_TwoStage_PyDESeq2"), "Empirical_FDP_FDR05"]) * 100
     c_rec = float(s59_i.loc[("NB_CompShift_CompleteRef", "OpenKit_Gated_TwoStage_PyDESeq2"), "Within_Recall_FDR05"]) * 100
     n_c3 = float(s59_i.loc[("NB_PureNull_CompleteRef", "OpenKit_3Way_minProp0005"), "N_Called_FDR05"])
     n_cg = float(s59_i.loc[("NB_PureNull_CompleteRef", "OpenKit_Gated_TwoStage_PyDESeq2"), "N_Called_FDR05"])
-    axB.text(0.97, 0.04,
-             f"CompleteRef Gated PyDESeq2:\n"
-             f"  FDP = {c_fdp:.2f}% | Recall = {c_rec:.1f}% | 0% trap\n"
-             f"Pure Null (1,500 genes/rep):\n"
-             f"  3-Way: {n_c3:.2f} | Gated PyDESeq2: {n_cg:.2f} calls",
-             transform=axB.transAxes, ha="right", va="bottom", fontsize=5.75, color="#0F172A",
-             bbox=dict(boxstyle="round,pad=0.18", fc="#F8FAFC", ec="#0F766E", lw=0.6))
+    l_fdp = float(s59_i.loc[("NB_SingleLineageDE_Omitted2", "OpenKit_Gated_TwoStage_PyDESeq2"), "Empirical_FDP_FDR05"]) * 100
+    l_rec = float(s59_i.loc[("NB_SingleLineageDE_Omitted2", "OpenKit_Gated_TwoStage_PyDESeq2"), "Within_Recall_FDR05"]) * 100
+    l_trp = float(s59_i.loc[("NB_SingleLineageDE_Omitted2", "OpenKit_Gated_TwoStage_PyDESeq2"), "TrapMarker_FPR_FDR05"]) * 100
+    l_3w = float(s59_i.loc[("NB_SingleLineageDE_Omitted2", "OpenKit_3Way_minProp0005"), "Within_Recall_FDR05"]) * 100
+    axB.text(0.97, 0.03,
+             f"CompleteRef Gated PyDESeq2: {c_fdp:.2f}% FDP | {c_rec:.1f}% Rec\n"
+             f"Single-Lin DE (Omit-2): 3-Way {l_3w:.0f}% -> Gated {l_rec:.1f}% ({l_fdp:.1f}% FDP, {l_trp:.1f}% trap)\n"
+             f"Pure Null (1,500 g/rep): 3-Way {n_c3:.2f} | Gated {n_cg:.2f} calls",
+             transform=axB.transAxes, ha="right", va="bottom", fontsize=5.55, color="#0F172A",
+             bbox=dict(boxstyle="round,pad=0.17", fc="#F8FAFC", ec="#0F766E", lw=0.6))
 
-    # ---- PANEL C: Unified 3,000-Gene E-MTAB-10026 Sentinels (Ungated ACAT vs OpenKit-Gated Two-Stage) ----
+    # ---- PANEL C: Unified 3,000-Gene E-MTAB-10026 Sentinels (incl. BOTH KLRB1 & NCR3!) ----
     s61 = pd.read_csv(V30 / "V31_EMTAB10026_Unified3000_GatedTwoStage_ISGs.tsv", sep="\t").set_index("Gene")
     tpm = pd.read_csv(V30 / "V31_EMTAB10026_UltraPure_CD14Mono_TPM4_Audit.tsv", sep="\t")
     genes_c = [
@@ -1804,39 +1816,48 @@ def build_figure_7():
         "S100A8", "S100A9", "S100A12",
         "TPM4", "VCAN", "CD14",
         "CD3D", "CD3G", "LTB", "LYZ", "CD3E", "IL7R",
+        "KLRB1", "NCR3",
     ]
     yc = np.arange(len(genes_c))
     soft_grid(axC, "x")
     neg_ung = [-np.log10(max(float(s61.loc[g, "Ungated_ACAT_FDR"]), 1e-12)) for g in genes_c]
     neg_gat = [-np.log10(max(float(s61.loc[g, "Gated_TwoStage_FDR"]), 1e-12)) for g in genes_c]
     axC.barh(yc - 0.19, neg_ung, height=0.34, color="#CBD5E1", edgecolor="#475569", lw=0.4, label="Ungated ACAT", zorder=3)
-    bar_cols = ["#0F766E" if i < 10 else "#B2182B" for i in range(len(genes_c))]
+    bar_cols = [
+        "#0F766E" if i < 10 else ("#D97706" if g == "KLRB1" else "#B2182B")
+        for i, g in enumerate(genes_c)
+    ]
     axC.barh(yc + 0.19, neg_gat, height=0.34, color=bar_cols, edgecolor="#0F172A", lw=0.35, label="OpenKit-Gated", zorder=4)
     axC.axvline(-np.log10(0.05), color="#B2182B", ls="--", lw=0.85, zorder=5)
-    axC.axhline(9.5, color="#64748B", ls=":", lw=0.8)
-    axC.axhline(12.5, color="#64748B", ls=":", lw=0.8)
+    axC.axhline(9.5, color="#64748B", ls=":", lw=0.75)
+    axC.axhline(12.5, color="#64748B", ls=":", lw=0.75)
+    axC.axhline(18.5, color="#64748B", ls=":", lw=0.75)
     for yi, g in enumerate(genes_c):
         wf = float(s61.loc[g, "Stage1_within_frac"])
-        if yi >= 10:
-            axC.text(max(neg_ung[yi], 0.15) + 0.25, yi, f"Blocked (R={wf:.2f})", va="center", ha="left",
-                     fontsize=5.55, fontweight="bold", color="#991B1B")
-        else:
+        gp = bool(s61.loc[g, "Stage1_Gate_Pass"])
+        if yi < 10:
             axC.text(neg_gat[yi] + 0.22, yi, f"R={wf:.2f}", va="center", ha="left",
-                     fontsize=5.55, fontweight="bold", color="#0F766E")
-    axC.set_yticks(yc); axC.set_yticklabels(genes_c, fontsize=5.75); axC.invert_yaxis()
-    axC.set_xlim(0, 12.2); axC.set_xticks([0, 2, 4, 6, 8, 10])
-    axC.set_xlabel(r"$-\log_{10}(\mathrm{BH\ FDR})$ (dashed = 0.05; R = Stage-1 within frac.)", fontsize=6.3)
-    axC.set_title("E-MTAB-10026 Unified 3k: 7/7 ISGs, 0/6 Traps", fontsize=7.2, pad=16)
-    axC.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=5.7, handletextpad=0.22)
+                     fontsize=5.5, fontweight="bold", color="#0F766E")
+        elif g == "KLRB1":
+            axC.text(neg_gat[yi] + 0.22, yi, f"Called (R={wf:.2f})", va="center", ha="left",
+                     fontsize=5.5, fontweight="bold", color="#B45309")
+        else:
+            axC.text(max(neg_ung[yi], 0.15) + 0.22, yi, f"Blocked (R={wf:.2f})", va="center", ha="left",
+                     fontsize=5.5, fontweight="bold", color="#991B1B")
+    axC.set_yticks(yc); axC.set_yticklabels(genes_c, fontsize=5.55); axC.invert_yaxis()
+    axC.set_xlim(0, 15.6); axC.set_xticks([0, 2, 4, 6, 8, 10, 12, 14])
+    axC.set_xlabel(r"$-\log_{10}(\mathrm{BH\ FDR})$ (dashed = 0.05; R = Stage-1 within frac.)", fontsize=6.2)
+    axC.set_title("E-MTAB-10026 3k: 7/7 ISGs, 0/6 Comp, KLRB1+NCR3", fontsize=7.0, pad=16)
+    axC.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, frameon=False, fontsize=5.65, handletextpad=0.22)
     tp_u = tpm[(tpm["Tier"].str.startswith("UltraStrict")) & (tpm["Gene"] == "TPM4")].iloc[0]
-    axC.text(0.98, 0.03,
-             f"Ultra-pure platelet-free CD14_Mono\n"
-             f"(CD41/SELP<0, PPBP/PF4=0; n={int(tp_u['N_Cells']):,}):\n"
-             f"TPM4 log2FC=+{float(tp_u['edgeR_log2FC_COVIDvsCtrl']):.2f}, FDR={float(tp_u['edgeR_FDR']):.1e}",
-             transform=axC.transAxes, ha="right", va="bottom", fontsize=5.55, color="#1E293B",
-             bbox=dict(boxstyle="round,pad=0.16", fc="#FEFCE8", ec="#CA8A04", lw=0.58))
+    axC.text(0.985, 0.025,
+             f"Ultra-pure CD14_Mono (n={int(tp_u['N_Cells']):,}):\n"
+             f"CD41/SELP<0, PPBP/PF4=0\n"
+             f"TPM4 FC=+{float(tp_u['edgeR_log2FC_COVIDvsCtrl']):.2f}, FDR={float(tp_u['edgeR_FDR']):.1e}",
+             transform=axC.transAxes, ha="right", va="bottom", fontsize=5.5, color="#1E293B",
+             bbox=dict(boxstyle="round,pad=0.14", fc="#FEFCE8", ec="#CA8A04", lw=0.58), zorder=8)
 
-    # ---- PANEL D: Natural Zero-Deletion 66-Donor Human Multiple Myeloma Discovery (Table S62) ----
+    # ---- PANEL D: Natural Zero-Deletion 66-Donor Human Multiple Myeloma — ALL 6 METHODS incl. CellTypist! ----
     s62 = pd.read_csv(V30 / "V31_TableS62_NaturalMyeloma_ZeroDeletion_Sinsuff_Summary.tsv", sep="\t").set_index("Method")
     s62_g = pd.read_csv(V30 / "V31_TableS62_NaturalMyeloma_TopDiscovered_And_Blocked_Genes.tsv", sep="\t")
 
@@ -1844,6 +1865,7 @@ def build_figure_7():
         ("OpenKit_3Way_minProp0005", "OpenKit 3-Way", "#0B4F6C"),
         ("OpenKit_Gated_TwoStage_edgeR", "OpenKit-Gated edgeR", "#0F766E"),
         ("OpenKit_Ungated_Sshared_edgeR", "Ungated S_shared", "#D97706"),
+        ("CellTypist_Official_edgeR_Omnibus", "CellTypist+edgeR", "#DC2626"),
         ("SingleR_Official_edgeR_Omnibus", "SingleR+edgeR", "#EA580C"),
         ("WholeCohort_edgeR_QL", "WholeCohort edgeR", "#991B1B"),
     ]
@@ -1852,19 +1874,18 @@ def build_figure_7():
     rec_d = [float(s62.loc[m, "True_PlasmaDE_Recall"]) * 100 for m, _, _ in m_d]
     trap_d = [int(s62.loc[m, "Natural_Trap_Called"]) for m, _, _ in m_d]
     tot_d = [int(s62.loc[m, "Natural_Trap_Total"]) for m, _, _ in m_d]
-    axD_top.barh(yd, rec_d, height=0.62, color=[c for _, _, c in m_d], alpha=0.88, zorder=3)
+    axD_top.barh(yd, rec_d, height=0.64, color=[c for _, _, c in m_d], alpha=0.88, zorder=3)
     for yi, (rv, tv, totv) in enumerate(zip(rec_d, trap_d, tot_d)):
         axD_top.text(rv + 1.8, yi, f"{rv:.1f}% ({tv}/{totv} traps)", va="center", ha="left",
-                     fontsize=5.65, fontweight="bold" if yi < 2 else "normal",
-                     color="#0F766E" if tv == 0 else "#1E293B")
-    axD_top.set_yticks(yd); axD_top.set_yticklabels([lb for _, lb, _ in m_d], fontsize=5.75); axD_top.invert_yaxis()
-    axD_top.set_xlim(0, 155); axD_top.set_xticks([0, 25, 50, 75, 100])
+                     fontsize=5.55, fontweight="bold" if (tv == 0 or "CellTypist" in m_d[yi][1]) else "normal",
+                     color="#0F766E" if tv == 0 else ("#B91C1C" if "CellTypist" in m_d[yi][1] else "#1E293B"))
+    axD_top.set_yticks(yd); axD_top.set_yticklabels([lb for _, lb, _ in m_d], fontsize=5.6); axD_top.invert_yaxis()
+    axD_top.set_xlim(0, 158); axD_top.set_xticks([0, 25, 50, 75, 100])
     axD_top.set_xlabel("Author-Pure Plasma DE Recall (%)", fontsize=6.0)
-    axD_top.set_title("Natural 66d Myeloma (0 Deletion; 2 S_insuff)", fontsize=7.0, pad=5)
+    axD_top.set_title("Natural 66d Myeloma (0 Del; All 6 Methods)", fontsize=6.9, pad=5)
 
     # Bottom subpanel: Top 8 discovered within-plasma MM drivers (AuthorPurePlasma log2FC + Stage-1 R_within)
     top_mm = s62_g[s62_g["Role"] == "Discovered_WithinPlasma_MM_Driver"].head(8).copy()
-    # Make sure RPS19 (rescued from Stage-1 FDR 0.208 -> 6.9e-7!) is showcased
     if "RPS19" not in set(top_mm["Gene"]):
         r_rps = s62_g[s62_g["Gene"] == "RPS19"]
         if len(r_rps):
@@ -1878,12 +1899,12 @@ def build_figure_7():
         tag = " *rescued" if r["Gene"] == "RPS19" else ""
         axD_bot.text(float(r["AuthorPurePlasma_log2FC"]) + 0.06, yi,
                      f"+{float(r['AuthorPurePlasma_log2FC']):.2f} (R={float(r['Stage1_within_frac']):.2f}){tag}",
-                     va="center", ha="left", fontsize=5.65,
+                     va="center", ha="left", fontsize=5.6,
                      fontweight="bold" if r["Gene"] == "RPS19" else "normal",
                      color="#0F766E" if r["Gene"] == "RPS19" else "#1E293B")
-    axD_bot.set_yticks(yb); axD_bot.set_yticklabels(top_mm["Gene"], fontsize=5.8); axD_bot.invert_yaxis()
+    axD_bot.set_yticks(yb); axD_bot.set_yticklabels(top_mm["Gene"], fontsize=5.75); axD_bot.invert_yaxis()
     axD_bot.set_xlim(0, 4.35); axD_bot.set_xticks([0, 1, 2, 3])
-    axD_bot.set_xlabel(r"Author-Pure Plasma log2FC (Gated FDR $\leq 2\times 10^{-5}$)", fontsize=6.0)
+    axD_bot.set_xlabel(r"Author-Pure Plasma log2FC (Gated FDR $\leq 2\times 10^{-5}$)", fontsize=5.95)
     axD_bot.set_title("Top Within-Plasma MM Drivers", fontsize=6.8, pad=4)
 
     save_fig_exact(fig, FIG_DIR, "Figure_7", make_tif=True)

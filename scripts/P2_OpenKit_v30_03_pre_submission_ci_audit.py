@@ -241,6 +241,42 @@ def audit_all() -> int:
         fail_collect(errors, "Table 3" not in str(c6["Manuscript_Location"]) and "Table 3" not in str(c6["Result_Table_Row"]),
                      "Traceability Matrix C6 still wrongly cites Table 3 instead of Table 2")
 
+    # 8. Table S6 <-> Table 3 V30 SSOT Parity & Non-Prospective Label Check
+    s6_path = V30 / "V31_TableS6_CrossPlatform_OODFix_SingleThread_SSOT.tsv"
+    m_aurc_path = V30 / "V30_Master_10Regime_AURC.tsv"
+    m_far_path = V30 / "V30_Master_10Regime_FAR10.tsv"
+    fail_collect(errors, s6_path.exists() and m_aurc_path.exists() and m_far_path.exists(),
+                 "Missing Table S6 / V30 Master SSOT TSVs for parity check")
+    if s6_path.exists() and m_aurc_path.exists() and m_far_path.exists():
+        s6_txt = s6_path.read_text(encoding="utf-8")
+        fail_collect(errors, "[Prospective]" not in s6_txt, "Table S6 still contains prohibited '[Prospective]' label")
+        s6 = pd.read_csv(s6_path, sep="\t").set_index("Cohort")
+        m_aurc = pd.read_csv(m_aurc_path, sep="\t").set_index("Method").loc["OpenKit_v2_EB"]
+        m_far = pd.read_csv(m_far_path, sep="\t").set_index("Method").loc["OpenKit_v2_EB"]
+        s6_to_m = {
+            "Wilk 44,721 (Seq-Well, 13d) [Dev]": "Wilk44k_13d_SeqWell",
+            "MARS-seq Myeloma (66d) [Retrospective]": "PROSP_MARSseq_66d_MM",
+            "Liu COVID-19 (46d) [Retrospective]": "PROSP_Liu_46d_5pCOVID_Adj",
+            "RA Autoimmune Blood (36d) [Retrospective]": "PROSP_RA_36d_Nat_Adj",
+            "Vacc 5' 54-ADT (GSE164378, 8x2) [Cross-Chem Sparse]": "PROSP_5P_Pure54ADT_8dPair",
+        }
+        for s6_k, m_k in s6_to_m.items():
+            da = abs(float(s6.loc[s6_k, "v2_AURC"]) - float(m_aurc[m_k]))
+            df_ = abs(float(s6.loc[s6_k, "v2_FAR10_Pct"]) - float(m_far[m_k]))
+            fail_collect(errors, da <= 1e-4, f"Table S6 AURC parity mismatch for {s6_k}: diff={da:.6f}")
+            fail_collect(errors, df_ <= 1e-4, f"Table S6 FAR10 parity mismatch for {s6_k}: diff={df_:.6f}")
+        print("  [PASS] Table S6 <-> Table 3 V30 SSOT parity verified across 5/5 cohorts (<= 1e-4)")
+
+    # 9. Figure 7 Trust-Redline Completeness Check (CellTypist, KLRB1, NCR3, Single-Lin DE)
+    fig7_pdf = SUB / "figures/Figure_7.pdf"
+    if fig7_pdf.exists():
+        doc7 = pymupdf.open(str(fig7_pdf))
+        f7_txt = doc7[0].get_text("text")
+        doc7.close()
+        for req_tok in ["CellTypist", "KLRB1", "NCR3", "Single-Lin"]:
+            fail_collect(errors, req_tok in f7_txt, f"Figure_7.pdf missing mandatory token '{req_tok}'")
+        print("  [PASS] Figure_7.pdf completeness tokens verified (CellTypist, KLRB1, NCR3, Single-Lin)")
+
     if warnings_list:
         print("\n[WARNINGS]:")
         for w in warnings_list:

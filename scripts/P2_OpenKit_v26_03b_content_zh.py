@@ -165,7 +165,7 @@ META_ZH = {
 }
 
 ABSTRACT_ZH = (
-    "在多供者单细胞 RNA 测序中，面对未建模谱系、跨平台偏移或单臂细胞状态，准确分离细胞组成变化与固有转录调控往往告败。我们提出开放集三分解核算框架 OpenKit，整合球面分布外多簇细分、比例自适应单臂隔离、协变量精确守恒以及面向分层计数差异表达的一阶段守恒门控（OpenKit-Gated Two-Stage）。在非循环负二项计数基准中，门控 OpenKit 将陷阱假阳性压至 0.00%（FDP 2.5%–9.5%，召回 81%–92%；官方计数流程 FDP 达 45%–64%）。跨 1,279,832 个细胞（340 名供者），OpenKit 在六大独立队列等权榜位居第一（0.3474 AURC），在 E-MTAB-10026 上 7/7 召回单核 ISG，并在零删除骨髓瘤队列中自然隔离单臂区室。"
+    "在多供者单细胞 RNA 测序中，面对未建模谱系、跨平台偏移或单臂细胞状态，准确分离细胞组成变化与固有转录调控往往告败。我们提出开放集三分解核算框架 OpenKit，整合球面分布外多簇细分、比例自适应单臂隔离、协变量精确守恒以及面向分层计数差异表达的一阶段守恒门控（OpenKit-Gated Two-Stage）。在非循环负二项计数基准中，门控 OpenKit 在泛谱系缺失中将陷阱假阳性压至 0.00%（FDP 2.5%–11.4%，召回 81%–92%；官方计数流程 FDP 达 45%–64%），并在单谱系差异表达情景以 0.24% 陷阱误报救回灵敏度（42% 对 0%）。跨 1,279,832 个细胞（340 名供者），OpenKit 在六大独立队列等权榜位居第一（0.3474 AURC），在 E-MTAB-10026 上 7/7 召回单核 ISG，并在零删除骨髓瘤队列中自然隔离单臂区室。"
 )
 
 _RAW_TABLES_ZH = {
@@ -320,7 +320,7 @@ _RAW_SECTIONS_ZH = [
                 "跨 17 个公开数据集（包括 4 套正交 CITE-seq [@Stoeckius2017] 表面蛋白队列，组织为 9 套人类基准体系 / 10 套测序队列、340 名去重供者、1,279,832 个质控细胞）将 OpenKit 与 15 种统一口径 CPU/GPU 方法"
                 "（其中 14 种状态锚定基线共享 OpenKit 命题 2 后端以隔离上游迁移保真度，全队列伪体 PB 作为未分层全组织上界）、scAdam [@scAdam2026]、两阶段 OpenKit→edgeR 逐态 DE、"
                 "无监督从头 Harmony + Leiden 配合细胞数加权逐簇 log2(CP10K+1) 经验贝叶斯（StratLog2EB）或命题 2、供者加权最小二乘（WLS）及匹配可弃权两分解基线全面对比"
-                "（表 1；附加文件 1：补充说明 S1–S7 与附图 S1–S6；附加文件 2：附表 S1–S61）。"
+                "（表 1；附加文件 1：补充说明 S1–S7 与附图 S1–S6；附加文件 2：附表 S1–S62）。"
             ),
         ],
     ),
@@ -423,7 +423,7 @@ _RAW_SECTIONS_ZH = [
                 "仍有 57.6%–86.6% 未建模细胞逃逸 OOD；建模谱系 1.1%–5.7%，细胞毒性 CD8_T 为 13.7%）。生物学决策审计（附表 S49–S50）显示：全部三分解方法在 92 个纯组成基因上均保持 0/92 误报"
                 "（全队列 PB 误报 26/92）；在血小板富集的细胞骨架基因 TPM4 上（血小板扩增 1.92×，协变量校正 p = 0.134；混合真值 GT_β_within = 0.21 对 GT_β_shift = 0.19），所有开放集方法均弃权"
                 "而 Harmony 与 PB 判为状态内；在 7 个蛋白证实的单核细胞干扰素基因中（附表 S50），OpenKit 检出 2/7（IFI44L、EPSTI1；scPoli 漏检），漏检 5/7（ISG15、MX1、IFIT3、OAS1、IFI6；"
-                "对照 scAdam 3/7、PB 6/7）。尤为关键的是，将全部 E-MTAB-10026 评估严格统一至同一 V24 规范 3,000 基因集合（547 CanonicalGate TP、482 CrossSite TP、全部 7/7 单核 ISG；图 7C；附表 S60–S61）后，OpenKit-Gated Two-Stage edgeR（结合 Liu–Xie Cauchy ACAT [@ACAT2020] 与一阶段守恒门控 R_within ≥ 0.50 & unident_frac ≤ 0.25，全基因集合保守 BH-FDR）100% 召回全部 7/7 单核细胞 ISG（IFI44L、EPSTI1、ISG15、MX1、IFIT3、OAS1、IFI6；门控 FDR 3.13×10⁻⁷ 至 8.60×10⁻⁶；单态 CD14_Mono log2FC +1.18 至 +2.47）及 3/3 经典 S100 警报素（FDR 3.63×10⁻¹⁰ 至 8.19×10⁻⁷），同时 100% 阻断 6/6 纯组成陷阱基因（CD3E、CD3D、IL7R、CD3G、LTB、LYZ；无门控 ACAT 误报其中 4/6，门控后全部归为 FDR = 1.00）并拦阻混合标志物（TPM4、VCAN、CD14、NCR3）。进一步对 192-ADT CanonicalGate CD14_Mono 进行三重多模态血小板双细胞剔除审计（图 7C 插图；附表 S61）证实：即便在超严格剔除（AB_ITGA2B < 0 & AB_SELP < 0 & PPBP = 0 & PF4 = 0；16,792 个超纯单核细胞，49 名供者）后，TPM4 仍呈强内在单核上调（log2FC = +1.05，p = 5.58×10⁻¹¹，FDR = 3.35×10⁻⁸），明确全组织 TPM4 属“血小板扩增 + 单核细胞真实内在激活”混合信号。在统一 3,000 基因的同口径单线程 CPU 对比（附表 S60；附图 S5B）中，OpenKit 封闭模式在默认 0.0 下同时优于官方 SingleR 0.5.0（36.0%/0.6305）与官方 CellTypist 1.7.1（40.7%/0.6451，209.4 s CPU；OpenKit 封闭 35.7%/0.6255），开放模式亦在两套真值各项指标全面胜过 CellTypist，且在 0.005 下 OpenKit 封闭居 AURC 第一（0.6027）、OpenKit 开放居两套真值 FDR ≤ 0.05 经验 FAR 最低（30.1% CanGate / 36.4% CrossSite）。"
+                "对照 scAdam 3/7、PB 6/7）。尤为关键的是，将全部 E-MTAB-10026 评估严格统一至同一 V24 规范 3,000 基因集合（547 CanonicalGate TP、482 CrossSite TP、全部 7/7 单核 ISG；图 7C；附表 S60–S61）后，OpenKit-Gated Two-Stage edgeR（结合 Liu–Xie Cauchy ACAT [@ACAT2020] 与一阶段守恒门控 R_within ≥ 0.50 & unident_frac ≤ 0.25，全基因集合保守 BH-FDR）100% 召回全部 7/7 单核细胞 ISG（IFI44L、EPSTI1、ISG15、MX1、IFIT3、OAS1、IFI6；门控 FDR 3.13×10⁻⁷ 至 8.60×10⁻⁶；单态 CD14_Mono log2FC +1.18 至 +2.47）及 3/3 经典 S100 警报素（FDR 3.63×10⁻¹⁰ 至 8.19×10⁻⁷），同时 100% 阻断 6/6 纯组成陷阱基因（CD3E、CD3D、IL7R、CD3G、LTB、LYZ；无门控 ACAT 误报其中 4/6，门控后全部归为 FDR = 1.00）并拦阻混合标志物（TPM4、VCAN、CD14、NCR3，同时未建模 MAIT 基因 KLRB1 经由真实的淋巴细胞下调通过一阶段门控 R_within = 0.724 并以 FDR = 1.04×10⁻⁴ 进入二阶段，体现了单纯阈值边界上的合理取舍；补充说明 S5）。进一步对 192-ADT CanonicalGate CD14_Mono 进行三重多模态血小板双细胞剔除审计（图 7C 插图；附表 S61）证实：即便在超严格剔除（AB_ITGA2B < 0 & AB_SELP < 0 & PPBP = 0 & PF4 = 0；16,792 个超纯单核细胞，49 名供者）后，TPM4 仍呈强内在单核上调（log2FC = +1.05，p = 5.58×10⁻¹¹，FDR = 3.35×10⁻⁸），明确全组织 TPM4 属“血小板扩增 + 单核细胞真实内在激活”混合信号。在统一 3,000 基因的同口径单线程 CPU 对比（附表 S60；附图 S5B）中，OpenKit 封闭模式在默认 0.0 下同时优于官方 SingleR 0.5.0（36.0%/0.6305）与官方 CellTypist 1.7.1（40.7%/0.6451，209.4 s CPU；OpenKit 封闭 35.7%/0.6255），OpenKit 开放模式全面胜过 CellTypist（而在此 >92% 高覆盖天然队列且 min_group_prop = 0.0 下，SingleR 0.5.0 在双真值 FAR@10% 与 AURC 上 4/4 优于 OpenKit 开放模式，诚实界定默认开关边界），且在 0.005 下 OpenKit 封闭居 AURC 第一（0.6027）、OpenKit 开放居两套真值 FDR ≤ 0.05 经验 FAR 最低（30.1% CanGate / 36.4% CrossSite）。"
             ),
             (
                 None,
@@ -439,11 +439,11 @@ _RAW_SECTIONS_ZH = [
             *_v25_sinsuff_paragraphs_zh(),
             (
                 "OpenKit-Gated 两阶段计数 DE 根除 NB 陷阱串漏并驱动零删除骨髓瘤自然发现",
-                "为彻底消除基于自身线性后端评估的循环性并修复传统假设独立的 Stouffer 聚合缺陷，我们构建了独立非循环 Gamma–Poisson 负二项（NB）原始计数真值基准（3 重复 × 1,500 基因 × 32 供者，含共享供者随机效应与纯零假设 PureNull，全程采用相关性严格有效的 Liu–Xie Cauchy ACAT 联合检验 [@ACAT2020]；图 7A–B；附表 S59）。完整参考组成偏移下，OpenKit-Gated Two-Stage PyDESeq2 取得全部计数 DE 流程最低 FDP（4.06%；edgeR 5.58%）、0.00% 陷阱假阳性与 91.9% 召回（较线性 OpenKit_3Way 76.3% 跃升 +15.6 pp）。一旦参考缺失 2 谱系（NB_OmittedLineages_2Missing）或出现单臂新发态（NB_SingleArm_Emergent_Sinsuff），即便采用严格 ACAT 聚合的官方 SingleR/CellTypist + PyDESeq2/edgeR/limma 仍崩溃至 45.1%–64.0% 与 53.7%–63.5% FDP（陷阱误报高达 52.2%–100.0%），而仅在细胞层剔除 OOD 的无门控两阶段消融（OpenKit_Ungated_Sshared_edgeR）亦因边界误分串漏残留 31.9% / 25.2% FDP（43.1% / 51.7% 陷阱误报）。施加 OpenKit 一阶段基因级守恒门控（R_within ≥ 0.50 & unident_frac ≤ 0.25，全基因集合保守 BH-FDR）后，所有重复中的陷阱假阳性彻底清零至 0.00%，整体 FDP 压低 5–7 倍至 9.50%/2.52%（PyDESeq2）与 11.40%/10.75%（edgeR），并将缺失情景召回率由 70.3% 跃升至 88.3%/88.2%（+18.0 pp）；在纯零假设下 OpenKit_3Way 保持 0.00 次调用、Gated PyDESeq2/edgeR 保持 0.33/0.67 次/1,500 基因（与官方 SingleR 与无门控基线持平，零选择后膨胀）。"
+                "为彻底消除基于自身线性后端评估的循环性并修复传统假设独立的 Stouffer 聚合缺陷，我们构建了独立非循环 Gamma–Poisson 负二项（NB）原始计数真值基准（3 重复 × 1,500 基因 × 32 供者，共 5 情景，含共享供者随机效应、单谱系限制性差异表达与纯零假设 PureNull，全程采用相关性严格有效的 Liu–Xie Cauchy ACAT 联合检验 [@ACAT2020]；图 7A–B；附表 S59）。完整参考组成偏移下，OpenKit-Gated Two-Stage PyDESeq2 取得全部计数 DE 流程最低 FDP（4.06%；edgeR 5.58%）、0.00% 陷阱假阳性与 91.9% 召回（较线性 OpenKit_3Way 76.3% 跃升 +15.6 pp）。一旦参考缺失 2 谱系（NB_OmittedLineages_2Missing）或出现单臂新发态（NB_SingleArm_Emergent_Sinsuff），即便采用严格 ACAT 聚合的官方 SingleR/CellTypist + PyDESeq2/edgeR/limma 仍崩溃至 45.1%–64.0% 与 53.7%–63.5% FDP（陷阱误报高达 52.2%–100.0%），而仅在细胞层剔除 OOD 的无门控两阶段消融（OpenKit_Ungated_Sshared_edgeR）亦因边界误分串漏残留 31.9% / 25.2% FDP（43.1% / 51.7% 陷阱误报）。施加 OpenKit 一阶段基因级守恒门控（R_within ≥ 0.50 & unident_frac ≤ 0.25，全基因集合保守 BH-FDR）后，泛谱系情景全部重复中的陷阱假阳性彻底清零至 0.00%，整体 FDP 压低 5–7 倍至 9.50%/2.52%（PyDESeq2）与 11.40%/10.75%（edgeR），并将缺失情景召回率由 70.3% 跃升至 88.3%/88.2%（+18.0 pp）。第 5 情景非循环单谱系差异表达（NB_SingleLineageDE_Omitted2，仅 CD4_T 与 B_Cell 发生 2.0×/0.5× 差异表达而 pan-DE = 0）进一步暴露线性与计数流程边界：线性加减 OpenKit_3Way 因小比例谱系稀释全组织均值而掉至 0.0% 召回，官方 SingleR/CellTypist 联合 ACAT 在高召回（96.0%–99.3%）下爆发 37.3%–61.6% FDP 与 42.7%–81.8% 陷阱误报（无门控 S_shared edgeR 亦达 33.4% FDP / 47.1% 陷阱误报），而 OpenKit-Gated 两阶段将灵敏度从 0.0% 救回至 41.8%–42.0%（PyDESeq2 FDP 17.57%，edgeR 17.90%），同时将陷阱误报压降 180–400 倍至 0.24%。纯零假设下 OpenKit_3Way 保持 0.00 次调用、Gated PyDESeq2/edgeR 保持 0.33/0.67 次/1,500 基因（与官方 SingleR 及无门控基线持平，零选择后膨胀）。"
             ),
             (
                 None,
-                "进一步在零人工细胞删减的 66 供者人类多发性骨髓瘤（GSE117156，54,753 细胞，55 例骨髓瘤对 11 例对照；天然包含单臂 Stroma 329 vs 0、Platelets 26 vs 0、稀疏 T 细胞 589 vs 8、cDC1 290 vs 15 与 RBC 242 vs 15；图 7D；附表 S62）[@Ledergor2018] 中，直接迁移健康 Hao 8 态参考并在 min_group_prop = 0.005 下自然触发 2 个 S_insuff 区室（DC_pDC 捕获 62.3% cDC1，OOD_4 捕获 19.5% RBC 与 9.9% 恶性浆细胞）。对照作者纯浆细胞独立 edgeR 真值（975 个强状态内驱动基因，22 个非浆细胞单臂陷阱标志），OpenKit_3Way 成为全部 6 种流程中唯一实现 0/22（0.0%）自然陷阱零误报的方法（593 调用，52.9% 召回），而 OpenKit-Gated Two-Stage edgeR 将真实浆细胞内驱动发现召回率进一步提升 +16.8 pp 至 69.7%（1,102 次 FDR ≤ 0.05 调用），发掘蛋白稳态、蛋白酶体、分子伴侣、翻译与氧化磷酸化核心驱动基因（PPIA +2.81、NDUFS2 +2.03、ATP5MF +1.95、UBA52 +1.90、RPL32 +1.85、RPS19 +1.77 [由一阶段 FDR 0.208 救回至 6.92×10⁻⁷]、PSMB4 +1.76、MYL12A +1.72、CCT4 +1.66、DNAJA1 +1.56），同时阻断红系（HBB）、髓系（TYROBP）与 T 细胞（FYB1、SYNE2）陷阱（在 94.8% 浆细胞主导骨髓中坦诚报告 Gated 残留 4/22 陷阱，低于 SingleR 与无门控的 5/22）。"
+                "进一步在零人工细胞删减的 66 供者人类多发性骨髓瘤（GSE117156，54,753 细胞，55 例骨髓瘤对 11 例对照；天然包含单臂 Stroma 329 vs 0、Platelets 26 vs 0、稀疏 T 细胞 589 vs 8、cDC1 290 vs 15 与 RBC 242 vs 15；图 7D；附表 S62）[@Ledergor2018] 中，直接迁移健康 Hao 8 态参考并在 min_group_prop = 0.005 下自然触发 2 个 S_insuff 区室（DC_pDC 捕获 62.3% cDC1，OOD_4 捕获 19.5% RBC 与 9.9% 恶性浆细胞）。对照作者纯浆细胞独立 edgeR 真值（975 个强状态内驱动基因，22 个非浆细胞单臂陷阱标志），6 种流程（附表 S62）完整对比显示：OpenKit_3Way 成为唯一实现 0/22（0.0%）自然陷阱零误报的方法（593 调用，52.9% 召回）；在 94.8% 浆细胞主导样本上，官方 CellTypist + edgeR ACAT 取得 99.8% 召回与仅 1/22（4.55%）陷阱，WholeCohort edgeR QL 为 99.5% 与 3/22（13.64%），SingleR + edgeR 与无门控 S_shared 均为 5/22（22.73%）；OpenKit-Gated Two-Stage edgeR 将真实浆细胞内驱动发现召回率由 52.9% 提升至 69.7%（1,102 次 FDR ≤ 0.05 调用），发掘蛋白稳态、蛋白酶体、分子伴侣、翻译与氧化磷酸化核心驱动基因（PPIA +2.81、NDUFS2 +2.03、ATP5MF +1.95、UBA52 +1.90、RPL32 +1.85、RPS19 +1.77 [由一阶段 FDR 0.208 救回至 6.92×10⁻⁷]、PSMB4 +1.76、MYL12A +1.72、CCT4 +1.66、DNAJA1 +1.56）。逐基因审计 22 个天然陷阱证实：10/22 未通过一阶段守恒门控（含 5 个无门控假阳性中唯一被门控拦截的 VCAM1，R_within = 0.428、FDR 由 0.01424 阻断至 1.000，以及 HCST/MARCKS/ITGB2/DEK/GLUL/FCMR/RGS10/EPB41/ITGB1），而 HBB、TYROBP、SYNE2 与 FYB1 实际通过了一阶段门控（R_within = 0.501–0.685）并主要因二阶段 S_shared 检验本身不显著（FDR = 0.246–0.898）而未入榜；门控流程最终在极度单型浆细胞骨髓中仍残留 4/22 陷阱（VCAN、APOE、CA1、SLC40A1；18.18%），明确 OpenKit-Gated 在此类极端高同质性临床队列中应与 OpenKit_3Way（0/22 陷阱）联合判读。"
             ),
             (
                 None,
@@ -510,9 +510,9 @@ _RAW_SECTIONS_ZH = [
                 "在 2023–2026 单细胞推断与开放集方法版图中的定位",
                 "十套队列评测界定了清晰的互补生态位而非泛化通吃。近期共识与开放集注释器（PopV [@PopV2024]、CellHint [@CellHint2023]、scTab [@scTab2024]、CellMemory [@CellMemory2025]、scAdam [@scAdam2026]）"
                 "及单细胞基础模型（Geneformer、scGPT、SCimilarity [@Geneformer2023, scGPT2024, SCimilarity2025]）聚焦细胞级表征或未知态识别，未将 OOD 亚簇与供者级协变量三分解守恒相耦合；与零样本独立基准证明轻量线性模型"
-                "可匹敌基础模型 [@Boiarsky2024, Kedzierska2025] 一致，OpenKit 五头纯 CPU 集成仅需 32.6 s（封闭模式 22.5 s）处理 21.4 万细胞（较官方 CellTypist 快 8.5 倍），并在非循环 NB 基准（0.00%–0.13% vs 34.8%–64.5% FDP；"
+                "可匹敌基础模型 [@Boiarsky2024, Kedzierska2025] 一致，OpenKit 五头纯 CPU 集成仅需 32.6 s（封闭模式 22.5 s）处理 21.4 万细胞（较官方 CellTypist 快 8.5 倍），并在非循环 NB 基准（泛谱系 2.5%–11.4% FDP 与 0.00% 陷阱误报、单谱系差异表达 17.6%–17.9% FDP 与 0.24% 陷阱误报，对比官方 ACAT 37.3%–64.0% FDP；"
                 "附表 S59）与表 3 九情景总榜上确立防御优势（同时在 BMMC 缺失与匹配参考以及 Wilk Fine20 均居第一）。相反，在 >92% 高覆盖天然队列且 min_group_prop = 0.0 下，封闭或单箱模型可持平或优于多簇开放集（盲态 E-MTAB 下 "
-                "scAdam 1-Bin 32.7%、内置封闭/单箱模式 35.0%/34.3% 优于多簇 40.0%，且封闭模式同口径胜过官方 SingleR/CellTypist，附表 S60；两阶段 S_shared CD14_Mono→edgeR 恢复全部 6/6 表达 ISG 与 3/3 S100，附表 S61）。附表 S58 的从头 Harmony + Leiden StratLog2EB 对比清晰阐明了与现代逐态 DE 工具（muscat、dreamlet、Memento [@muscat2020, dreamlet2026, Memento2024]）、"
+                "scAdam 1-Bin 32.7%、内置封闭/单箱模式 35.0%/34.3% 优于多簇 40.0%，且封闭模式同口径胜过官方 SingleR/CellTypist 而 SingleR 0.5.0 在 4/4 指标优于开放模式，附表 S60；两阶段 S_shared CD14_Mono→edgeR 恢复全部 7/7 单核 ISG 与 3/3 S100 并经超纯血小板剔除验证内在 TPM4 上调，附表 S61）；同时在极端 94.8% 浆细胞主导天然骨髓瘤中，官方 CellTypist + edgeR ACAT 在浆细胞与单臂陷阱上优于门控模型（99.8% 召回 / 1/22 陷阱对 69.7% / 4/22），凸显仅 OpenKit_3Way（0/22）具唯一完全陷阱免疫性与两阶段互补价值（附表 S62）。附表 S58 的从头 Harmony + Leiden StratLog2EB 对比清晰阐明了与现代逐态 DE 工具（muscat、dreamlet、Memento [@muscat2020, dreamlet2026, Memento2024]）、"
                 "误分校正差异丰度模型（DCATS [@DCATS2023]）及无聚类潜空间 DE（miloDE、LEMUR、MrVI [@miloDE2024, LEMUR2025, MrVI2025]）的估计量互补性：逐态模型回答“基因 g 在哪些共享细胞类型中变化”"
                 "（并在主要单臂状态迫使全组织归因弃权时保留 S_shared 谱系特异检出力），而 OpenKit 回答“全组织变化主要由状态内调控、组成偏移还是单臂不可辨识贡献驱动”，可无缝运行于 dreamlet/muscat 上游或无参考 Leiden 聚类之上。"
             ),
@@ -572,7 +572,7 @@ _RAW_SECTIONS_ZH = [
             ),
             (
                 "非循环 NB 基准、已知注入压力测试、从头 Leiden + WLS 审计与可复现归档",
-                "非循环 Gamma–Poisson 负二项计数基准（3 重复 × 1,500 基因 × 32 供者，4 情景含 PureNull；附表 S59）与官方 PyDESeq2 0.7.0、edgeR QL（inmoose 0.9.1）、limma、BiocPy singler 0.5.0 与 celltypist 1.7.1 对比，全程使用相关性有效的 Liu–Xie Cauchy ACAT 聚合（combine_acat_omnibus）并结合一阶段守恒门控（apply_openkit_conservation_gate，全基因集合保守 BH-FDR）；E-MTAB 统一规范 3,000 基因面板审计及多模态血小板剔除 TPM4 验证见附表 S60–S61，零删除 66 供者自然骨髓瘤验证见附表 S62。"
+                "非循环 Gamma–Poisson 负二项计数基准（3 重复 × 1,500 基因 × 32 供者，5 情景含单谱系限制性差异表达与 PureNull；附表 S59）与官方 PyDESeq2 0.7.0、edgeR QL（inmoose 0.9.1）、limma、BiocPy singler 0.5.0 与 celltypist 1.7.1 对比，全程使用相关性有效的 Liu–Xie Cauchy ACAT 聚合（combine_acat_omnibus）并结合一阶段守恒门控（apply_openkit_conservation_gate，全基因集合保守 BH-FDR）；E-MTAB 统一规范 3,000 基因面板审计及多模态血小板剔除 TPM4 验证见附表 S60–S61，零删除 66 供者自然骨髓瘤 6 方法及 22 陷阱基因逐一审计见附表 S62。"
                 "20 重复已知注入测试（附表 S56）在真实 E-MTAB-10026 协变量与比例下保留 80% 未注入基因并注入 20% 1.45× 状态内变化。附表 S57 扫描 6 种 RNA 架构跨 min_group_prop ∈ "
                 "{0.0, 0.002, 0.005, 0.01, 0.02} 的表现。附表 S58 对比供者 WLS 及组盲从头 PCA + Harmony + Leiden 配合 StratLog2EB 与 OpenKit 命题 2 引擎。全部 CPU 方法在统一单线程 BLAS 1/1/1/1 下运行官方包，"
                 "配合 RTX 5090 GPU scPoli/scANVI/scAdam [@scArches2022, scPoli2023, scANVI2021, scviTools2022, scAdam2026, SciPy2020]、刀切法 [@EfronStein1981] 及精确双侧配对 Wilcoxon 检验（scipy.stats.wilcoxon, zero_method='wilcox'）评估；统一 openkit-sc v2.3.0 代码包与全部 62 张附表"
@@ -661,10 +661,10 @@ _RAW_FIGURE_LEGENDS_ZH = [
     ),
     (
         "图 7. OpenKit-Gated 两阶段计数 DE 根除负二项陷阱串漏并驱动零删除骨髓瘤自然发现。",
-        "（A）非循环 Gamma–Poisson 负二项计数基准（3 重复 × 1,500 基因 × 32 供者，严格 Liu–Xie Cauchy ACAT 联合；附表 S59）：缺失 2 谱系与单臂新发 S_insuff 下的经验 FDP 与陷阱标志 FPR（官方流程 45%–64% FDP、52%–100% 陷阱误报；无门控消融 25%–32% FDP；OpenKit 3-Way 与 OpenKit-Gated 两阶段保持 0.00% 陷阱误报）。"
-        "（B）缺失与单臂场景召回率–FDP 帕累托前沿（插图示完整参考 Gated PyDESeq2 4.06% FDP / 91.9% 召回 / 0% 陷阱，以及纯零假设 0.00 / 0.33 次调用）。"
-        "（C）统一 3,000 基因 E-MTAB-10026 哨兵审计（附表 S61）：OpenKit-Gated 7/7 召回单核 ISG、3/3 召回 S100 并 100% 阻断 6/6 纯组成陷阱（无门控 ACAT 误报 4/6）与混合标志物；黄色插图示超纯血小板剔除单核细胞（16,792 细胞）中 TPM4 仍显著内在激活（log2FC = +1.05，FDR = 3.35×10⁻⁸）。"
-        "（D）零删除 66 供者多发性骨髓瘤自然发现（附表 S62）：上，纯浆细胞 DE 召回与自然陷阱数（OpenKit 3-Way 唯一 0/22，OpenKit-Gated 召回跃升至 69.7%）；下，发现的核心蛋白稳态/氧化磷酸化驱动基因（含一阶段漏检被救回的 RPS19）。"
+        "（A）非循环 Gamma–Poisson 负二项计数基准（3 重复 × 1,500 基因 × 32 供者，严格 Liu–Xie Cauchy ACAT 联合；附表 S59）：缺失 2 谱系、单臂新发 S_insuff 及第 5 情景单谱系限制性差异表达（Single-Lin DE）下的经验 FDP 与陷阱标志 FPR（官方流程泛谱系 45%–64% FDP、52%–100% 陷阱误报，单谱系 37%–62% FDP；OpenKit-Gated 在泛谱系保持 0.00% 陷阱误报、在单谱系以 0.24% 陷阱误报救回 42% 召回）。"
+        "（B）三类压力情景召回率–FDP 帕累托前沿（插图示完整参考 Gated PyDESeq2 4.06% FDP / 91.9% 召回、单谱系 DE 中 Gated 从 0% 救回至 41.8%–42.0% 及纯零假设 0.00 / 0.33 次调用）。"
+        "（C）统一 3,000 基因 E-MTAB-10026 全 21 哨兵基因审计（附表 S61）：OpenKit-Gated 7/7 召回单核 ISG、3/3 召回 S100 并 100% 阻断 6/6 纯组成陷阱与 4/5 混合基因（含 NCR3，R_within = 0.345），同时透明展示通过门控的 MAIT 基因 KLRB1（R_within = 0.724，FDR = 1.04×10⁻⁴）；黄色插图示超纯血小板剔除单核细胞（16,792 细胞）中 TPM4 仍显著内在激活（log2FC = +1.05，FDR = 3.35×10⁻⁸）。"
+        "（D）零删除 66 供者多发性骨髓瘤自然发现（附表 S62）：上，全部 6 种流程同台对比纯浆细胞 DE 召回与自然陷阱数（含完整标注的 CellTypist+edgeR 99.8% 召回 / 1/22 陷阱、WholeCohort 99.5% / 3/22、SingleR 与无门控 5/22、OpenKit 3-Way 唯一 0/22 与 OpenKit-Gated 69.7% / 4/22）；下，发现的核心蛋白稳态/氧化磷酸化驱动基因（含一阶段漏检被救回的 RPS19）。"
     ),
 ]
 

@@ -1,5 +1,0 @@
-Cohort	Platform_Shift	v1_DistOOD_Pct	v2_DistOOD_Pct	v1_UnionOOD_Pct	v2_UnionOOD_Pct	v1_AURC	v2_AURC	v1_FAR10_Pct	v2_FAR10_Pct
-Wilk 44,721 (Seq-Well, 13d) [Dev]	10x 3' -> Seq-Well	73.5	1.65	76.1	12.09	0.441	0.3745	10.33	2.33
-MARS-seq Myeloma (66d) [Prospective]	10x 3' BMMC -> MARS-seq	20.46	0.0	54.95	71.61	0.0581	0.0395	0.0	0.0
-Liu COVID-19 (46d) [Prospective]	10x 3' -> 10x 5' v1	39.31	0.21	44.8	19.96	0.3041	0.2788	1.67	1.67
-RA Autoimmune Blood (36d) [Prospective]	10x 3' Ref -> Multi-batch RA	52.0	1.49	64.59	27.52	0.6317	0.5639	45.67	19.0

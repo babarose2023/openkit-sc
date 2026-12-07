@@ -345,8 +345,10 @@ def run_part1_fixed_nb_gated_benchmark():
     p_sum = OUT / "V31_TableS59_NonCircular_NB_GatedTwoStage_Summary.tsv"
     p_rep = OUT / "V31_TableS59_NonCircular_NB_GatedTwoStage_PerRep.tsv"
     if p_sum.exists():
-        print(f"  [SKIP cached {p_sum.name}]", flush=True)
-        return
+        _chk_s = pd.read_csv(p_sum, sep="\t")
+        if "NB_SingleLineageDE_Omitted2" in set(_chk_s["Regime"].astype(str)):
+            print(f"  [SKIP cached {p_sum.name} (all 5 regimes present)]", flush=True)
+            return
 
     t0 = time.time()
     Xr3_raw, g3, m3 = load_hao_10x3p_healthy_reference(BENCH)
@@ -402,6 +404,10 @@ def run_part1_fixed_nb_gated_benchmark():
          np.array([0.10, 0.14, 0.06, 0.34, 0.18, 0.04, 0.12, 0.02, 0.00, 0.00]),
          np.array([0.10, 0.14, 0.06, 0.34, 0.18, 0.04, 0.12, 0.02, 0.00, 0.00]),
          "PureNull", False),
+        ("NB_SingleLineageDE_Omitted2", ["B_Cell", "CD16_Mono", "CD4_T", "CD8_T", "DC_pDC", "NK", "Plasmablast"],
+         np.array([0.11, 0.10, 0.06, 0.35, 0.18, 0.04, 0.11, 0.02, 0.03, 0.00]),
+         np.array([0.06, 0.28, 0.04, 0.17, 0.12, 0.03, 0.09, 0.06, 0.15, 0.00]),
+         "Omit_CD14_Platelet", "single_lineage"),
     ]
 
     if p_rep.exists():
@@ -449,7 +455,21 @@ def run_part1_fixed_nb_gated_benchmark():
 
             true_de = np.zeros(G, dtype=bool)
             fc_vec = np.ones(G, dtype=np.float64)
-            if inject_de:
+            fc_mat_state = np.ones((K10, G), dtype=np.float64)
+            if inject_de == "single_lineage":
+                k_cd4 = all_states.index("CD4_T")
+                k_b = all_states.index("B_Cell")
+                expr_ok = (mu_cp10k[k_cd4] > 0.25) & (mu_cp10k[k_b] > 0.25)
+                cand = np.where(expr_ok)[0]
+                inj = rng.choice(cand, size=min(300, len(cand)), replace=False)
+                true_de[inj] = True
+                n_half = len(inj) // 2
+                inj_cd4, inj_b = inj[:n_half], inj[n_half:]
+                s_cd4 = rng.choice([-1.0, 1.0], size=len(inj_cd4))
+                s_b = rng.choice([-1.0, 1.0], size=len(inj_b))
+                fc_mat_state[k_cd4, inj_cd4] = np.where(s_cd4 > 0, 2.0, 0.5)
+                fc_mat_state[k_b, inj_b] = np.where(s_b > 0, 2.0, 0.5)
+            elif inject_de:
                 expr_ok = mu_cp10k[:8].mean(axis=0) > 0.25
                 cand = np.where(expr_ok)[0]
                 inj = rng.choice(cand, size=min(300, len(cand) // 3), replace=False)
@@ -485,10 +505,14 @@ def run_part1_fixed_nb_gated_benchmark():
                 p_d[nz_p] = rng.dirichlet(alpha[nz_p])
                 y_cell = rng.choice(K10, size=n_cells_d, p=p_d)
                 d_eff = rng.lognormal(0.0, 0.15, size=(1, G)) * np.exp(age_beta[None, :] * float(cov_df.iloc[di]["age"]))
-                if is_c:
-                    d_eff = d_eff * fc_vec[None, :]
                 libs = rng.lognormal(np.log(3500.0), 0.35, size=(n_cells_d, 1))
-                lam = (libs / 1e4) * mu_cp10k[y_cell] * d_eff
+                if is_c:
+                    if inject_de == "single_lineage":
+                        lam = (libs / 1e4) * (mu_cp10k[y_cell] * fc_mat_state[y_cell]) * d_eff
+                    else:
+                        lam = (libs / 1e4) * mu_cp10k[y_cell] * (d_eff * fc_vec[None, :])
+                else:
+                    lam = (libs / 1e4) * mu_cp10k[y_cell] * d_eff
                 rate_g = rng.gamma(shape=1.0 / nb_disp, scale=lam * nb_disp)
                 cnt = rng.poisson(np.minimum(rate_g, 1e6)).astype(np.float32)
                 Xq_list.append(cnt)
