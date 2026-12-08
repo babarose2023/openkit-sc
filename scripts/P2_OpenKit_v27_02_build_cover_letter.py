@@ -120,7 +120,7 @@ COVER_LETTER_PARAS = [
         "[36.0% / 0.6305] and official CellTypist 1.7.1 [40.7% / 0.6451, 209.4 s CPU], Table S60) and exploratory "
         "post-hoc min_group_prop = 0.005 lowers OpenKit open to 26.0% (closed 24.7%); in 94.8%-plasma multiple myeloma, "
         "CellTypist + edgeR achieves higher recall and fewer traps than Gated Two-Stage (99.8%, 1/22 vs 69.7%, 4/22), "
-        "making joint interpretation with OpenKit_3Way (0/22 traps) essential; and in cadaveric spine disc tissue "
+        "making joint interpretation with OpenKit_3Way (0/22 traps) essential; and in cadaveric "
         "spine disc tissue (GSE230809), pre-locked replication fails alongside a 10-year zero-overlap age positivity "
         "violation while endothelial-specific marker audits (CDH5/VWF/CLDN5 and PTPRC/CD68 leukocyte co-expression) "
         "resolve apparent PECAM1 discrepancies."

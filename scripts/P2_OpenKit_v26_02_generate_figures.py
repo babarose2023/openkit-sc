@@ -1762,7 +1762,7 @@ def build_figure_7():
     axA.set_xticks([0, 25, 50, 75, 100])
     axA.set_xlabel("Empirical FDP (%) & Trap FPR (markers; %, 3 regimes)", fontsize=6.3)
     axA.set_title("Non-Circular NB Benchmark (ACAT Omnibus)", fontsize=7.2, pad=36)
-    axA.legend(loc="lower center", bbox_to_anchor=(0.48, 1.015), ncol=2, frameon=False, fontsize=5.45, handletextpad=0.18, columnspacing=0.35)
+    axA.legend(loc="lower center", bbox_to_anchor=(0.48, 1.015), ncol=2, frameon=False, fontsize=5.55, handletextpad=0.18, columnspacing=0.35)
 
     # ---- PANEL B: Sensitivity vs FDP Pareto (Mean Omitted + Single-Arm, plus SingleLineage, CompleteRef & PureNull) ----
     frame_panel(axB); soft_grid(axB, "both")
