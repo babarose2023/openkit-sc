@@ -165,12 +165,12 @@ META_ZH = {
 }
 
 ABSTRACT_ZH = (
-    "在多供者单细胞 RNA 测序中，面对未建模谱系、跨平台偏移或单臂细胞状态，准确分离细胞组成变化与固有转录调控往往告败。我们提出开放集三分解核算框架 OpenKit，整合球面分布外多簇细分、比例自适应单臂隔离、协变量精确守恒以及面向分层计数差异表达的一阶段守恒门控（OpenKit-Gated Two-Stage）。在非循环负二项计数基准中，门控 OpenKit 在泛谱系缺失中将陷阱假阳性压至 0.00%（FDP 2.5%–11.4%，召回 81%–92%；官方计数流程 FDP 达 45%–64%），并在单谱系差异表达情景以 0.24% 陷阱误报救回灵敏度（42% 对 0%）。跨 1,279,832 个细胞（340 名供者），OpenKit 在六大独立队列等权榜位居第一（0.3474 AURC），在 E-MTAB-10026 上 7/7 召回单核 ISG，并在零删除骨髓瘤队列中自然隔离单臂区室。"
+    "在多供者单细胞 RNA 测序中，面对未建模谱系、跨平台偏移或单臂细胞状态，准确分离细胞组成变化与固有转录调控往往告败。我们提出开放集三分解核算框架 OpenKit，整合球面分布外多簇细分、比例自适应单臂隔离、协变量精确守恒以及面向分层计数差异表达的一阶段守恒门控（OpenKit-Gated Two-Stage）。在非循环负二项计数基准中，门控 OpenKit 在泛谱系缺失或单臂情景中将陷阱假阳性压至 0.00%（FDP 2.5%–11.4%，召回 81%–88%；对比流程 FDP 达 45%–64%），并在单谱系差异表达情景以 0.24% 陷阱误报救回灵敏度（42% 对 0%）。跨 1,279,832 个细胞（340 名供者），OpenKit 在六大独立队列等权榜位居第一（0.3474 AURC），在 E-MTAB-10026 上 7/7 召回单核 ISG，并在零删除骨髓瘤队列中自然隔离单臂区室。"
 )
 
 _RAW_TABLES_ZH = {
     "Table_1": {
-        "title": "表 1. 经过完整审计的人类单细胞基准与临床验证队列清单（17 个公开数据集构成的 9 套人类基准体系 / 10 套测序队列，1,279,832 个质控细胞，340 名去重供者）。",
+        "title": "表 1. 经过完整审计的人类单细胞基准与临床验证队列清单。",
         "headers": ["人类单细胞系统 / 队列", "研究角色", "测序平台 / 模态", "质控细胞数", "供者数", "真值基准 / 临床审计目标", "协变量设计矩阵"],
         "rows": [
             ["PBMC 3' 参考图谱（Hao 等，GSE164378）§", "健康参考图谱", "10x 3' CITE-seq", "161,764", "8§", "8 个主要白细胞谱系", "组盲参考构建"],
@@ -188,7 +188,7 @@ _RAW_TABLES_ZH = {
         "footnote": "§供者去重说明：第 1 行与第 8 行均源自 Hao 等 GSE164378 [@Hao2021] 的同一批 8 名志愿者（P1–P8，第 8 行为 2 时点配对采样），扣除重叠后精确为 340 名去重供者（跨越 17 个公开数据集构成的 9 套人类基准体系 / 10 套测序队列）。*标记为预锁定回顾性外部验证队列（第 7 行：Binvignat 等，CZ CELLxGENE Collection e1a9ca56-f2ee-435d-980a-4f49ab7a952b；Age 为 CELLxGENE development_stage 供者年龄）。†标记为建模前时间戳锁定的盲态外部验证队列（盲态协议 SHA256 = ffca4b46...，实际执行的四方法 S_insuff 验证协议 SHA256 = cda42293...；GSE228597 因 100% 病例–批次共线性已于建模前排除）；并列报告 CrossSite 与 CanonicalGate 两套零 RNA 蛋白真值（细胞一致率 68.55%，补充说明 S5）。‖脊柱 IVDD 包含 7 队列多解剖区室人类椎间盘发现图谱（253,686 细胞，27 供者：183,344 NP、33,366 AF、36,976 CEP，整合手术 NP 与尸体/器官供者 NP/AF/CEP 及 Modic CEP：GSE165722、GSE251686、GSE199866、GSE205535、GSE255768、GSE160756、GSE244889）、外部手术 NP（GSE153066）及外部尸体 NP（GSE230809）。全部输入 SHA256 清单见附表 S45。"
     },
     "Table_2": {
-        "title": "表 2. 预设 10% 与 20% 覆盖率下配对供者 / 删组刀切法 95% 置信区间对比（负值表示 OpenKit 更优；除固定上游预测行§外均为每块对称重跑）。",
+        "title": "表 2. 10% 与 20% 覆盖率下配对供者与删组刀切法对比。",
         "headers": ["验证队列 / 情景（重抽样设计）", "对比基线方法", "ΔFAR@10%（95% CI，pp）", "ΔFAR@20%（95% CI，pp）", "ΔAURC（95% CI）", "胜出子集（AURC）"],
         "rows": [
             ["Wilk Seq-Well 13d（留一供者）", "Harmony 3-Way", "−6.00 [−35.67, +23.67]", "−8.00 [−59.50, +43.50]", "−0.0464 [−0.3060, +0.2132]", "12/13"],
@@ -226,7 +226,7 @@ _RAW_TABLES_ZH = {
         "footnote": "报告统一单线程（1/1/1/1）下未截断正态近似刀切法 95% 置信区间（对应附表 S10、S13、S27、S37–S39、S47）。*三项预锁定回顾性外部队列；†OpenKit、Harmony 与官方 CellTypist 1.7.1（majority_voting=True）在每个块内从零重跑。‡盲态 E-MTAB-10026 在默认 min_group_prop = 0.0 下报告（探索性事后 0.005 敏感性见附表 S57），“OpenKit（单箱模式）”指同一 openkit-sc 包内置的 n_ood_clusters = 1 消融模式。§单细胞独立映射器（官方 BiocPy SingleR 0.5.0、Scanpy）与 GPU 基线（scANVI/scPoli/scAdam）切分全队列上游预测后逐块重算命题 2。"
     },
     "Table_3": {
-        "title": "表 3. 16 种统一单线程官方口径方法在九大高信号基准情景上的零缺失总榜（含官方 BiocPy SingleR 0.5.0 与 CellTypist 1.7.1；按九情景平均 FAR@10% 升序排列）。",
+        "title": "表 3. 16 种统一单线程方法九大高信号基准情景总榜。",
         "headers": ["方法名称", "架构类型", "均 FAR@10%", "均 FAR@20%", "均 AURC", "BMMC 缺失16", "BMMC 匹配10", "Wilk 微孔", "GSE155673", "Liu 46d AURC", "RA 自然 AURC"],
         "rows": [
             ["OpenKit", "开放三分解 CPU", "12.48%", "21.16%", "0.3934", "0.31%", "5.07%", "3.33%", "14.00%", "0.2836", "0.5644"],
@@ -249,7 +249,7 @@ _RAW_TABLES_ZH = {
         "footnote": "加粗数值仅标示各数值列中的最优（最低）得分。全部 10 种 CPU 方法在统一锁定的单线程 BLAS 环境（1/1/1/1）下采用官方 BiocPy singler 0.5.0（SingleR 3-Way）与官方 celltypist 1.7.1 majority_voting=True（CellTypist 3-Way）；Soft-kMeans-Nbhd 为 24 簇无参考软 k 均值邻域基线（非 miloDE）。均值覆盖跨 6 个独立队列（480,051 细胞）的 9 项高信号情景（完整 16×10 矩阵见附表 S32–S34 与附图 S1A、S2）；稀疏信号 GSE164378 单独报告于图 6A 与附表 S24。"
     },
     "Table_4": {
-        "title": "表 4. 纯 CPU 运行耗时拆分（一次性参考拟合 vs 拟合后查询扩展）、命题 2 守恒误差与工程部署指南。",
+        "title": "表 4. 纯 CPU 运行耗时拆分、精确守恒与工程部署指南。",
         "headers": ["基准环节 / 运行阶段", "规模与设计矩阵", "耗时 / 守恒误差", "部署建议与适用边界"],
         "rows": [
             ["一次性参考模型拟合", "10,000 Liu / 15,916 Hao PBMC", "9.36 s / 14.95 s（每参考一次）", "跨任意多套查询队列无限复用（附表 S42）"],
@@ -572,7 +572,7 @@ _RAW_SECTIONS_ZH = [
             ),
             (
                 "非循环 NB 基准、已知注入压力测试、从头 Leiden + WLS 审计与可复现归档",
-                "非循环 Gamma–Poisson 负二项计数基准（3 重复 × 1,500 基因 × 32 供者，5 情景含单谱系限制性差异表达与 PureNull；附表 S59）与官方 PyDESeq2 0.7.0、edgeR QL（inmoose 0.9.1）、limma、BiocPy singler 0.5.0 与 celltypist 1.7.1 对比，全程使用相关性有效的 Liu–Xie Cauchy ACAT 聚合（combine_acat_omnibus）并结合一阶段守恒门控（apply_openkit_conservation_gate，全基因集合保守 BH-FDR）；E-MTAB 统一规范 3,000 基因面板审计及多模态血小板剔除 TPM4 验证见附表 S60–S61，零删除 66 供者自然骨髓瘤 6 方法及 22 陷阱基因逐一审计见附表 S62。"
+                "非循环 Gamma–Poisson 负二项计数基准（3 重复 × 1,500 基因 × 32 供者，5 情景含单谱系限制性差异表达与 PureNull；附表 S59）与官方 PyDESeq2 0.7.0、inmoose 0.9.1 Python 移植版 edgeR QL/limma、官方 BiocPy singler 0.5.0 与 celltypist 1.7.1 对比，全程使用相关性有效的 Liu–Xie Cauchy ACAT 聚合（combine_acat_omnibus）并结合一阶段守恒门控（apply_openkit_conservation_gate，全基因集合保守 BH-FDR）；E-MTAB 统一规范 3,000 基因面板审计及多模态血小板剔除 TPM4 验证见附表 S60–S61，零删除 66 供者自然骨髓瘤 6 方法及 22 陷阱基因逐一审计见附表 S62。"
                 "20 重复已知注入测试（附表 S56）在真实 E-MTAB-10026 协变量与比例下保留 80% 未注入基因并注入 20% 1.45× 状态内变化。附表 S57 扫描 6 种 RNA 架构跨 min_group_prop ∈ "
                 "{0.0, 0.002, 0.005, 0.01, 0.02} 的表现。附表 S58 对比供者 WLS 及组盲从头 PCA + Harmony + Leiden 配合 StratLog2EB 与 OpenKit 命题 2 引擎。全部 CPU 方法在统一单线程 BLAS 1/1/1/1 下运行官方包，"
                 "配合 RTX 5090 GPU scPoli/scANVI/scAdam [@scArches2022, scPoli2023, scANVI2021, scviTools2022, scAdam2026, SciPy2020]、刀切法 [@EfronStein1981] 及精确双侧配对 Wilcoxon 检验（scipy.stats.wilcoxon, zero_method='wilcox'）评估；统一 openkit-sc v2.3.0 代码包与全部 62 张附表"
@@ -661,7 +661,7 @@ _RAW_FIGURE_LEGENDS_ZH = [
     ),
     (
         "图 7. OpenKit-Gated 两阶段计数 DE 根除负二项陷阱串漏并驱动零删除骨髓瘤自然发现。",
-        "（A）非循环 Gamma–Poisson 负二项计数基准（3 重复 × 1,500 基因 × 32 供者，严格 Liu–Xie Cauchy ACAT 联合；附表 S59）：缺失 2 谱系、单臂新发 S_insuff 及第 5 情景单谱系限制性差异表达（Single-Lin DE）下的经验 FDP 与陷阱标志 FPR（官方流程泛谱系 45%–64% FDP、52%–100% 陷阱误报，单谱系 37%–62% FDP；OpenKit-Gated 在泛谱系保持 0.00% 陷阱误报、在单谱系以 0.24% 陷阱误报救回 42% 召回）。"
+        "（A）非循环 Gamma–Poisson 负二项计数基准（3 重复 × 1,500 基因 × 32 供者，严格 Liu–Xie Cauchy ACAT 联合；附表 S59）：缺失 2 谱系、单臂新发 S_insuff 及第 5 情景单谱系限制性差异表达（Single-Lin DE）下的经验 FDP 与陷阱标志 FPR（PyDESeq2 及 inmoose edgeR/limma 移植版联合 SingleR/CellTypist 在泛谱系 45%–64% FDP、52%–100% 陷阱误报，单谱系 37%–62% FDP；OpenKit 3-Way 全情景保持 0.00% 陷阱误报 [单谱系 0 调用]，OpenKit-Gated 在泛谱系保持 0.00% 陷阱误报、在单谱系以 0.24% 陷阱误报救回 42% 召回）。"
         "（B）三类压力情景召回率–FDP 帕累托前沿（插图示完整参考 Gated PyDESeq2 4.06% FDP / 91.9% 召回、单谱系 DE 中 Gated 从 0% 救回至 41.8%–42.0% 及纯零假设 0.00 / 0.33 次调用）。"
         "（C）统一 3,000 基因 E-MTAB-10026 全 21 哨兵基因审计（附表 S61）：OpenKit-Gated 7/7 召回单核 ISG、3/3 召回 S100 并 100% 阻断 6/6 纯组成陷阱与 4/5 混合基因（含 NCR3，R_within = 0.345），同时透明展示通过门控的 MAIT 基因 KLRB1（R_within = 0.724，FDR = 1.04×10⁻⁴）；黄色插图示超纯血小板剔除单核细胞（16,792 细胞）中 TPM4 仍显著内在激活（log2FC = +1.05，FDR = 3.35×10⁻⁸）。"
         "（D）零删除 66 供者多发性骨髓瘤自然发现（附表 S62）：上，全部 6 种流程同台对比纯浆细胞 DE 召回与自然陷阱数（含完整标注的 CellTypist+edgeR 99.8% 召回 / 1/22 陷阱、WholeCohort 99.5% / 3/22、SingleR 与无门控 5/22、OpenKit 3-Way 唯一 0/22 与 OpenKit-Gated 69.7% / 4/22）；下，发现的核心蛋白稳态/氧化磷酸化驱动基因（含一阶段漏检被救回的 RPS19）。"

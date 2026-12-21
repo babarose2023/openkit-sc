@@ -277,6 +277,26 @@ def audit_all() -> int:
             fail_collect(errors, req_tok in f7_txt, f"Figure_7.pdf missing mandatory token '{req_tok}'")
         print("  [PASS] Figure_7.pdf completeness tokens verified (CellTypist, KLRB1, NCR3, Single-Lin)")
 
+    # 10. Genome Biology Format Limits: Figure legends <= 300 words, Table titles <= 15 words, inmoose port accuracy
+    en_md = (SUB / "Manuscript_OpenKit_v26_English.md").read_text(encoding="utf-8")
+    cl_md = (SUB / "Cover_Letter_Genome_Biology.md").read_text(encoding="utf-8")
+    for m_fig in re.finditer(r"\*\*(Figure \d+\..+?)\*\*\s*(.+)", en_md):
+        ftitle, fbody = m_fig.group(1), m_fig.group(2)
+        fw_tot = len((ftitle + " " + fbody).split())
+        fail_collect(errors, fw_tot <= 300, f"{ftitle[:10]} legend total {fw_tot} words > 300-word GB limit")
+    print("  [PASS] All 7 main figure legends <= 300 words (title + body)")
+
+    for m_tbl in re.finditer(r"^### (Table \d+)\.\s*(.+)$", en_md, re.M):
+        tnum, tbody = m_tbl.group(1), m_tbl.group(2)
+        tw = len(tbody.split())
+        fail_collect(errors, tw <= 15, f"{tnum} title has {tw} words > 15-word GB limit: '{tbody}'")
+    print("  [PASS] All 5 main table titles <= 15 words")
+
+    for label, txt_chk in [("EN MD", en_md), ("Cover Letter", cl_md)]:
+        fail_collect(errors, not re.search(r"official\s+(?:edgeR|limma)", txt_chk, re.I),
+                     f"{label} still says 'official edgeR/limma' instead of inmoose Python port")
+    print("  [PASS] Zero misleading 'official edgeR/limma' claims (inmoose Python ports noted accurately)")
+
     if warnings_list:
         print("\n[WARNINGS]:")
         for w in warnings_list:
